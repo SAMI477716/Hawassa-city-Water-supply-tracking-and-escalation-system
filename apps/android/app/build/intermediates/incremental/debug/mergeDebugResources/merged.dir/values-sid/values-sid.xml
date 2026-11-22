@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hawaasa Dancha</string>
+    <string name="complaint">Daafo</string>
+    <string name="inbox">Meymaasa</string>
+    <string name="my_cases">Gaaffo kiiro</string>
+    <string name="new_request">Haaro gaaffo</string>
+    <string name="settings">Qineesso</string>
+    <string name="welcome">Dancha owaante, seere agarte.</string>
+</resources>

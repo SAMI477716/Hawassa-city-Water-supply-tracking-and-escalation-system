@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "et.hawassawater.citizen.app-mergeDebugResources-1:/values-v24/values-v24.xml",
+            "map": [
+                {
+                    "source": "/private/tmp/hawassa-gradle/caches/9.6.0/transforms/44c5ab316468b83d6bccece37f79548d/transformed/appcompat-1.7.1/res/values-v24/values-v24.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,212",
+                        "endColumns": "156,134",
+                        "endOffsets": "207,342"
+                    }
+                }
+            ]
+        }
+    ]
+}

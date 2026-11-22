@@ -1,0 +1,9 @@
+et.hawassawater.citizen
+string app_name
+string complaint
+string inbox
+string my_cases
+string new_request
+string settings
+string welcome
+style Theme_HawassaWater

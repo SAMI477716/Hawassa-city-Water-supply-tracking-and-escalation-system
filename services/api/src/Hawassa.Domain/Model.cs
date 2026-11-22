@@ -1,0 +1,176 @@
+namespace Hawassa.Domain;
+
+public enum AccountKind { Citizen, Staff }
+public enum CaseKind { ServiceRequest, Complaint }
+public enum CaseStatus { Submitted, UnderReview, AwaitingInformation, Assigned, InProgress, Resolved, Closed, Rejected }
+public enum Visibility { Citizen, Staff }
+public enum EscalationStatus { PendingReview, UnderReview, Referred, Resolved }
+
+public sealed class Branch
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string Code { get; init; }
+    public required string Name { get; init; }
+    public bool IsActive { get; set; } = true;
+}
+
+public sealed class Account
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string ClerkSubject { get; init; }
+    public required string DisplayName { get; set; }
+    public AccountKind Kind { get; init; }
+    public bool IsActive { get; set; } = true;
+    public string PreferredLocale { get; set; } = "en";
+    public Guid? BranchId { get; set; }
+    public string? RoleCode { get; set; }
+}
+
+public sealed class Household
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid? CitizenAccountId { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class Property
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid HouseholdId { get; set; }
+    public required Guid BranchId { get; init; }
+    public required string Label { get; set; }
+    public required string Address { get; set; }
+    public string? WaterCustomerNumber { get; set; }
+}
+
+public sealed class ServiceCase
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string Reference { get; init; }
+    public required CaseKind Kind { get; init; }
+    public required string CategoryCode { get; init; }
+    public required Guid HouseholdId { get; init; }
+    public required Guid PropertyId { get; init; }
+    public required Guid BranchId { get; init; }
+    public required string LocationSnapshot { get; init; }
+    public required string Description { get; init; }
+    public string DetailsJson { get; init; } = "{}";
+    public string Source { get; init; } = "citizen_web";
+    public Guid? RelatedRequestId { get; init; }
+    public CaseStatus Status { get; private set; } = CaseStatus.Submitted;
+    public DateTimeOffset SubmittedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? AcceptedAt { get; private set; }
+    public DateTimeOffset? ResolvedAt { get; private set; }
+    public Guid? AssignedStaffId { get; private set; }
+    public int Version { get; private set; } = 1;
+    public byte[] RowVersion { get; set; } = [];
+    public List<CaseActivity> Activities { get; } = [];
+
+    public void Transition(CaseStatus target, Guid actorId, string note, Visibility visibility, DateTimeOffset now)
+    {
+        if (!AllowedTransitions.TryGetValue(Status, out var allowed) || !allowed.Contains(target))
+            throw new DomainRuleException("invalid_status_transition", $"Cannot move {Status} to {target}.");
+        if (target is CaseStatus.Closed or CaseStatus.Rejected && note.Trim().Length < 8)
+            throw new DomainRuleException("explanation_required", "Closure and rejection require a citizen-visible explanation.");
+
+        Status = target;
+        Version++;
+        if (target == CaseStatus.UnderReview && AcceptedAt is null) AcceptedAt = now;
+        if (target == CaseStatus.Resolved) ResolvedAt = now;
+        Activities.Add(new CaseActivity { CaseId = Id, ActorAccountId = actorId, Type = "status", Status = target, Note = note.Trim(), Visibility = visibility, CreatedAt = now });
+    }
+
+    public void Assign(Guid staffId, Guid actorId, string note, DateTimeOffset now)
+    {
+        if (Status is not (CaseStatus.UnderReview or CaseStatus.Assigned))
+            throw new DomainRuleException("invalid_status_transition", "Only a case under review can be assigned.");
+        AssignedStaffId = staffId;
+        if (Status != CaseStatus.Assigned) Transition(CaseStatus.Assigned, actorId, note, Visibility.Citizen, now);
+    }
+
+    public void PublishUpdate(Guid actorId, string note, Visibility visibility, DateTimeOffset now)
+    {
+        if (Status is CaseStatus.Closed or CaseStatus.Rejected)
+            throw new DomainRuleException("case_not_mutable", "Closed and rejected cases cannot receive progress updates.");
+        if (note.Trim().Length < 3)
+            throw new DomainRuleException("note_required", "A progress note is required.");
+        Version++;
+        Activities.Add(new CaseActivity { CaseId = Id, ActorAccountId = actorId, Type = "progress", Status = Status, Note = note.Trim(), Visibility = visibility, CreatedAt = now });
+    }
+
+    private static readonly IReadOnlyDictionary<CaseStatus, CaseStatus[]> AllowedTransitions = new Dictionary<CaseStatus, CaseStatus[]>
+    {
+        [CaseStatus.Submitted] = [CaseStatus.UnderReview, CaseStatus.Rejected],
+        [CaseStatus.UnderReview] = [CaseStatus.AwaitingInformation, CaseStatus.Assigned, CaseStatus.InProgress, CaseStatus.Resolved, CaseStatus.Rejected],
+        [CaseStatus.AwaitingInformation] = [CaseStatus.UnderReview, CaseStatus.Assigned],
+        [CaseStatus.Assigned] = [CaseStatus.AwaitingInformation, CaseStatus.InProgress],
+        [CaseStatus.InProgress] = [CaseStatus.AwaitingInformation, CaseStatus.Resolved],
+        [CaseStatus.Resolved] = [CaseStatus.Closed],
+        [CaseStatus.Closed] = [],
+        [CaseStatus.Rejected] = []
+    };
+}
+
+public sealed class CaseActivity
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid CaseId { get; init; }
+    public required Guid ActorAccountId { get; init; }
+    public required string Type { get; init; }
+    public CaseStatus? Status { get; init; }
+    public required string Note { get; init; }
+    public Visibility Visibility { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class Escalation
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid CaseId { get; init; }
+    public required Guid InitiatedById { get; init; }
+    public required string Reason { get; init; }
+    public EscalationStatus Status { get; set; } = EscalationStatus.PendingReview;
+    public Guid? ReviewerId { get; set; }
+    public string? Response { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ResolvedAt { get; set; }
+    public byte[] RowVersion { get; set; } = [];
+}
+
+public sealed class Notification
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid RecipientAccountId { get; init; }
+    public Guid? CaseId { get; init; }
+    public required string EventType { get; init; }
+    public required string Title { get; init; }
+    public required string Body { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ReadAt { get; set; }
+}
+
+public sealed class IdempotencyRecord
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid AccountId { get; init; }
+    public required string Key { get; init; }
+    public required string RequestHash { get; init; }
+    public required Guid CaseId { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class AuditEvent
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid ActorAccountId { get; init; }
+    public required string EventType { get; init; }
+    public required string ResourceType { get; init; }
+    public required string ResourceId { get; init; }
+    public string MetadataJson { get; init; } = "{}";
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class DomainRuleException(string code, string message) : Exception(message)
+{
+    public string Code { get; } = code;
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">የሀዋሳ ውሃ</string>
+    <string name="complaint">ቅሬታ</string>
+    <string name="inbox">ማሳወቂያዎች</string>
+    <string name="my_cases">የእኔ ጥያቄዎች</string>
+    <string name="new_request">አዲስ ጥያቄ</string>
+    <string name="settings">ቅንብሮች</string>
+    <string name="welcome">የውሃ አገልግሎት፣ ያለ ረጅም ጥበቃ።</string>
+</resources>

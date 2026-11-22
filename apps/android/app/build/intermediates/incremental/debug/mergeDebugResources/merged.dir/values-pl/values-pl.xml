@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="urn:oasis:names:tc:xliff:document:1.2" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="a_text_message_containing_a_verification_code_will_be_sent">Na ten numer telefonu zostanie wysłana wiadomość tekstowa z kodem weryfikacyjnym. Mogą obowiązywać opłaty za wiadomości i transmisję danych.</string>
+    <string msgid="5976598919945601918" name="abc_action_bar_home_description">"Przejdź na stronę główną"</string>
+    <string msgid="8388173803310557296" name="abc_action_bar_up_description">"Przejdź wyżej"</string>
+    <string msgid="3937310113216875497" name="abc_action_menu_overflow_description">"Więcej opcji"</string>
+    <string msgid="4692188335987374352" name="abc_action_mode_done">"Gotowe"</string>
+    <string msgid="1189761859438369441" name="abc_activity_chooser_view_see_all">"Pokaż wszystko"</string>
+    <string msgid="2165779757652331008" name="abc_activitychooserview_choose_application">"Wybierz aplikację"</string>
+    <string msgid="4215997306490295099" name="abc_capital_off">"WYŁ."</string>
+    <string msgid="884982626291842264" name="abc_capital_on">"WŁ."</string>
+    <string msgid="8833365367933412986" name="abc_menu_alt_shortcut_label">"Alt+"</string>
+    <string msgid="2223301931652355242" name="abc_menu_ctrl_shortcut_label">"Ctrl+"</string>
+    <string msgid="838001238306846836" name="abc_menu_delete_shortcut_label">"Delete"</string>
+    <string msgid="7986526966204849475" name="abc_menu_enter_shortcut_label">"Enter"</string>
+    <string msgid="375214403600139847" name="abc_menu_function_shortcut_label">"Funkcyjny+"</string>
+    <string msgid="4192209724446364286" name="abc_menu_meta_shortcut_label">"Meta+"</string>
+    <string msgid="4741552369836443843" name="abc_menu_shift_shortcut_label">"Shift+"</string>
+    <string msgid="5473865519181928982" name="abc_menu_space_shortcut_label">"spacja"</string>
+    <string msgid="6180552449598693998" name="abc_menu_sym_shortcut_label">"Sym+"</string>
+    <string msgid="5520303668377388990" name="abc_prepend_shortcut_label">"Menu+"</string>
+    <string msgid="7208076849092622260" name="abc_search_hint">"Szukaj…"</string>
+    <string msgid="3741173234950517107" name="abc_searchview_description_clear">"Wyczyść zapytanie"</string>
+    <string msgid="693312494995508443" name="abc_searchview_description_query">"Zapytanie"</string>
+    <string msgid="3417662926640357176" name="abc_searchview_description_search">"Szukaj"</string>
+    <string msgid="1486535517437947103" name="abc_searchview_description_submit">"Wyślij zapytanie"</string>
+    <string msgid="2293578557972875415" name="abc_searchview_description_voice">"Wyszukiwanie głosowe"</string>
+    <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Udostępnij przez:"</string>
+    <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Udostępnij przez: <ns1:g id="APPLICATION_NAME">%s</ns1:g>"</string>
+    <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Zwiń"</string>
+    <string name="accept">Akceptuj</string>
+    <string name="account">Konto</string>
+    <string name="account_requires_new_password_before_continue">Konto wymaga ustawienia nowego hasła, zanim będzie można kontynuować</string>
+    <string name="active_devices">Aktywne urządzenia</string>
+    <string name="add">Dodaj</string>
+    <string name="add_a_passkey">Dodaj klucz dostępu</string>
+    <string name="add_account">Dodaj konto</string>
+    <string name="add_authenticator_application">Dodaj aplikację uwierzytelniającą</string>
+    <string name="add_backup_code_verification">Dodaj weryfikację kodem zapasowym</string>
+    <string name="add_domain">Dodaj domenę</string>
+    <string name="add_domain_description">Dodaj domenę do weryfikacji. Użytkownicy z adresami e-mail w tej domenie mogą automatycznie dołączyć do organizacji lub poprosić o dołączenie.</string>
+    <string name="add_domain_short_description">Zezwalaj użytkownikom na automatyczne dołączanie do organizacji lub proszenie o dołączenie na podstawie zweryfikowanej domeny e-mail.</string>
+    <string name="add_email_address">Dodaj adres e-mail</string>
+    <string name="add_password">Dodaj hasło</string>
+    <string name="add_phone_number">Dodaj numer telefonu</string>
+    <string name="add_sms_code_verification">Dodaj weryfikację kodem SMS</string>
+    <string name="add_two_step_verification">Dodaj weryfikację dwuetapową</string>
+    <string name="alternatively_if_your_authenticator_supports_totp">Jeśli aplikacja uwierzytelniająca obsługuje identyfikatory URI TOTP, możesz też skopiować pełny URI.</string>
+    <string name="an_error_occurred">Wystąpił błąd</string>
+    <string name="and_connector">i</string>
+    <string msgid="8397015543330865059" name="android.credentials.TYPE_PASSWORD_CREDENTIAL">"Hasło"</string>
+    <string msgid="3929015085059320822" name="androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL">"Klucz dostępu"</string>
+    <string msgid="8719607706653693137" name="androidx_compose_foundation_autofill">"Autouzupełnianie"</string>
+    <string msgid="1150566100598813236" name="androidx_compose_ui_autofill">"Autouzupełnianie"</string>
+    <string name="are_you_sure_you_want_to_delete_your_account">Czy na pewno chcesz usunąć swoje konto? To działanie jest trwałe i nieodwracalne.</string>
+    <string name="authenticator_app">Aplikacja uwierzytelniająca</string>
+    <string name="authenticator_application">Aplikacja uwierzytelniająca</string>
+    <string name="automatic_invitations">Automatyczne zaproszenia</string>
+    <string name="automatic_invitations_description">Użytkownicy są automatycznie zapraszani do organizacji podczas rejestracji i mogą dołączyć w dowolnym momencie.</string>
+    <string name="automatic_suggestions">Automatyczne sugestie</string>
+    <string name="automatic_suggestions_description">Użytkownicy otrzymują sugestię, aby poprosić o dołączenie, ale zanim będą mogli dołączyć do organizacji, muszą zostać zatwierdzeni przez administratora.</string>
+    <string name="back">Wstecz</string>
+    <string name="backup_code">Kod zapasowy</string>
+    <string name="backup_codes">Kody zapasowe</string>
+    <string name="backup_codes_are_now_enabled">Kody zapasowe są teraz włączone. Możesz użyć jednego z nich, aby zalogować się na konto, jeśli utracisz dostęp do urządzenia uwierzytelniającego. Każdego kodu można użyć tylko raz.</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"Odbierz"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"Wideo"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"Odrzuć"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"Rozłącz"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"Połączenie przychodzące"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"Trwa połączenie"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"Filtruję połączenie przychodzące"</string>
+    <string name="cancel">Anuluj</string>
+    <string name="change_password">Zmień hasło</string>
+    <string name="change_role">Zmień rolę</string>
+    <string name="check_your_email">Sprawdź e-mail</string>
+    <string name="check_your_phone">Sprawdź telefon</string>
+    <string name="choose_a_username">Wybierz nazwę użytkownika</string>
+    <string name="choose_an_account">Wybierz konto</string>
+    <string name="choose_an_organization">Wybierz organizację</string>
+    <string name="choose_how_you_d_like_to_receive_your_two_step_verification_code">Wybierz, jak chcesz otrzymywać kod weryfikacji dwuetapowej.</string>
+    <string name="choose_photo">Wybierz zdjęcie</string>
+    <string name="choose_which_method_you_prefer_to_protect_your_account_with_an_extra_layer_of_security">Wybierz preferowaną metodę ochrony konta dodatkową warstwą zabezpieczeń.</string>
+    <string name="close">Zamknij</string>
+    <string msgid="406453423630273620" name="close_drawer">"Zamknij menu nawigacyjne"</string>
+    <string msgid="7573152094250666567" name="close_sheet">"Zamknij arkusz"</string>
+    <string msgid="2523291102206661146" name="common_google_play_services_enable_button">Włącz</string>
+    <string msgid="227660514972886228" name="common_google_play_services_enable_text">Aplikacja %1$s nie będzie działać, jeśli nie włączysz Usług Google Play.</string>
+    <string msgid="5122002158466380389" name="common_google_play_services_enable_title">Włącz Usługi Google Play</string>
+    <string msgid="7153882981874058840" name="common_google_play_services_install_button">Zainstaluj</string>
+    <string name="common_google_play_services_install_text">%1$s nie będzie działać, jeśli nie zainstalujesz na urządzeniu Usług Google Play.</string>
+    <string msgid="7215213145546190223" name="common_google_play_services_install_title">Pobierz Usługi Google Play</string>
+    <string name="common_google_play_services_notification_channel_name">Dostępność Usług Google Play</string>
+    <string name="common_google_play_services_notification_ticker">Błąd Usług Google Play</string>
+    <string name="common_google_play_services_unknown_issue">%1$s ma problem z dostępem do Usług Google Play. Spróbuj jeszcze raz.</string>
+    <string name="common_google_play_services_unsupported_text">%1$s nie będzie działać bez Usług Google Play, które nie są obecnie obsługiwane przez urządzenie.</string>
+    <string msgid="6556509956452265614" name="common_google_play_services_update_button">Aktualizuj</string>
+    <string msgid="9053896323427875356" name="common_google_play_services_update_text">Aplikacja %1$s nie będzie działać, jeśli nie zaktualizujesz Usług Google Play.</string>
+    <string msgid="6006316683626838685" name="common_google_play_services_update_title">Zaktualizuj Usługi Google Play</string>
+    <string name="common_google_play_services_updating_text">Aplikacja %1$s nie będzie działać bez Usług Google Play, które są obecnie aktualizowane.</string>
+    <string name="common_google_play_services_wear_update_text">Wymagana jest nowa wersja Usług Google Play. Wkrótce nastąpi automatyczna aktualizacja.</string>
+    <string name="common_open_on_phone">Otwórz na telefonie</string>
+    <string name="common_signin_button_text">Zaloguj się</string>
+    <string name="common_signin_button_text_long">Zaloguj się przez Google</string>
+    <string name="complete_your_profile">Uzupełnij profil</string>
+    <string msgid="5912733858573823945" name="confirm_device_credential_password">"Użyj hasła"</string>
+    <string name="confirm_password">Potwierdź hasło</string>
+    <string name="connect_account">Połącz konto</string>
+    <string name="connected_accounts">Połączone konta</string>
+    <string name="continue_text">Kontynuuj</string>
+    <string name="continue_to">Kontynuuj do %1$s</string>
+    <string name="copied_to_clipboard">Skopiowano do schowka</string>
+    <string name="copy_to_clipboard">Kopiuj do schowka</string>
+    <string msgid="3260749812566568062" name="copy_toast_msg">"Link skopiowany do schowka"</string>
+    <string name="country">Kraj</string>
+    <string name="create_a_unique_password">Utwórz unikalne hasło</string>
+    <string name="create_organization">Utwórz organizację</string>
+    <string name="create_your_account">Utwórz konto</string>
+    <string name="created">Utworzono: %1$s</string>
+    <string name="current_organization">Bieżąca organizacja</string>
+    <string name="current_password">Obecne hasło</string>
+    <string msgid="8038256446254964252" name="default_error_message">"Nieprawidłowe dane wejściowe"</string>
+    <string msgid="4776854077120974966" name="default_error_msg">"Nieznany błąd"</string>
+    <string msgid="6312721426453364202" name="default_popup_window_title">"Wyskakujące okienko"</string>
+    <string name="default_text">Domyślne</string>
+    <string name="delete_account">Usuń konto</string>
+    <string name="delete_domain">Usuń domenę</string>
+    <string name="delete_organization">Usuń organizację</string>
+    <string name="delete_organization_confirmation_message">Czy na pewno chcesz usunąć tę organizację?</string>
+    <string name="desktop_device">Urządzenie stacjonarne</string>
+    <string name="didn_t_receive_a_code">"Nie otrzymałeś kodu? "</string>
+    <string name="didn_t_receive_a_code_resend">Nie otrzymałeś kodu? Wyślij ponownie (%1$d)</string>
+    <string name="domain">Domena</string>
+    <string name="done">Gotowe</string>
+    <string name="download">Pobierz</string>
+    <string msgid="1890207353314751437" name="dropdown_menu">"Menu"</string>
+    <string name="edit_avatar">Edytuj awatar</string>
+    <string name="edit_profile">Edytuj profil</string>
+    <string name="email_address">Adres e-mail</string>
+    <string name="email_addresses">Adresy e-mail</string>
+    <string name="email_code">Kod e-mail</string>
+    <string name="email_code_to">Kod e-mail do %1$s</string>
+    <string name="email_code_to_email">Kod e-mail do %1$s</string>
+    <string name="email_support">Napisz do pomocy</string>
+    <string name="enter_a_backup_code">Wprowadź kod zapasowy</string>
+    <string name="enter_a_valid_organization_slug">Wprowadź slug, używając małych liter, cyfr i myślników.</string>
+    <string name="enter_email_addresses">Wprowadź adresy e-mail</string>
+    <string name="enter_or_paste_email_addresses">Wprowadź lub wklej jeden lub więcej adresów e-mail, oddzielonych spacjami lub przecinkami.</string>
+    <string name="enter_password">Wprowadź hasło</string>
+    <string name="enter_the_email_address_you_d_like_to_use">Wprowadź adres e-mail, którego chcesz użyć</string>
+    <string name="enter_the_password_associated_with_your_account">Wprowadź hasło powiązane z kontem</string>
+    <string name="enter_the_phone_number_you_d_like_to_use">Wprowadź numer telefonu, którego chcesz użyć</string>
+    <string name="enter_the_verification_code_from_your_authenticator_application">Wprowadź kod weryfikacyjny z aplikacji uwierzytelniającej</string>
+    <string name="enter_the_verification_code_sent_to">Wprowadź kod weryfikacyjny wysłany do %1$s</string>
+    <string name="enter_you_email_or_username">Wprowadź adres e-mail lub nazwę użytkownika</string>
+    <string name="enter_your_current_password_to_set_a_new_one">Wprowadź obecne hasło, aby ustawić nowe</string>
+    <string name="enter_your_email">Wprowadź adres e-mail</string>
+    <string name="enter_your_organization_details_to_continue">Wprowadź dane organizacji, aby kontynuować</string>
+    <string name="enter_your_password">Wprowadź swoje hasło</string>
+    <string name="enter_your_phone_number">Wprowadź numer telefonu</string>
+    <string name="enter_your_username">Wprowadź nazwę użytkownika</string>
+    <string name="facing_issues_you_can_use_any_of_these_methods_to_sign_in">Masz problemy? Możesz zalogować się dowolną z tych metod.</string>
+    <string name="failed_to_save_file">Nie udało się zapisać pliku: %1$s</string>
+    <string msgid="4566929209979330987" name="fallback_menu_item_copy_link">"Kopiuj link"</string>
+    <string msgid="3413186855122069269" name="fallback_menu_item_open_in_browser">"Otwórz w przeglądarce"</string>
+    <string msgid="7145444925855055364" name="fallback_menu_item_share_link">"Udostępnij link"</string>
+    <string msgid="1072308044213194243" name="fingerprint_dialog_touch_sensor">"Dotknij czytnika linii papilarnych"</string>
+    <string msgid="8216738333501875566" name="fingerprint_error_hw_not_available">"Czytnik linii papilarnych nie jest dostępny."</string>
+    <string msgid="6306988885793029438" name="fingerprint_error_hw_not_present">"To urządzenie nie jest wyposażone w czytnik linii papilarnych"</string>
+    <string msgid="7291787166416782245" name="fingerprint_error_lockout">"Zbyt wiele prób. Spróbuj ponownie później."</string>
+    <string msgid="7520712796891883488" name="fingerprint_error_no_fingerprints">"Nie zarejestrowano odcisków palców."</string>
+    <string msgid="7627716295344353987" name="fingerprint_error_user_canceled">"Odczyt odcisku palca został anulowany przez użytkownika."</string>
+    <string msgid="3873359464293253009" name="fingerprint_not_recognized">"Nie rozpoznano"</string>
+    <string name="first_enter_the_code_sent_to_your_email_address">Najpierw wprowadź kod wysłany na Twój adres e-mail</string>
+    <string name="first_enter_the_code_sent_to_your_phone">Najpierw wprowadź kod wysłany na Twój telefon</string>
+    <string name="first_name">Imię</string>
+    <string name="forgot_password">Nie pamiętasz hasła?</string>
+    <string msgid="3791785319221634505" name="generic_error_no_device_credential">"Nie ustawiono kodu PIN, wzoru ani hasła."</string>
+    <string msgid="1807436368654974044" name="generic_error_no_keyguard">"To urządzenie nie obsługuje kodu PIN, wzoru ani hasła."</string>
+    <string msgid="7309881387583143581" name="generic_error_user_canceled">"Użytkownik anulował uwierzytelnianie."</string>
+    <string name="get_help">Uzyskaj pomoc</string>
+    <string name="i_agree_to_the">Akceptuję</string>
+    <string name="if_you_have_trouble_signing_into_your_account">Jeśli masz problem z zalogowaniem się na konto, napisz do nas, a pomożemy przywrócić dostęp tak szybko, jak to możliwe.</string>
+    <string msgid="6827826412747255547" name="in_progress">"W toku"</string>
+    <string name="incorrect_verification_code">Nieprawidłowy kod weryfikacyjny</string>
+    <string msgid="7933458017204019916" name="indeterminate">"Częściowo zaznaczone"</string>
+    <string name="invitations">Zaproszenia</string>
+    <string name="invite">Zaproś</string>
+    <string name="invite_limit_exceeded">Zaproszenie tych członków przekroczyłoby limit członkostwa organizacji.</string>
+    <string name="invite_new_members">Zaproś nowych członków</string>
+    <string name="it_is_recommended_to_sign_out">Zaleca się wylogowanie ze wszystkich innych urządzeń, które mogły używać starego hasła.</string>
+    <string name="join">Dołącz</string>
+    <string name="join_an_existing_organization">Dołącz do istniejącej organizacji</string>
+    <string name="join_an_existing_organization_or_create_a_new_one">Dołącz do istniejącej organizacji lub utwórz nową</string>
+    <string name="joined_date">Dołączono %1$s</string>
+    <string name="last_name">Nazwisko</string>
+    <string name="last_used">Ostatnio użyto: %1$s</string>
+    <string name="last_used_badge">Ostatnio używany</string>
+    <string name="leave_organization">Opuść organizację</string>
+    <string name="leave_organization_confirmation_message">Czy na pewno chcesz opuścić tę organizację? Utracisz dostęp do tej organizacji i jej aplikacji.</string>
+    <string name="link_another_login_option">Połącz z kontem inną opcję logowania. Trzeba ją zweryfikować, zanim będzie można jej używać.</string>
+    <string name="linked">Połączone</string>
+    <string name="load_more">Załaduj więcej</string>
+    <string name="log_out">Wyloguj</string>
+    <string name="logo">Logo</string>
+    <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"Zwiń planszę dolną"</string>
+    <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"Zamknij planszę dolną"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"Uchwyt do przeciągania"</string>
+    <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"Rozwiń planszę dolną"</string>
+    <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"Plansza dolna"</string>
+    <string msgid="3990875819916144919" name="m3c_button_group_more_options">"Więcej opcji"</string>
+    <string msgid="8166741421776570875" name="m3c_date_input_headline">"Wprowadzono datę"</string>
+    <string msgid="229313757840775812" name="m3c_date_input_headline_description">"Wprowadzono datę: %1$s"</string>
+    <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"Data nie pasuje do oczekiwanego wzorca: %1$s"</string>
+    <string msgid="2521768508935305279" name="m3c_date_input_invalid_not_allowed">"Data jest niedozwolona: %1$s"</string>
+    <string msgid="7052898923934555305" name="m3c_date_input_invalid_year_range">"Data jest poza oczekiwanym zakresem lat %1$s–%2$s"</string>
+    <string msgid="2895559812010326913" name="m3c_date_input_label">"Data"</string>
+    <string msgid="1237013946323089826" name="m3c_date_input_no_input_description">"Brak"</string>
+    <string msgid="7306227249789210568" name="m3c_date_input_title">"Wybierz datę"</string>
+    <string msgid="7605002211875882969" name="m3c_date_picker_headline">"Wybrana data"</string>
+    <string msgid="3664277305226978227" name="m3c_date_picker_headline_description">"Obecnie wybrane: %1$s"</string>
+    <string msgid="8436650776581492840" name="m3c_date_picker_navigate_to_year_description">"Przejdź do roku %1$s"</string>
+    <string msgid="5811000998184572395" name="m3c_date_picker_no_selection_description">"Brak"</string>
+    <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"Przewiń, aby wyświetlić wcześniejsze lata"</string>
+    <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"Przewiń, aby wyświetlić późniejsze lata"</string>
+    <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"Włącz tryb wprowadzania danych kalendarzowych"</string>
+    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"Przesuń, aby wybrać rok, lub kliknij, aby wrócić do wyboru dnia"</string>
+    <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"Przełącz na tryb wprowadzania tekstu"</string>
+    <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"Zmień na następny miesiąc"</string>
+    <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"Zmień na poprzedni miesiąc"</string>
+    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"Przełącz na wybór roku"</string>
+    <string msgid="7430790972741451689" name="m3c_date_picker_title">"Wybierz datę"</string>
+    <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"Dzisiaj"</string>
+    <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"Widoczny selektor roku"</string>
+    <string msgid="3190049423327661366" name="m3c_date_range_input_invalid_range_input">"Nieprawidłowy zakres dat"</string>
+    <string msgid="3148384720560189467" name="m3c_date_range_input_title">"Wprowadź daty"</string>
+    <string msgid="2138321128465719402" name="m3c_date_range_picker_day_in_range">"W zakresie"</string>
+    <string msgid="4947636797751277713" name="m3c_date_range_picker_end_headline">"Data końcowa"</string>
+    <string msgid="602077859540990149" name="m3c_date_range_picker_scroll_to_next_month">"Przewiń, aby wyświetlić następny miesiąc"</string>
+    <string msgid="4592174524846109496" name="m3c_date_range_picker_scroll_to_previous_month">"Przewiń, aby wyświetlić poprzedni miesiąc"</string>
+    <string msgid="4665981448952749820" name="m3c_date_range_picker_start_headline">"Data początkowa"</string>
+    <string msgid="3134165431120340385" name="m3c_date_range_picker_title">"Wybierz daty"</string>
+    <string msgid="7617233117134790350" name="m3c_dialog">"Okno"</string>
+    <string msgid="3177828188723359358" name="m3c_dropdown_menu_collapsed">"Zwinięte"</string>
+    <string msgid="2360841780724299882" name="m3c_dropdown_menu_expanded">"Rozwinięte"</string>
+    <string msgid="8687821690726149911" name="m3c_dropdown_menu_toggle">"Pokaż lub ukryj menu"</string>
+    <string msgid="6072492480528318635" name="m3c_floating_toolbar_collapse">"Zwiń pasek narzędzi"</string>
+    <string msgid="6880757017246780255" name="m3c_floating_toolbar_expand">"Rozwiń pasek narzędzi"</string>
+    <string msgid="5546418917311349543" name="m3c_floating_toolbar_more_options">"Więcej opcji"</string>
+    <string msgid="6152806324422087846" name="m3c_search_bar_search">"Szukaj"</string>
+    <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"Zamknij"</string>
+    <string msgid="3868801555855510515" name="m3c_snackbar_pane_title">"Alert"</string>
+    <string msgid="7655536806087401899" name="m3c_suggestions_available">"Sugestie znajdziesz poniżej"</string>
+    <string msgid="409352516511718051" name="m3c_time_input_dialog_title">"Wpisz godzinę"</string>
+    <string msgid="2786685010796619560" name="m3c_time_picker_am">"AM"</string>
+    <string msgid="7412665527536641863" name="m3c_time_picker_dialog_title">"Wybierz godzinę"</string>
+    <string msgid="2349193472625211372" name="m3c_time_picker_hour">"Godzina"</string>
+    <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d"</string>
+    <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"Wybierz godzinę"</string>
+    <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d"</string>
+    <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"aby wpisać godzinę"</string>
+    <string msgid="4313071914266462005" name="m3c_time_picker_minute">"Minuta"</string>
+    <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"Wybierz minuty"</string>
+    <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"Minuty: %1$d"</string>
+    <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"aby wpisać minuty"</string>
+    <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"Wybierz AM lub PM"</string>
+    <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
+    <string msgid="4323189593686596153" name="m3c_time_picker_toggle_keyboard">"Przełącz się na tryb wprowadzania tekstu"</string>
+    <string msgid="1380272826693645088" name="m3c_time_picker_toggle_touch">"Przełącz się na tryb zegara"</string>
+    <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"Pokaż etykietkę"</string>
+    <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"Etykietka"</string>
+    <string msgid="6564222473543418073" name="m3c_wide_navigation_rail_close_rail">"Zamknij kolumnę"</string>
+    <string msgid="8350283435461615411" name="m3c_wide_navigation_rail_pane_title">"Kolumna nawigacji"</string>
+    <string name="manage">Zarządzaj</string>
+    <string name="manage_account">Zarządzaj kontem</string>
+    <string name="manage_organization">Zarządzaj organizacją</string>
+    <string name="member_role_joined">%1$s · %2$s</string>
+    <string name="members">Członkowie</string>
+    <string name="membership_slots_remaining">Pozostałe miejsca w organizacji: %1$d.</string>
+    <string name="mfa_reserved">MFA zarezerwowane</string>
+    <string name="mobile_device">Urządzenie mobilne</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="name_of_passkey">Nazwa klucza dostępu</string>
+    <string msgid="542007171693138492" name="navigation_menu">"Menu nawigacyjne"</string>
+    <string name="new_password">Nowe hasło</string>
+    <string name="next">Dalej</string>
+    <string name="no_automatic_enrollment">Brak automatycznego zapisu</string>
+    <string name="no_automatic_enrollment_description">Użytkowników można zapraszać do organizacji tylko ręcznie.</string>
+    <string name="no_email_clients_installed_on_device">Na urządzeniu nie ma zainstalowanych klientów poczty e-mail.</string>
+    <string name="no_invitations_sent">Nie wysłano zaproszeń</string>
+    <string name="no_invitations_sent_description">Zacznij od zaproszenia kogoś do organizacji</string>
+    <string name="no_members_found">Nie znaleziono członków.</string>
+    <string name="no_members_search_results">Nie znaleziono członków</string>
+    <string name="no_members_search_results_description">Żaden członek nie pasuje do wyszukiwania. Spróbuj użyć innego imienia, nazwiska lub adresu e-mail.</string>
+    <string name="no_members_sections_available">Brak dostępnych sekcji członków.</string>
+    <string name="no_membership_requests">Brak próśb o członkostwo</string>
+    <string name="no_membership_requests_description">Użytkownicy, którzy poproszą o dołączenie do organizacji, pojawią się tutaj do sprawdzenia</string>
+    <string name="no_pending_invitations">Brak oczekujących zaproszeń.</string>
+    <string name="no_roles_available">Brak dostępnych ról</string>
+    <string name="no_verified_domains">Brak zweryfikowanych domen.</string>
+    <string msgid="6610465462668679431" name="not_selected">"Nie wybrano"</string>
+    <string name="open_organization_switcher">Otwórz przełącznik organizacji</string>
+    <string name="open_user_profile">Otwórz profil użytkownika</string>
+    <string name="or">lub</string>
+    <string name="or_sign_in_with_another_method">Lub zaloguj się inną metodą</string>
+    <string name="organization">Organizacja</string>
+    <string name="organization_action_irreversible">To działanie jest trwałe i nieodwracalne.</string>
+    <string name="organization_already_exists_advisory">Organizacja dla wykrytej nazwy firmy (%1$s) i %2$s już istnieje. Dołącz przez zaproszenie.</string>
+    <string name="organization_domain_auto_join_removed">Po tym użytkownicy nie będą mogli automatycznie dołączać do organizacji.</string>
+    <string name="organization_domain_code_sent_to">Kod weryfikacyjny wysłano do %1$s. Wprowadź kod, aby kontynuować.</string>
+    <string name="organization_domain_enrollment_description">Wybierz, jak użytkownicy z tej domeny mogą dołączać do organizacji.</string>
+    <string name="organization_domain_needs_email_verification">Domena %1$s musi zostać zweryfikowana przez e-mail.</string>
+    <string name="organization_domain_will_be_removed">Domena e-mail %1$s zostanie usunięta.</string>
+    <string name="organization_name">Nazwa organizacji</string>
+    <string name="passkey_icon">Ikona klucza dostępu</string>
+    <string name="passkeys">Klucze dostępu</string>
+    <string name="password">Hasło</string>
+    <string name="password_filler" translatable="false">•••••••••••••••••••••••••</string>
+    <string name="pending_approval">Oczekuje na zatwierdzenie</string>
+    <string name="personal_account">Konto osobiste</string>
+    <string name="phone_number">Numer telefonu</string>
+    <string name="phone_number_will_be_removed">%1$s zostanie usunięty z tego konta. Nie będzie już można logować się przy użyciu tego numeru telefonu.</string>
+    <string name="primary">Główne</string>
+    <string name="privacy_policy">Politykę prywatności</string>
+    <string name="profile_details">Dane profilu</string>
+    <string msgid="5941395253238309765" name="range_end">"Koniec zakresu"</string>
+    <string msgid="7097486360902471446" name="range_start">"Początek zakresu"</string>
+    <string name="recommended_logo_size">Zalecany rozmiar 1:1, do 10 MB.</string>
+    <string name="reconnect">Połącz ponownie</string>
+    <string name="regenerate">Wygeneruj ponownie</string>
+    <string name="reject">Odrzuć</string>
+    <string name="remove">Usuń</string>
+    <string name="remove_connection">Usuń połączenie</string>
+    <string name="remove_domain">Usuń domenę</string>
+    <string name="remove_email">Usuń e-mail</string>
+    <string name="remove_logo">Usuń logo</string>
+    <string name="remove_member">Usuń członka</string>
+    <string name="remove_phone_number">Usuń numer telefonu</string>
+    <string name="remove_photo">Usuń zdjęcie</string>
+    <string name="remove_two_step_verification">Usuń weryfikację dwuetapową</string>
+    <string name="rename">Zmień nazwę</string>
+    <string name="rename_passkey">Zmień nazwę klucza dostępu</string>
+    <string name="request_to_join">Poproś o dołączenie</string>
+    <string name="requests">Prośby</string>
+    <string name="resend">Wyślij ponownie</string>
+    <string name="resend_with_pararm">Wyślij ponownie (%1$d)</string>
+    <string name="reset_password">Zresetuj hasło</string>
+    <string name="reset_your_password">Zresetuj hasło</string>
+    <string name="revoke_invitation">Odwołaj zaproszenie</string>
+    <string name="role">Rola</string>
+    <string name="role_set_migration_notice">Edycja ról jest tymczasowo niedostępna podczas migracji ról.</string>
+    <string name="save">Zapisz</string>
+    <string name="saved_to_downloads">Zapisano w Pobranych: %1$s</string>
+    <string name="scan_qr_code_instead">Zeskanuj zamiast tego kod QR</string>
+    <string name="search">Szukaj</string>
+    <string name="search_members">Szukaj członków</string>
+    <string msgid="6264217191555673260" name="search_menu_title">"Szukaj"</string>
+    <string name="secured_by">Zabezpieczone przez</string>
+    <string name="security">Bezpieczeństwo</string>
+    <string name="select_an_existing_phone_number">Wybierz istniejący numer telefonu, aby zarejestrować go do dwuetapowej weryfikacji kodem SMS, albo dodaj nowy.</string>
+    <string name="select_organization">Wybierz organizację</string>
+    <string name="select_the_account_with_which_you_wish_to_continue">Wybierz konto, z którym chcesz kontynuować.</string>
+    <string msgid="6043586758067023" name="selected">"Wybrano"</string>
+    <string name="send_code">Wyślij kod</string>
+    <string name="send_email_to">Wyślij e-mail do %1$s</string>
+    <string name="send_invitations">Wyślij zaproszenia</string>
+    <string name="send_sms_code">Wyślij kod SMS</string>
+    <string name="send_sms_code_to">Wyślij kod SMS do %1$s</string>
+    <string name="send_sms_code_to_phone">Wyślij kod SMS do %1$s</string>
+    <string name="set_as_default">Ustaw jako domyślne</string>
+    <string name="set_as_primary">Ustaw jako główne</string>
+    <string name="set_new_password">Ustaw nowe hasło</string>
+    <string name="set_up_a_new_sign_in_method">Skonfiguruj nową metodę logowania w aplikacji uwierzytelniającej i wprowadź podany niżej klucz.\n\nUpewnij się, że hasła czasowe lub jednorazowe są włączone, a następnie dokończ łączenie konta.</string>
+    <string name="set_up_two_step_verification">Skonfiguruj weryfikację dwuetapową</string>
+    <string name="sign_in_with">Zaloguj się przez %1$s</string>
+    <string name="sign_in_with_your_passkey">Zaloguj się kluczem dostępu</string>
+    <string name="sign_in_with_your_password">Zaloguj się hasłem</string>
+    <string name="sign_out">Wyloguj się</string>
+    <string name="sign_out_of_all_accounts">Wyloguj się ze wszystkich kont</string>
+    <string name="sign_out_of_all_other_devices">Wyloguj się ze wszystkich innych urządzeń</string>
+    <string name="sign_out_of_this_device">Wyloguj się z tego urządzenia</string>
+    <string name="signing_in_from_new_device">Logujesz się z nowego urządzenia. Prosimy o weryfikację, aby chronić Twoje konto.</string>
+    <string name="skip">Pomiń</string>
+    <string name="slug">Slug</string>
+    <string name="sms_code">Kod SMS</string>
+    <string name="sms_code_with_number">Kod SMS %1$s</string>
+    <string msgid="2792228137354697160" name="snackbar_pane_title">"Alert"</string>
+    <string name="something_went_wrong_please_try_again">Coś poszło nie tak, spróbuj ponownie</string>
+    <string msgid="4139871816613051306" name="state_empty">"Puste"</string>
+    <string msgid="5834637030682409883" name="state_off">"Wyłączono"</string>
+    <string msgid="1490883874751719580" name="state_on">"Włączono"</string>
+    <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="success">Sukces</string>
+    <string name="support_clerk_com" translatable="false">support@clerk.com</string>
+    <string name="switch_account">Przełącz konto</string>
+    <string name="switch_organization">Przełącz organizację</string>
+    <string msgid="2561197295334830845" name="switch_role">"Przełącznik"</string>
+    <string msgid="1672349317127674378" name="tab">"Karta"</string>
+    <string name="take_a_photo">Zrób zdjęcie</string>
+    <string msgid="5946805113151406391" name="template_percent">"<ns1:g id="PERCENTAGE">%1$d</ns1:g> procent."</string>
+    <string name="terms_of_service">Regulamin</string>
+    <string name="there_are_no_available_phone_numbers">Brak dostępnych numerów telefonu do rejestracji weryfikacji dwuetapowej kodem SMS. Dodaj nowy numer.</string>
+    <string name="this_device">To urządzenie</string>
+    <string name="to_continue">Aby kontynuować</string>
+    <string name="to_continue_please_enter_the_verification_code_generated_by_your_authenticator_app">Aby kontynuować, wprowadź kod weryfikacyjny wygenerowany przez aplikację uwierzytelniającą</string>
+    <string name="to_continue_to">Aby kontynuować do %1$s</string>
+    <string msgid="3765533235322692011" name="tooltip_description">"etykietka"</string>
+    <string msgid="3124740595719787496" name="tooltip_label">"pokaż etykietkę"</string>
+    <string name="try_again">Spróbuj ponownie</string>
+    <string name="two_step_verification">Weryfikacja dwuetapowa</string>
+    <string name="two_step_verification_is_now_enabled">Weryfikacja dwuetapowa jest teraz włączona. Podczas logowania trzeba będzie wprowadzić kod weryfikacyjny z tej aplikacji uwierzytelniającej jako dodatkowy krok.\n\nZapisz te kody zapasowe i przechowuj je w bezpiecznym miejscu. Jeśli utracisz dostęp do urządzenia uwierzytelniającego, możesz użyć kodów zapasowych do zalogowania się.</string>
+    <string name="type_delete_to_continue">Wpisz \"DELETE\", aby kontynuować</string>
+    <string name="type_organization_name_to_continue">Wpisz \"%1$s\" poniżej, aby kontynuować.</string>
+    <string name="unverified">Niezweryfikowane</string>
+    <string name="update_domain_named">Zaktualizuj %1$s</string>
+    <string name="update_password">Zaktualizuj hasło</string>
+    <string name="update_profile">Zaktualizuj profil</string>
+    <string name="upload_logo">Prześlij logo</string>
+    <string name="use_a_backup_code">Użyj kodu zapasowego</string>
+    <string name="use_a_different_method">Użyj innej metody</string>
+    <string name="use_another_method">Użyj innej metody</string>
+    <string name="use_email_address">Użyj adresu e-mail</string>
+    <string name="use_email_address_or_username">Użyj adresu e-mail lub nazwy użytkownika</string>
+    <string name="use_phone_number">Użyj numeru telefonu</string>
+    <string name="use_username">Użyj nazwy użytkownika</string>
+    <string name="use_your_authenticator_app">Użyj aplikacji uwierzytelniającej</string>
+    <string name="use_your_passkey">Użyj klucza dostępu</string>
+    <string name="user_avatar">Awatar użytkownika</string>
+    <string name="username">Nazwa użytkownika</string>
+    <string name="using_your_passkey">Użycie klucza dostępu potwierdza, że to Ty. Urządzenie może poprosić o odcisk palca, twarz lub blokadę ekranu.</string>
+    <string name="verification_code">Kod weryfikacyjny</string>
+    <string name="verification_codes_will_no_longer_be_required">Kody weryfikacyjne z tej aplikacji uwierzytelniającej nie będą już wymagane podczas logowania.</string>
+    <string name="verification_email_address">Adres e-mail do weryfikacji</string>
+    <string name="verified_domains">Zweryfikowane domeny</string>
+    <string name="verify">Zweryfikuj</string>
+    <string name="verify_authenticator_app">Zweryfikuj aplikację uwierzytelniającą</string>
+    <string name="verify_domain">Zweryfikuj domenę</string>
+    <string name="verify_email_address">Zweryfikuj adres e-mail</string>
+    <string name="verify_phone_number">Zweryfikuj numer telefonu</string>
+    <string name="verifying">Weryfikowanie…</string>
+    <string name="welcome_please_fill_in_the_details_to_get_started">Witaj! Uzupełnij dane, aby rozpocząć.</string>
+    <string name="welcome_sign_in_to_continue">Witaj! Zaloguj się, aby kontynuować.</string>
+    <string name="when_signing_in_you_will_need_to_enter_a_verification_code">Podczas logowania trzeba będzie wprowadzić kod weryfikacyjny wysłany na ten numer telefonu jako dodatkowy krok.\n\nZapisz te kody zapasowe i przechowuj je w bezpiecznym miejscu. Jeśli utracisz dostęp do urządzenia uwierzytelniającego, możesz użyć kodów zapasowych do zalogowania się.</string>
+    <string name="you">Ty</string>
+    <string name="you_can_change_the_passkey_name">Możesz zmienić nazwę klucza dostępu, aby łatwiej go znaleźć</string>
+    <string name="you_ll_need_to_verify_this_email_address">Musisz zweryfikować ten adres e-mail, zanim będzie można dodać go do konta</string>
+    <string name="your_backup_code">Kod zapasowy otrzymujesz podczas konfigurowania uwierzytelniania dwuetapowego.</string>
+</resources>

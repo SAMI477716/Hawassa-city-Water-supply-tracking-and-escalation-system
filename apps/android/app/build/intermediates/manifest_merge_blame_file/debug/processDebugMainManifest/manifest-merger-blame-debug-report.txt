@@ -1,0 +1,422 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="et.hawassawater.citizen"
+4    android:versionCode="1"
+5    android:versionName="0.1.0-demo" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="24"
+8-->INJECTED
+9        android:targetSdkVersion="37" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:3:5-67
+11-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:3:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:9:5-79
+12-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:9:22-76
+13
+14    <queries>
+14-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:11:5-15:15
+15        <intent>
+15-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:12:9-14:18
+16            <action android:name="com.clerk.api.action.SHARED_SESSION_SYNC" />
+16-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:13-79
+16-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:21-76
+17        </intent>
+18    </queries>
+19
+20    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- suppress DeprecatedClassUsageInspection -->
+20-->[androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:24:5-72
+20-->[androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:24:22-69
+21    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+21-->[androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:27:5-74
+21-->[androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:27:22-71
+22    <uses-permission android:name="android.permission.REORDER_TASKS" />
+22-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:24:5-72
+22-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:24:22-69
+23
+24    <permission
+24-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+25        android:name="et.hawassawater.citizen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+25-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+26        android:protectionLevel="signature" />
+26-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+27
+28    <uses-permission android:name="et.hawassawater.citizen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+28-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+28-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+29
+30    <application
+30-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:5-11:19
+31        android:name="et.hawassawater.citizen.HawassaApplication"
+31-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:18-52
+32        android:allowBackup="false"
+32-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:53-80
+33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+33-->[androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:28:18-86
+34        android:debuggable="true"
+35        android:extractNativeLibs="false"
+35-->INJECTED
+36        android:label="@string/app_name"
+36-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:81-113
+37        android:supportsRtl="true"
+37-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:114-140
+38        android:theme="@style/Theme.HawassaWater"
+38-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:141-182
+39        android:usesCleartextTraffic="true" >
+39-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:183-218
+40        <activity
+40-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:9-10:20
+41            android:name="et.hawassawater.citizen.MainActivity"
+41-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:19-47
+42            android:exported="true" >
+42-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:48-71
+43            <intent-filter>
+43-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:6:13-9:29
+44                <action android:name="android.intent.action.MAIN" />
+44-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:7:17-69
+44-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:7:25-66
+45
+46                <category android:name="android.intent.category.LAUNCHER" />
+46-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:17-77
+46-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:27-74
+47            </intent-filter>
+48        </activity>
+49        <!--
+50          Reads are restricted at runtime to callers signed with the same certificate. A fixed
+51          manifest permission cannot be used here because permission names are global across every
+52          app that embeds the Clerk library.
+53        -->
+54        <provider
+54-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:24:9-34:20
+55            android:name="com.clerk.api.sharedsession.SharedSessionSyncProvider"
+55-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:25:13-81
+56            android:authorities="et.hawassawater.citizen.clerk.shared-session-sync"
+56-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:26:13-77
+57            android:enabled="false"
+57-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:27:13-36
+58            android:exported="true"
+58-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:28:13-36
+59            android:grantUriPermissions="false" >
+59-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:29:13-48
+60            <intent-filter>
+60-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:31:13-33:29
+61                <action android:name="com.clerk.api.action.SHARED_SESSION_SYNC" />
+61-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:13-79
+61-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:21-76
+62            </intent-filter>
+63        </provider>
+64
+65        <activity
+65-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:36:9-41:61
+66            android:name="com.clerk.api.sso.SSOManagerActivity"
+66-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:37:13-64
+67            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboard|keyboardHidden"
+67-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:38:13-115
+68            android:exported="false"
+68-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:39:13-37
+69            android:launchMode="singleTask"
+69-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:40:13-44
+70            android:theme="@style/Theme.Clerk.AuthBridge" />
+70-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:41:13-58
+71        <activity
+71-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:42:9-66:20
+72            android:name="com.clerk.api.sso.SSOReceiverActivity"
+72-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:43:13-65
+73            android:exported="true"
+73-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:44:13-36
+74            android:theme="@style/Theme.Clerk.AuthBridge" >
+74-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:45:13-58
+75            <intent-filter>
+75-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:46:13-55:29
+76                <action android:name="android.intent.action.VIEW" />
+76-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:17-69
+76-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:25-66
+77
+78                <category android:name="android.intent.category.DEFAULT" />
+78-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:17-76
+78-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:27-73
+79                <category android:name="android.intent.category.BROWSABLE" />
+79-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:17-78
+79-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:27-75
+80
+81                <data
+81-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:52:17-54:46
+82                    android:host="et.hawassawater.citizen.callback"
+82-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:53:21-61
+83                    android:scheme="clerk" />
+83-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:54:21-43
+84            </intent-filter>
+85            <intent-filter>
+85-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:56:13-65:29
+86                <action android:name="android.intent.action.VIEW" />
+86-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:17-69
+86-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:25-66
+87
+88                <category android:name="android.intent.category.DEFAULT" />
+88-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:17-76
+88-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:27-73
+89                <category android:name="android.intent.category.BROWSABLE" />
+89-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:17-78
+89-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:27-75
+90
+91                <data
+91-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:52:17-54:46
+92                    android:host="et.hawassawater.citizen.oauth"
+92-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:53:21-61
+93                    android:scheme="clerk" />
+93-->[com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:54:21-43
+94            </intent-filter>
+95        </activity>
+96        <activity
+96-->[androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+97            android:name="androidx.compose.ui.tooling.PreviewActivity"
+97-->[androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+98            android:exported="true" />
+98-->[androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+99
+100        <service
+100-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:24:9-32:19
+101            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+101-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:25:13-94
+102            android:enabled="true"
+102-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:26:13-35
+103            android:exported="false" >
+103-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:27:13-37
+104            <meta-data
+104-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:29:13-31:104
+105                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+105-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:30:17-76
+106                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+106-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:31:17-101
+107        </service>
+108
+109        <activity
+109-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:34:9-41:20
+110            android:name="androidx.credentials.playservices.controllers.identityauth.HiddenActivity"
+110-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:35:13-101
+111            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+111-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:36:13-87
+112            android:enabled="true"
+112-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:37:13-35
+113            android:exported="false"
+113-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:38:13-37
+114            android:fitsSystemWindows="true"
+114-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:39:13-45
+115            android:theme="@style/Theme.Hidden" >
+115-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:40:13-48
+116        </activity>
+117        <activity
+117-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:42:9-49:20
+118            android:name="androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity"
+118-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:43:13-129
+119            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+119-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:44:13-87
+120            android:enabled="true"
+120-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:45:13-35
+121            android:exported="false"
+121-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:46:13-37
+122            android:fitsSystemWindows="true"
+122-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:47:13-45
+123            android:theme="@style/Theme.Hidden" >
+123-->[androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:48:13-48
+124        </activity>
+125        <activity
+125-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:23:9-27:75
+126            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+126-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:24:13-93
+127            android:excludeFromRecents="true"
+127-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:25:13-46
+128            android:exported="false"
+128-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:26:13-37
+129            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+129-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:27:13-72
+130        <!--
+131            Service handling Google Sign-In user revocation. For apps that do not integrate with
+132            Google Sign-In, this service will never be started.
+133        -->
+134        <service
+134-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:33:9-37:51
+135            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+135-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:34:13-89
+136            android:exported="true"
+136-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:35:13-36
+137            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+137-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:36:13-107
+138            android:visibleToInstantApps="true" />
+138-->[com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:37:13-48
+139
+140        <activity
+140-->[com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+141            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+141-->[com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+142            android:exported="false"
+142-->[com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+143            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+143-->[com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+144
+145        <meta-data
+145-->[com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:21:9-23:69
+146            android:name="com.google.android.gms.version"
+146-->[com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:22:13-58
+147            android:value="@integer/google_play_services_version" />
+147-->[com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:23:13-66
+148
+149        <activity
+149-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:27:9-34:20
+150            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+150-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:28:13-99
+151            android:exported="true"
+151-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:29:13-36
+152            android:theme="@style/WhiteBackgroundTheme" >
+152-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:30:13-56
+153            <intent-filter android:priority="-100" >
+153-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:13-33:29
+153-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:28-51
+154                <category android:name="android.intent.category.LAUNCHER" />
+154-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:17-77
+154-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:27-74
+155            </intent-filter>
+156        </activity>
+157        <activity
+157-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:35:9-42:20
+158            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+158-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:36:13-95
+159            android:exported="true"
+159-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:37:13-36
+160            android:theme="@style/WhiteBackgroundTheme" >
+160-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:38:13-56
+161            <intent-filter android:priority="-100" >
+161-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:13-33:29
+161-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:28-51
+162                <category android:name="android.intent.category.LAUNCHER" />
+162-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:17-77
+162-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:27-74
+163            </intent-filter>
+164        </activity>
+165        <activity
+165-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:43:9-50:20
+166            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+166-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:44:13-103
+167            android:exported="true"
+167-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:45:13-36
+168            android:theme="@style/WhiteBackgroundDialogTheme" >
+168-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:46:13-62
+169            <intent-filter android:priority="-100" >
+169-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:13-33:29
+169-->[androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:28-51
+170                <category android:name="android.intent.category.LAUNCHER" />
+170-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:17-77
+170-->/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:27-74
+171            </intent-filter>
+172        </activity>
+173
+174        <uses-library
+174-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+175            android:name="androidx.window.extensions"
+175-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+176            android:required="false" />
+176-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+177        <uses-library
+177-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+178            android:name="androidx.window.sidecar"
+178-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+179            android:required="false" />
+179-->[androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+180
+181        <provider
+181-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+182            android:name="androidx.startup.InitializationProvider"
+182-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+183            android:authorities="et.hawassawater.citizen.androidx-startup"
+183-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+184            android:exported="false" >
+184-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+185            <meta-data
+185-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+186                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+186-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+187                android:value="androidx.startup" />
+187-->[androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+188            <meta-data
+188-->[androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
+189                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+189-->[androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
+190                android:value="androidx.startup" />
+190-->[androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+191            <meta-data
+191-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+192                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+192-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+193                android:value="androidx.startup" />
+193-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+194            <meta-data
+194-->[com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:16:13-18:52
+195                android:name="okhttp3.internal.platform.PlatformInitializer"
+195-->[com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:17:17-77
+196                android:value="androidx.startup" />
+196-->[com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:18:17-49
+197        </provider>
+198
+199        <activity
+199-->[androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:23:9-26:79
+200            android:name="androidx.activity.ComponentActivity"
+200-->[androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:24:13-63
+201            android:exported="true"
+201-->[androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:25:13-36
+202            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+202-->[androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:26:13-76
+203
+204        <receiver
+204-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+205            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+205-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+206            android:directBootAware="false"
+206-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+207            android:enabled="true"
+207-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+208            android:exported="true"
+208-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+209            android:permission="android.permission.DUMP" >
+209-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+210            <intent-filter>
+210-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+211                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+211-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+211-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+212            </intent-filter>
+213            <intent-filter>
+213-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+214                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+214-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+214-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+215            </intent-filter>
+216            <intent-filter>
+216-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+217                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+217-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+217-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+218            </intent-filter>
+219            <intent-filter>
+219-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+220                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+220-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+220-->[androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+221            </intent-filter>
+222        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
+223        <activity
+223-->[com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:14:9-18:65
+224            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+224-->[com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:15:13-93
+225            android:exported="false"
+225-->[com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:16:13-37
+226            android:stateNotNeeded="true"
+226-->[com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:17:13-42
+227            android:theme="@style/Theme.PlayCore.Transparent" />
+227-->[com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:18:13-62
+228    </application>
+229
+230</manifest>

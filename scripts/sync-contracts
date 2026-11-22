@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+python3 -m json.tool contracts/openapi/hawassa.v1.json >/dev/null
+npm run typecheck
+echo "Committed OpenAPI JSON and TypeScript contracts are valid."

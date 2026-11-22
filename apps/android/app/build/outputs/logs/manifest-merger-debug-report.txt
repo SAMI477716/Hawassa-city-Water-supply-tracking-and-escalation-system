@@ -1,0 +1,748 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:2:1-12:12
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:2:1-12:12
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:2:1-12:12
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:2:1-12:12
+MERGED from [com.clerk:clerk-android-ui:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/16476c92af7e40863ec6d9147149575e/transformed/clerk-android-ui-1.0.39/AndroidManifest.xml:2:1-7:12
+MERGED from [com.clerk:clerk-android-telemetry-android:1.0.6] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7e36ad8fca442da01a115ff9ef931291/transformed/telemetry/AndroidManifest.xml:2:1-7:12
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:2:1-69:12
+MERGED from [androidx.navigation3:navigation3-runtime-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6202abab3f345d9e3676b13841f42c28/transformed/navigation3-runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation3:navigation3-ui-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6b70cacddb4b66e2045095b18ed34c51/transformed/navigation3-ui/AndroidManifest.xml:2:1-7:12
+MERGED from [com.materialkolor:material-kolor-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ca3cf5b9168010d618b25ccec4011e14/transformed/material-kolor/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61db91942f120965d292ad872a68fdf5/transformed/coil-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/893fc814eeb39ddf67ca3d696988c2a8/transformed/coil-compose-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-android:1.5.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/260984a0e285ea3c42ac98635778c94c/transformed/material3/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.animation:animation-core-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/80230c28dcaa7b35bb4147ff79a3a15f/transformed/animation-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c52ab8ebda9897e7a32abd80bb35b7c2/transformed/material-ripple/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4856704a8b4a35dd2622a5cf5b67a8b3/transformed/animation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44d5d8ed8551ca03f32cf7a2317f5525/transformed/foundation-layout/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d410053c2e24a0c722af78285fc279f4/transformed/foundation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/30c9371ae201ac6e4b3171f21ed02e0d/transformed/ui-tooling-data/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f94e343981871ebb0bbc7779d755a691/transformed/ui-unit/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/917ab5cc23bed9bb0204903444270b0c/transformed/ui-graphics/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/48adcd66ca91c3be0109131eaa367dd9/transformed/ui-geometry/AndroidManifest.xml:2:1-7:12
+MERGED from [org.jetbrains.compose.ui:ui-backhandler-android-debug:1.9.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6873573f37334adae1c342770ed18b2c/transformed/ui-backhandler-debug/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/978fab26b94f004dd4b2b4e22a33224a/transformed/ui-util/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a94324eb8981da27d69f11495d04615/transformed/ui-text/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:17:1-28:12
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a7775c5e54a45cce3c3727164ba3311/transformed/coil-network-okhttp/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cfe4b9d0ddfe83d2375dfa3f229205ec/transformed/coil/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9c1c1a8941d841d11fd7643e35a25d76/transformed/coil-network-core/AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0142691d41217bb7a2047295d217a22b/transformed/coil-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8ae028d825058d85fda7adba433516b8/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:17:1-52:12
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4982e764d4d79b82ce705889fc9559d6/transformed/googleid-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.credentials:credentials:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b2f8fbfde97774faafd82b3c53596d/transformed/credentials-1.6.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.appcompat:appcompat:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44c5ab316468b83d6bccece37f79548d/transformed/appcompat-1.7.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.browser:browser:1.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/71164f4332790d4881e707614bd0c5a5/transformed/browser-1.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f17a54c70c589f780aa2c6a46f0e6fc2/transformed/activity-ktx-1.13.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:17:1-40:12
+MERGED from [com.google.android.play:integrity:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a3fb27d95414474c6bf0379a564741f/transformed/integrity-1.6.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-auth-blockstore:16.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce35489a40501da5641df5fe603f5886/transformed/play-services-auth-blockstore-16.4.0/AndroidManifest.xml:2:1-9:12
+MERGED from [com.google.android.gms:play-services-fido:21.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/080f57e6f0c96bae17f78fb74089afda/transformed/play-services-fido-21.0.0/AndroidManifest.xml:2:1-10:12
+MERGED from [com.google.android.gms:play-services-identity-credentials:16.0.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/761811475c6916a75dde18f84608d1c8/transformed/play-services-identity-credentials-16.0.0-alpha08/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1bb89f31b201bcdf04e36c84a0d166e1/transformed/play-services-auth-api-phone-18.0.2/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.10] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c003a05e3c7042fe5e0b79b8a4d9874f/transformed/play-services-auth-base-18.0.10/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a321f4eb295872913e12730b192f223c/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:16:1-26:12
+MERGED from [androidx.fragment:fragment:1.5.7] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c4a98db22448288aadb8e3ed995dc1e5/transformed/fragment-1.5.7/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/028ee194f07212b4c9bf7073a1bc3f3f/transformed/activity-1.13.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5ee5cd2c90463d933f621b4ce5548140/transformed/activity-compose-1.13.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/304073eb90334bb9c80e3c1870f87222/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.test:core-ktx:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb0ad1aafbdf6dad04e7e9273ee7123b/transformed/core-ktx-1.7.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:17:1-53:12
+MERGED from [androidx.loader:loader:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/04aa9498487fbd9add15df1c5a363a9e/transformed/loader-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/10e6ed6347eaefa3690d49ba9a89d39a/transformed/lifecycle-viewmodel-2.10.0/AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d23bf96f8694a33e90b30949a4665340/transformed/lifecycle-viewmodel/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25f4f59b127eb0b9c77e32e46526cf1e/transformed/runtime-retain/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a993b285c4f934016d22a1bdc9e89db3/transformed/navigationevent-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8aac4f41757285518ff57d6b1df5fd40/transformed/navigationevent/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/649909d218edfb2649950c789afe9241/transformed/runtime-annotation/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b409f33dcfeb3508f7c798a688ced8/transformed/runtime/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5c72bba5d45fc632ee0d9ebc53d29cbc/transformed/runtime-saveable/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b35a2aebcc888956a2ac2642445ecc53/transformed/savedstate-ktx-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9a07424fad8e555b0d29f81b2fdceac8/transformed/savedstate-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cb0d805f08ce0a73c0be1a40739dd29c/transformed/savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/15335e7f8e87ef7407b9fb8ef8ecc576/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61fdeffd6a0d8a08c6a11d4818fbe8da/transformed/graphics-shapes/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-ktx:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b80f82d73d5d93e26ddda38cd8369746/transformed/core-ktx-1.18.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5fda70315de8fd74108e8db3bc36368a/transformed/drawerlayout-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.autofill:autofill:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b4ac3596afacd2b187b0dd286c80846b/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window-core-android:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/e7cc9c87ee7ee1bc7769d9a2ee766582/transformed/window-core/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91b666b81d3723982223c7b5147a2128/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/56e1ecb2405274d96bb0ee51d6218f2d/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/83b233ef848c4821c48e58ea9cd78c27/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/dca575ccd76fc31af7bfa92a89255620/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2b894b84f9737beb41c50d533b31f9bb/transformed/emoji2-views-helper-1.4.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/55bcb4892a3acd1636ef01726e88dd9f/transformed/graphics-path-1.0.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/505cbdfa7a8421bf33bebbc83bdb4a38/transformed/lifecycle-runtime/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/023956b2e8c785b3f25073218349a698/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/792e283c8d32b0197447cb6a12e69531/transformed/lifecycle-livedata-core-2.10.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ed62253cb46fadb72e24749fa5f42eeb/transformed/lifecycle-viewmodel-ktx-2.10.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7ed16bc5f9965dbfeb484e501769a494/transformed/lifecycle-runtime-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6a925175d4ff5d894d175f88622cd8ec/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d127b94ae1c00f8e2abdc802a371be5c/transformed/material-icons-extended-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6915b84b2af2254e7d05ed1c5efd4d26/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/379ca538506780cece86b2b33955e77f/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.compose.ui:ui-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/385ab44dbd9578855369ab8622525eef/transformed/ui/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/94e3c8cfdb5817c7dd67bc9f7238cdba/transformed/ui-tooling-preview/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:17:1-29:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb05582e24cfb13010b3ef6d264681d4/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-viewtree:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fe0fbb03d77d03852fc0d94d4f6733c/transformed/core-viewtree-1.0.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.test:monitor:1.8.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a47b3e5c093052c1cf867e19054cd9d/transformed/monitor-1.8.0/AndroidManifest.xml:17:1-24:12
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:2:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/fcd0a4e42b4849dccff0c190f8bf3780/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [com.materialkolor:material-color-utilities-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/87b969cdc97067ffee453d7799c08178/transformed/material-color-utilities/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/21db011cbbcf0317bb099c2f6457bd0c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.auth0.android:jwtdecode:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a0d5b87495219c14e7ee18d010de40de/transformed/jwtdecode-2.0.4/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3f0ddca0e1d9b382283d155f8cf23964/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.tracing:tracing:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4fdee25451f44c9ee7d7e06ba4229d41/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1268454530857029830b3bea8e83344c/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/667d69c18284341af516f5239a1c1a9a/transformed/exifinterface-1.4.2/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:2:1-21:12
+	package
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:3:5-67
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:8:5-67
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:8:5-67
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:8:5-67
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:8:5-67
+	android:name
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:3:22-64
+application
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:5-11:19
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:5-11:19
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:17:5-67:19
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:17:5-67:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:23:5-50:19
+MERGED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:23:5-50:19
+MERGED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:22:5-38:19
+MERGED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:22:5-38:19
+MERGED from [com.google.android.play:integrity:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a3fb27d95414474c6bf0379a564741f/transformed/integrity-1.6.0/AndroidManifest.xml:5:5-6:19
+MERGED from [com.google.android.play:integrity:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a3fb27d95414474c6bf0379a564741f/transformed/integrity-1.6.0/AndroidManifest.xml:5:5-6:19
+MERGED from [com.google.android.gms:play-services-auth-blockstore:16.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce35489a40501da5641df5fe603f5886/transformed/play-services-auth-blockstore-16.4.0/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-auth-blockstore:16.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce35489a40501da5641df5fe603f5886/transformed/play-services-auth-blockstore-16.4.0/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-fido:21.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/080f57e6f0c96bae17f78fb74089afda/transformed/play-services-fido-21.0.0/AndroidManifest.xml:7:5-8:19
+MERGED from [com.google.android.gms:play-services-fido:21.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/080f57e6f0c96bae17f78fb74089afda/transformed/play-services-fido-21.0.0/AndroidManifest.xml:7:5-8:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a321f4eb295872913e12730b192f223c/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a321f4eb295872913e12730b192f223c/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:20:5-24:19
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:20:5-24:19
+MERGED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:26:5-51:19
+MERGED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:26:5-51:19
+MERGED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:22:5-27:19
+MERGED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:22:5-27:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:23:5-53:19
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:10:5-20:19
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:10:5-20:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/fcd0a4e42b4849dccff0c190f8bf3780/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/fcd0a4e42b4849dccff0c190f8bf3780/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:23:5-29:19
+MERGED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:11:5-19:19
+MERGED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:11:5-19:19
+	android:extractNativeLibs
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:114-140
+	android:label
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:81-113
+	android:allowBackup
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:53-80
+	android:theme
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:141-182
+	android:usesCleartextTraffic
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:183-218
+	android:name
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:4:18-52
+activity#et.hawassawater.citizen.MainActivity
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:9-10:20
+	android:exported
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:48-71
+	android:name
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:5:19-47
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:6:13-9:29
+action#android.intent.action.MAIN
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:7:17-69
+	android:name
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:7:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:17-77
+	android:name
+		ADDED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml:8:27-74
+uses-sdk
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+MERGED from [com.clerk:clerk-android-ui:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/16476c92af7e40863ec6d9147149575e/transformed/clerk-android-ui-1.0.39/AndroidManifest.xml:5:5-44
+MERGED from [com.clerk:clerk-android-ui:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/16476c92af7e40863ec6d9147149575e/transformed/clerk-android-ui-1.0.39/AndroidManifest.xml:5:5-44
+MERGED from [com.clerk:clerk-android-telemetry-android:1.0.6] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7e36ad8fca442da01a115ff9ef931291/transformed/telemetry/AndroidManifest.xml:5:5-44
+MERGED from [com.clerk:clerk-android-telemetry-android:1.0.6] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7e36ad8fca442da01a115ff9ef931291/transformed/telemetry/AndroidManifest.xml:5:5-44
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:6:5-44
+MERGED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:6:5-44
+MERGED from [androidx.navigation3:navigation3-runtime-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6202abab3f345d9e3676b13841f42c28/transformed/navigation3-runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation3:navigation3-runtime-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6202abab3f345d9e3676b13841f42c28/transformed/navigation3-runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation3:navigation3-ui-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6b70cacddb4b66e2045095b18ed34c51/transformed/navigation3-ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation3:navigation3-ui-android:1.1.5] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6b70cacddb4b66e2045095b18ed34c51/transformed/navigation3-ui/AndroidManifest.xml:5:5-44
+MERGED from [com.materialkolor:material-kolor-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ca3cf5b9168010d618b25ccec4011e14/transformed/material-kolor/AndroidManifest.xml:5:5-44
+MERGED from [com.materialkolor:material-kolor-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ca3cf5b9168010d618b25ccec4011e14/transformed/material-kolor/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61db91942f120965d292ad872a68fdf5/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61db91942f120965d292ad872a68fdf5/transformed/coil-compose/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/893fc814eeb39ddf67ca3d696988c2a8/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/893fc814eeb39ddf67ca3d696988c2a8/transformed/coil-compose-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/260984a0e285ea3c42ac98635778c94c/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.5.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/260984a0e285ea3c42ac98635778c94c/transformed/material3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/80230c28dcaa7b35bb4147ff79a3a15f/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/80230c28dcaa7b35bb4147ff79a3a15f/transformed/animation-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c52ab8ebda9897e7a32abd80bb35b7c2/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c52ab8ebda9897e7a32abd80bb35b7c2/transformed/material-ripple/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4856704a8b4a35dd2622a5cf5b67a8b3/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4856704a8b4a35dd2622a5cf5b67a8b3/transformed/animation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44d5d8ed8551ca03f32cf7a2317f5525/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44d5d8ed8551ca03f32cf7a2317f5525/transformed/foundation-layout/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d410053c2e24a0c722af78285fc279f4/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d410053c2e24a0c722af78285fc279f4/transformed/foundation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/30c9371ae201ac6e4b3171f21ed02e0d/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/30c9371ae201ac6e4b3171f21ed02e0d/transformed/ui-tooling-data/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f94e343981871ebb0bbc7779d755a691/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f94e343981871ebb0bbc7779d755a691/transformed/ui-unit/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/917ab5cc23bed9bb0204903444270b0c/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/917ab5cc23bed9bb0204903444270b0c/transformed/ui-graphics/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/48adcd66ca91c3be0109131eaa367dd9/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/48adcd66ca91c3be0109131eaa367dd9/transformed/ui-geometry/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-backhandler-android-debug:1.9.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6873573f37334adae1c342770ed18b2c/transformed/ui-backhandler-debug/AndroidManifest.xml:5:5-44
+MERGED from [org.jetbrains.compose.ui:ui-backhandler-android-debug:1.9.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6873573f37334adae1c342770ed18b2c/transformed/ui-backhandler-debug/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/978fab26b94f004dd4b2b4e22a33224a/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/978fab26b94f004dd4b2b4e22a33224a/transformed/ui-util/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a94324eb8981da27d69f11495d04615/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a94324eb8981da27d69f11495d04615/transformed/ui-text/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:20:5-44
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a7775c5e54a45cce3c3727164ba3311/transformed/coil-network-okhttp/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-okhttp-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a7775c5e54a45cce3c3727164ba3311/transformed/coil-network-okhttp/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cfe4b9d0ddfe83d2375dfa3f229205ec/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cfe4b9d0ddfe83d2375dfa3f229205ec/transformed/coil/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9c1c1a8941d841d11fd7643e35a25d76/transformed/coil-network-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-network-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9c1c1a8941d841d11fd7643e35a25d76/transformed/coil-network-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0142691d41217bb7a2047295d217a22b/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0142691d41217bb7a2047295d217a22b/transformed/coil-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8ae028d825058d85fda7adba433516b8/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8ae028d825058d85fda7adba433516b8/transformed/appcompat-resources-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:21:5-44
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4982e764d4d79b82ce705889fc9559d6/transformed/googleid-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.libraries.identity.googleid:googleid:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4982e764d4d79b82ce705889fc9559d6/transformed/googleid-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.credentials:credentials:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b2f8fbfde97774faafd82b3c53596d/transformed/credentials-1.6.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.credentials:credentials:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b2f8fbfde97774faafd82b3c53596d/transformed/credentials-1.6.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.appcompat:appcompat:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44c5ab316468b83d6bccece37f79548d/transformed/appcompat-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat:1.7.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/44c5ab316468b83d6bccece37f79548d/transformed/appcompat-1.7.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/71164f4332790d4881e707614bd0c5a5/transformed/browser-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.browser:browser:1.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/71164f4332790d4881e707614bd0c5a5/transformed/browser-1.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f17a54c70c589f780aa2c6a46f0e6fc2/transformed/activity-ktx-1.13.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f17a54c70c589f780aa2c6a46f0e6fc2/transformed/activity-ktx-1.13.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.play:integrity:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a3fb27d95414474c6bf0379a564741f/transformed/integrity-1.6.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.play:integrity:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/0a3fb27d95414474c6bf0379a564741f/transformed/integrity-1.6.0/AndroidManifest.xml:4:5-44
+MERGED from [com.google.android.gms:play-services-auth-blockstore:16.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce35489a40501da5641df5fe603f5886/transformed/play-services-auth-blockstore-16.4.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-blockstore:16.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce35489a40501da5641df5fe603f5886/transformed/play-services-auth-blockstore-16.4.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-fido:21.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/080f57e6f0c96bae17f78fb74089afda/transformed/play-services-fido-21.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-fido:21.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/080f57e6f0c96bae17f78fb74089afda/transformed/play-services-fido-21.0.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-identity-credentials:16.0.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/761811475c6916a75dde18f84608d1c8/transformed/play-services-identity-credentials-16.0.0-alpha08/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-identity-credentials:16.0.0-alpha08] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/761811475c6916a75dde18f84608d1c8/transformed/play-services-identity-credentials-16.0.0-alpha08/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1bb89f31b201bcdf04e36c84a0d166e1/transformed/play-services-auth-api-phone-18.0.2/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-api-phone:18.0.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1bb89f31b201bcdf04e36c84a0d166e1/transformed/play-services-auth-api-phone-18.0.2/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.10] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c003a05e3c7042fe5e0b79b8a4d9874f/transformed/play-services-auth-base-18.0.10/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-auth-base:18.0.10] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c003a05e3c7042fe5e0b79b8a4d9874f/transformed/play-services-auth-base-18.0.10/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a321f4eb295872913e12730b192f223c/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a321f4eb295872913e12730b192f223c/transformed/play-services-tasks-18.2.0/AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:18:5-43
+MERGED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:18:5-43
+MERGED from [androidx.fragment:fragment:1.5.7] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c4a98db22448288aadb8e3ed995dc1e5/transformed/fragment-1.5.7/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.7] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c4a98db22448288aadb8e3ed995dc1e5/transformed/fragment-1.5.7/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/028ee194f07212b4c9bf7073a1bc3f3f/transformed/activity-1.13.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/028ee194f07212b4c9bf7073a1bc3f3f/transformed/activity-1.13.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5ee5cd2c90463d933f621b4ce5548140/transformed/activity-compose-1.13.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.13.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5ee5cd2c90463d933f621b4ce5548140/transformed/activity-compose-1.13.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/304073eb90334bb9c80e3c1870f87222/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/304073eb90334bb9c80e3c1870f87222/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.test:core-ktx:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb0ad1aafbdf6dad04e7e9273ee7123b/transformed/core-ktx-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.test:core-ktx:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb0ad1aafbdf6dad04e7e9273ee7123b/transformed/core-ktx-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.loader:loader:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/04aa9498487fbd9add15df1c5a363a9e/transformed/loader-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.loader:loader:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/04aa9498487fbd9add15df1c5a363a9e/transformed/loader-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/10e6ed6347eaefa3690d49ba9a89d39a/transformed/lifecycle-viewmodel-2.10.0/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/10e6ed6347eaefa3690d49ba9a89d39a/transformed/lifecycle-viewmodel-2.10.0/AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d23bf96f8694a33e90b30949a4665340/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d23bf96f8694a33e90b30949a4665340/transformed/lifecycle-viewmodel/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25f4f59b127eb0b9c77e32e46526cf1e/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25f4f59b127eb0b9c77e32e46526cf1e/transformed/runtime-retain/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a993b285c4f934016d22a1bdc9e89db3/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a993b285c4f934016d22a1bdc9e89db3/transformed/navigationevent-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8aac4f41757285518ff57d6b1df5fd40/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.1.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8aac4f41757285518ff57d6b1df5fd40/transformed/navigationevent/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/649909d218edfb2649950c789afe9241/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/649909d218edfb2649950c789afe9241/transformed/runtime-annotation/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b409f33dcfeb3508f7c798a688ced8/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/25b409f33dcfeb3508f7c798a688ced8/transformed/runtime/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5c72bba5d45fc632ee0d9ebc53d29cbc/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5c72bba5d45fc632ee0d9ebc53d29cbc/transformed/runtime-saveable/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b35a2aebcc888956a2ac2642445ecc53/transformed/savedstate-ktx-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b35a2aebcc888956a2ac2642445ecc53/transformed/savedstate-ktx-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9a07424fad8e555b0d29f81b2fdceac8/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9a07424fad8e555b0d29f81b2fdceac8/transformed/savedstate-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cb0d805f08ce0a73c0be1a40739dd29c/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/cb0d805f08ce0a73c0be1a40739dd29c/transformed/savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/15335e7f8e87ef7407b9fb8ef8ecc576/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/15335e7f8e87ef7407b9fb8ef8ecc576/transformed/lifecycle-viewmodel-savedstate/AndroidManifest.xml:20:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61fdeffd6a0d8a08c6a11d4818fbe8da/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-shapes-android:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/61fdeffd6a0d8a08c6a11d4818fbe8da/transformed/graphics-shapes/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b80f82d73d5d93e26ddda38cd8369746/transformed/core-ktx-1.18.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b80f82d73d5d93e26ddda38cd8369746/transformed/core-ktx-1.18.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5fda70315de8fd74108e8db3bc36368a/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/5fda70315de8fd74108e8db3bc36368a/transformed/drawerlayout-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b4ac3596afacd2b187b0dd286c80846b/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/b4ac3596afacd2b187b0dd286c80846b/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window-core-android:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/e7cc9c87ee7ee1bc7769d9a2ee766582/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window-core-android:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/e7cc9c87ee7ee1bc7769d9a2ee766582/transformed/window-core/AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91b666b81d3723982223c7b5147a2128/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91b666b81d3723982223c7b5147a2128/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/56e1ecb2405274d96bb0ee51d6218f2d/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/56e1ecb2405274d96bb0ee51d6218f2d/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager:viewpager:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/83b233ef848c4821c48e58ea9cd78c27/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/83b233ef848c4821c48e58ea9cd78c27/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/dca575ccd76fc31af7bfa92a89255620/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/dca575ccd76fc31af7bfa92a89255620/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2b894b84f9737beb41c50d533b31f9bb/transformed/emoji2-views-helper-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2b894b84f9737beb41c50d533b31f9bb/transformed/emoji2-views-helper-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/55bcb4892a3acd1636ef01726e88dd9f/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/55bcb4892a3acd1636ef01726e88dd9f/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/505cbdfa7a8421bf33bebbc83bdb4a38/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/505cbdfa7a8421bf33bebbc83bdb4a38/transformed/lifecycle-runtime/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/023956b2e8c785b3f25073218349a698/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/023956b2e8c785b3f25073218349a698/transformed/lifecycle-runtime-ktx/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/792e283c8d32b0197447cb6a12e69531/transformed/lifecycle-livedata-core-2.10.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/792e283c8d32b0197447cb6a12e69531/transformed/lifecycle-livedata-core-2.10.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ed62253cb46fadb72e24749fa5f42eeb/transformed/lifecycle-viewmodel-ktx-2.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ed62253cb46fadb72e24749fa5f42eeb/transformed/lifecycle-viewmodel-ktx-2.10.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7ed16bc5f9965dbfeb484e501769a494/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/7ed16bc5f9965dbfeb484e501769a494/transformed/lifecycle-runtime-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6a925175d4ff5d894d175f88622cd8ec/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6a925175d4ff5d894d175f88622cd8ec/transformed/lifecycle-viewmodel-compose/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d127b94ae1c00f8e2abdc802a371be5c/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d127b94ae1c00f8e2abdc802a371be5c/transformed/material-icons-extended-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6915b84b2af2254e7d05ed1c5efd4d26/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/6915b84b2af2254e7d05ed1c5efd4d26/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/379ca538506780cece86b2b33955e77f/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/379ca538506780cece86b2b33955e77f/transformed/accompanist-drawablepainter-0.37.3/AndroidManifest.xml:21:5-44
+MERGED from [androidx.compose.ui:ui-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/385ab44dbd9578855369ab8622525eef/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/385ab44dbd9578855369ab8622525eef/transformed/ui/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/94e3c8cfdb5817c7dd67bc9f7238cdba/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/94e3c8cfdb5817c7dd67bc9f7238cdba/transformed/ui-tooling-preview/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb05582e24cfb13010b3ef6d264681d4/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/eb05582e24cfb13010b3ef6d264681d4/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fe0fbb03d77d03852fc0d94d4f6733c/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fe0fbb03d77d03852fc0d94d4f6733c/transformed/core-viewtree-1.0.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.test:monitor:1.8.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a47b3e5c093052c1cf867e19054cd9d/transformed/monitor-1.8.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.test:monitor:1.8.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2a47b3e5c093052c1cf867e19054cd9d/transformed/monitor-1.8.0/AndroidManifest.xml:20:5-22:41
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:6:5-44
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:6:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/fcd0a4e42b4849dccff0c190f8bf3780/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/fcd0a4e42b4849dccff0c190f8bf3780/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [com.materialkolor:material-color-utilities-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/87b969cdc97067ffee453d7799c08178/transformed/material-color-utilities/AndroidManifest.xml:5:5-44
+MERGED from [com.materialkolor:material-color-utilities-android:4.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/87b969cdc97067ffee453d7799c08178/transformed/material-color-utilities/AndroidManifest.xml:5:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/21db011cbbcf0317bb099c2f6457bd0c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/21db011cbbcf0317bb099c2f6457bd0c/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [com.auth0.android:jwtdecode:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a0d5b87495219c14e7ee18d010de40de/transformed/jwtdecode-2.0.4/AndroidManifest.xml:7:5-9:41
+MERGED from [com.auth0.android:jwtdecode:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/a0d5b87495219c14e7ee18d010de40de/transformed/jwtdecode-2.0.4/AndroidManifest.xml:7:5-9:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3f0ddca0e1d9b382283d155f8cf23964/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3f0ddca0e1d9b382283d155f8cf23964/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4fdee25451f44c9ee7d7e06ba4229d41/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/4fdee25451f44c9ee7d7e06ba4229d41/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1268454530857029830b3bea8e83344c/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/1268454530857029830b3bea8e83344c/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/667d69c18284341af516f5239a1c1a9a/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.2] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/667d69c18284341af516f5239a1c1a9a/transformed/exifinterface-1.4.2/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:7:5-9:41
+MERGED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:7:5-9:41
+	android:targetSdkVersion
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/AndroidManifest.xml
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:9:5-79
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:9:22-76
+queries
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:11:5-15:15
+intent#action:name:com.clerk.api.action.SHARED_SESSION_SYNC
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:12:9-14:18
+action#com.clerk.api.action.SHARED_SESSION_SYNC
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:13-79
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:13:21-76
+provider#com.clerk.api.sharedsession.SharedSessionSyncProvider
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:24:9-34:20
+	android:grantUriPermissions
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:29:13-48
+	android:enabled
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:27:13-36
+	android:authorities
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:26:13-77
+	android:exported
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:28:13-36
+	tools:ignore
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:30:13-51
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:25:13-81
+intent-filter#action:name:com.clerk.api.action.SHARED_SESSION_SYNC
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:31:13-33:29
+activity#com.clerk.api.sso.SSOManagerActivity
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:36:9-41:61
+	android:launchMode
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:40:13-44
+	android:exported
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:39:13-37
+	android:configChanges
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:38:13-115
+	android:theme
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:41:13-58
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:37:13-64
+activity#com.clerk.api.sso.SSOReceiverActivity
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:42:9-66:20
+	android:exported
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:44:13-36
+	android:theme
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:45:13-58
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:43:13-65
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:${applicationId}.callback+data:scheme:clerk
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:46:13-55:29
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:et.hawassawater.citizen.callback+data:scheme:clerk
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:46:13-55:29
+action#android.intent.action.VIEW
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:17-69
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:47:25-66
+category#android.intent.category.DEFAULT
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:17-76
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:49:27-73
+category#android.intent.category.BROWSABLE
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:17-78
+	android:name
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:50:27-75
+data
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:52:17-54:46
+	android:host
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:53:21-61
+	android:scheme
+		ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:54:21-43
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:${applicationId}.oauth+data:scheme:clerk
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:56:13-65:29
+intent-filter#action:name:android.intent.action.VIEW+category:name:android.intent.category.BROWSABLE+category:name:android.intent.category.DEFAULT+data:host:et.hawassawater.citizen.oauth+data:scheme:clerk
+ADDED from [com.clerk:clerk-android-api:1.0.39] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f08b533e628e5154fc06226ca34fa430/transformed/clerk-android-api-1.0.39/AndroidManifest.xml:56:13-65:29
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/91ead922cacda4edb5a56a43ab5eab31/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+service#androidx.credentials.playservices.CredentialProviderMetadataHolder
+ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:24:9-32:19
+	android:enabled
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:26:13-35
+	android:exported
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:28:13-60
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:25:13-94
+meta-data#androidx.credentials.CREDENTIAL_PROVIDER_KEY
+ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:29:13-31:104
+	android:value
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:31:17-101
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:30:17-76
+activity#androidx.credentials.playservices.controllers.identityauth.HiddenActivity
+ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:34:9-41:20
+	android:fitsSystemWindows
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:39:13-45
+	android:enabled
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:38:13-37
+	android:configChanges
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:36:13-87
+	android:theme
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:40:13-48
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:35:13-101
+activity#androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity
+ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:42:9-49:20
+	android:fitsSystemWindows
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:47:13-45
+	android:enabled
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:45:13-35
+	android:exported
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:46:13-37
+	android:configChanges
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:44:13-87
+	android:theme
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:48:13-48
+	android:name
+		ADDED from [androidx.credentials:credentials-play-services-auth:1.6.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/c1771991517317fad693739afe171a7a/transformed/credentials-play-services-auth-1.6.0/AndroidManifest.xml:43:13-129
+uses-permission#android.permission.USE_BIOMETRIC
+ADDED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:24:5-72
+	android:name
+		ADDED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:24:22-69
+uses-permission#android.permission.USE_FINGERPRINT
+ADDED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:27:5-74
+	android:name
+		ADDED from [androidx.biometric:biometric:1.1.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/90897f22aba70abb4e2356df2ba89fb4/transformed/biometric-1.1.0/AndroidManifest.xml:27:22-71
+activity#com.google.android.gms.auth.api.signin.internal.SignInHubActivity
+ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:23:9-27:75
+	android:excludeFromRecents
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:25:13-46
+	android:exported
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:26:13-37
+	android:theme
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:27:13-72
+	android:name
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:24:13-93
+service#com.google.android.gms.auth.api.signin.RevocationBoundService
+ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:33:9-37:51
+	android:exported
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:35:13-36
+	android:visibleToInstantApps
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:37:13-48
+	android:permission
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:36:13-107
+	android:name
+		ADDED from [com.google.android.gms:play-services-auth:21.1.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f6c2d563fb886d11426a4e838d9567aa/transformed/play-services-auth-21.1.1/AndroidManifest.xml:34:13-89
+activity#com.google.android.gms.common.api.GoogleApiActivity
+ADDED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+	android:exported
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+	android:theme
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+	android:name
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/d4648e561a638434e6233572c1cdc1be/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+meta-data#com.google.android.gms.version
+ADDED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:21:9-23:69
+	android:value
+		ADDED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:23:13-66
+	android:name
+		ADDED from [com.google.android.gms:play-services-basement:18.9.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2983a37f3510a477c8db03edd6843766/transformed/play-services-basement-18.9.0/AndroidManifest.xml:22:13-58
+uses-permission#android.permission.REORDER_TASKS
+ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:24:5-72
+	android:name
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:24:22-69
+activity#androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity
+ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:27:9-34:20
+	android:exported
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:29:13-36
+	android:theme
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:30:13-56
+	android:name
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:28:13-99
+intent-filter#category:name:android.intent.category.LAUNCHER
+ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:13-33:29
+	android:priority
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:31:28-51
+activity#androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity
+ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:35:9-42:20
+	android:exported
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:37:13-36
+	android:theme
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:38:13-56
+	android:name
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:36:13-95
+activity#androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity
+ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:43:9-50:20
+	android:exported
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:45:13-36
+	android:theme
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:46:13-62
+	android:name
+		ADDED from [androidx.test:core:1.7.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/ce3013cd62f6d62c52d0203c50e18e85/transformed/core-1.7.0/AndroidManifest.xml:44:13-103
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/187f69613a227c0b4cfa2298851c28ed/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:24:9-32:20
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:11:9-19:20
+MERGED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:11:9-19:20
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:24:9-28:34
+MERGED from [androidx.startup:startup-runtime:1.2.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/8cb806d17419449c595b7ba92f68cd77/transformed/startup-runtime-1.2.0/AndroidManifest.xml:24:9-28:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/93fe823ce6c9f803fbc75a882aaed613/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+permission#et.hawassawater.citizen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+uses-permission#et.hawassawater.citizen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.18.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/69ced1530255c9ceadd0ba8d46b16e5a/transformed/core-1.18.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/3e7fc5f17230126a7b89f2493e94995f/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
+activity#androidx.activity.ComponentActivity
+ADDED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:23:9-26:79
+	android:exported
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:25:13-36
+	android:theme
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:26:13-76
+	android:name
+		ADDED from [androidx.compose.ui:ui-test-manifest:1.12.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/f993b64d31565d940a11385836471580/transformed/ui-test-manifest-1.12.1/AndroidManifest.xml:24:13-63
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/2fffeca0fc5c4383ce854e100890c3f4/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+meta-data#okhttp3.internal.platform.PlatformInitializer
+ADDED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:16:13-18:52
+	android:value
+		ADDED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:18:17-49
+	android:name
+		ADDED from [com.squareup.okhttp3:okhttp-android:5.4.0] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/565f4b33ad145ea1e2f0eb5762b58f3c/transformed/okhttp/AndroidManifest.xml:17:17-77
+activity#com.google.android.play.core.common.PlayCoreDialogWrapperActivity
+ADDED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:14:9-18:65
+	android:stateNotNeeded
+		ADDED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:17:13-42
+	android:exported
+		ADDED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:16:13-37
+	android:theme
+		ADDED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:18:13-62
+	android:name
+		ADDED from [com.google.android.play:core-common:2.0.4] /private/tmp/hawassa-gradle/caches/9.6.0/transforms/9d3d959fdac4ad50278476866d579a13/transformed/core-common-2.0.4/AndroidManifest.xml:15:13-93

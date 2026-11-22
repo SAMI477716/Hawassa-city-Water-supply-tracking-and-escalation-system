@@ -1,0 +1,57 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hawassa Water Service API",
+    "version": "1.0.0-demo",
+    "description": "Versioned review-demo contract. Bearer sessions are validated by the API; authorization is household, property, role, and branch scoped."
+  },
+  "servers": [{ "url": "/api/v1" }],
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/me": {
+      "get": { "operationId": "getMe", "responses": { "200": { "description": "Current local account", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Account" } } } }, "403": { "$ref": "#/components/responses/Problem" } } },
+      "patch": { "operationId": "updatePreferences", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["locale"], "properties": { "locale": { "type": "string", "enum": ["en", "am", "sid"] } } } } } }, "responses": { "200": { "description": "Preferences updated" }, "422": { "$ref": "#/components/responses/Problem" } } }
+    },
+    "/auth/telegram/challenges": { "post": { "security": [], "operationId": "startTelegramChallenge", "responses": { "201": { "description": "Challenge started" }, "503": { "$ref": "#/components/responses/Problem" } } } },
+    "/auth/telegram/challenges/{id}/verify": { "post": { "security": [], "operationId": "verifyTelegramChallenge", "parameters": [{ "$ref": "#/components/parameters/ChallengeId" }], "responses": { "200": { "description": "One-time Clerk sign-in ticket" }, "409": { "$ref": "#/components/responses/Problem" }, "503": { "$ref": "#/components/responses/Problem" } } } },
+    "/households": { "post": { "operationId": "createHousehold", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["displayName"], "properties": { "displayName": { "type": "string", "minLength": 2 }, "locale": { "type": "string", "enum": ["en", "am", "sid"] } } } } } }, "responses": { "201": { "description": "Household linked" }, "409": { "$ref": "#/components/responses/Problem" } } } },
+    "/properties": { "get": { "operationId": "listProperties", "responses": { "200": { "description": "Authorized properties", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Property" } } } } } } } },
+    "/catalog/categories": { "get": { "security": [], "operationId": "getCategories", "responses": { "200": { "description": "Enabled category definitions", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } } } } } } } },
+    "/cases": {
+      "post": { "operationId": "createCase", "parameters": [{ "$ref": "#/components/parameters/IdempotencyKey" }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateCase" } } } }, "responses": { "201": { "description": "Created once", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Case" } } } }, "200": { "description": "Same idempotent result" }, "409": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } },
+      "get": { "operationId": "listCases", "parameters": [{ "$ref": "#/components/parameters/Page" }, { "$ref": "#/components/parameters/PageSize" }], "responses": { "200": { "description": "Stable, paginated authorized cases" } } }
+    },
+    "/cases/{reference}": { "get": { "operationId": "getCase", "parameters": [{ "$ref": "#/components/parameters/Reference" }], "responses": { "200": { "description": "Authorized case detail" }, "404": { "description": "Absent or outside scope" } } } },
+    "/cases/{reference}/information-responses": { "post": { "operationId": "respondToInformationRequest", "parameters": [{ "$ref": "#/components/parameters/Reference" }, { "$ref": "#/components/parameters/IdempotencyKey" }], "responses": { "201": { "description": "Response appended" }, "409": { "$ref": "#/components/responses/Problem" } } } },
+    "/cases/{reference}/escalations": { "post": { "operationId": "createEscalation", "parameters": [{ "$ref": "#/components/parameters/Reference" }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["reason"], "properties": { "reason": { "type": "string", "minLength": 12, "maxLength": 2000 } } } } } }, "responses": { "201": { "description": "Escalation created" }, "409": { "$ref": "#/components/responses/Problem" } } } },
+    "/notifications": { "get": { "operationId": "listNotifications", "responses": { "200": { "description": "Recipient notifications" } } } },
+    "/notifications/{id}": { "patch": { "operationId": "markNotificationRead", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }], "responses": { "204": { "description": "Read state updated" }, "404": { "description": "Not recipient" } } } },
+    "/staff/cases": { "get": { "operationId": "listStaffCases", "parameters": [{ "name": "status", "in": "query", "schema": { "$ref": "#/components/schemas/CaseStatus" } }], "responses": { "200": { "description": "Branch-scoped queue" }, "403": { "$ref": "#/components/responses/Problem" } } } },
+    "/staff/cases/{reference}/actions": { "post": { "operationId": "actOnCase", "parameters": [{ "$ref": "#/components/parameters/Reference" }], "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/StaffAction" } } } }, "responses": { "200": { "description": "Case updated and audited" }, "409": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } } },
+    "/staff/escalations": { "get": { "operationId": "listStaffEscalations", "responses": { "200": { "description": "Branch-scoped escalation queue" } } } },
+    "/staff/reports/summary": { "get": { "operationId": "getReportSummary", "responses": { "200": { "description": "Permission-scoped summary" } } } },
+    "/staff/reports/cases.csv": { "get": { "operationId": "exportCases", "responses": { "200": { "description": "UTF-8 CSV; private fields excluded", "content": { "text/csv": { "schema": { "type": "string" } } } } } } }
+  },
+  "components": {
+    "securitySchemes": { "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } },
+    "parameters": {
+      "Reference": { "name": "reference", "in": "path", "required": true, "schema": { "type": "string", "maxLength": 32 } },
+      "ChallengeId": { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+      "IdempotencyKey": { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string", "minLength": 8, "maxLength": 100 } },
+      "Page": { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+      "PageSize": { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 } }
+    },
+    "responses": { "Problem": { "description": "Stable problem details", "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } } } },
+    "schemas": {
+      "Account": { "type": "object", "required": ["id", "displayName", "kind", "preferredLocale"], "properties": { "id": { "type": "string", "format": "uuid" }, "displayName": { "type": "string" }, "kind": { "type": "string", "enum": ["citizen", "staff"] }, "preferredLocale": { "type": "string", "enum": ["en", "am", "sid"] }, "branchId": { "type": ["string", "null"], "format": "uuid" }, "roleCode": { "type": ["string", "null"] } } },
+      "Property": { "type": "object", "required": ["id", "householdId", "branchId", "label", "address"], "properties": { "id": { "type": "string", "format": "uuid" }, "householdId": { "type": "string", "format": "uuid" }, "branchId": { "type": "string", "format": "uuid" }, "label": { "type": "string" }, "address": { "type": "string" }, "waterCustomerNumber": { "type": ["string", "null"] } } },
+      "Category": { "type": "object", "required": ["code", "kind", "nameKey", "active"], "properties": { "code": { "type": "string" }, "kind": { "$ref": "#/components/schemas/CaseKind" }, "nameKey": { "type": "string" }, "active": { "type": "boolean" } } },
+      "CaseKind": { "type": "string", "enum": ["service_request", "complaint"] },
+      "CaseStatus": { "type": "string", "enum": ["submitted", "under_review", "awaiting_information", "assigned", "in_progress", "resolved", "closed", "rejected"] },
+      "CreateCase": { "type": "object", "required": ["kind", "categoryCode", "propertyId", "description", "details"], "properties": { "kind": { "$ref": "#/components/schemas/CaseKind" }, "categoryCode": { "type": "string" }, "propertyId": { "type": "string", "format": "uuid" }, "description": { "type": "string", "minLength": 12, "maxLength": 4000 }, "details": { "type": "object", "additionalProperties": true }, "relatedRequestReference": { "type": ["string", "null"] }, "attachmentIds": { "type": "array", "maxItems": 3, "items": { "type": "string", "format": "uuid" } } } },
+      "Case": { "type": "object", "required": ["id", "reference", "kind", "categoryCode", "propertyId", "branchId", "status", "submittedAt", "version"], "properties": { "id": { "type": "string", "format": "uuid" }, "reference": { "type": "string" }, "kind": { "$ref": "#/components/schemas/CaseKind" }, "categoryCode": { "type": "string" }, "propertyId": { "type": "string", "format": "uuid" }, "branchId": { "type": "string", "format": "uuid" }, "status": { "$ref": "#/components/schemas/CaseStatus" }, "submittedAt": { "type": "string", "format": "date-time" }, "acceptedAt": { "type": ["string", "null"], "format": "date-time" }, "resolvedAt": { "type": ["string", "null"], "format": "date-time" }, "version": { "type": "integer", "minimum": 1 } } },
+      "StaffAction": { "type": "object", "required": ["action", "expectedVersion", "note"], "properties": { "action": { "type": "string", "enum": ["accept", "request_information", "assign", "record_milestone", "publish_update", "resolve", "close", "reject"] }, "expectedVersion": { "type": "integer", "minimum": 1 }, "note": { "type": "string", "minLength": 3, "maxLength": 3000 }, "internal": { "type": "boolean", "default": false }, "assignedStaffId": { "type": ["string", "null"], "format": "uuid" } } },
+      "Problem": { "type": "object", "required": ["type", "title", "status", "code"], "properties": { "type": { "type": "string", "format": "uri" }, "title": { "type": "string" }, "status": { "type": "integer" }, "code": { "type": "string" }, "detail": { "type": "string" }, "errors": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }, "traceId": { "type": "string" } } }
+    }
+  }
+}

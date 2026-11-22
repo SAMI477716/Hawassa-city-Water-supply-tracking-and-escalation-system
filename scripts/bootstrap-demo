@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+set -eu
+command -v node >/dev/null || { echo "Node.js 22+ is required" >&2; exit 1; }
+command -v dotnet >/dev/null || { echo ".NET SDK 10 is required for API bootstrap" >&2; exit 1; }
+command -v docker >/dev/null || { echo "Docker is required for local SQL Server" >&2; exit 1; }
+npm install
+docker compose -f infra/compose.yaml up -d
+dotnet restore HawassaWaterService.sln
+dotnet ef database update --project services/api/src/Hawassa.Infrastructure --startup-project services/api/src/Hawassa.Api
+echo "Demo dependencies, database, and seed migration are ready."

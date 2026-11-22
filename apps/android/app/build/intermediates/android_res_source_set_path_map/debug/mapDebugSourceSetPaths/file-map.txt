@@ -1,0 +1,8 @@
+et.hawassawater.citizen.app-pngs-0 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/build/generated/res/pngs/debug
+et.hawassawater.citizen.app-updated_navigation_xml-1 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/build/generated/updated_navigation_xml/debug
+et.hawassawater.citizen.app-packageDebugResources-2 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+et.hawassawater.citizen.app-packageDebugResources-3 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+et.hawassawater.citizen.app-debug-4 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/build/intermediates/merged_res/debug/mergeDebugResources
+et.hawassawater.citizen.app-debug-5 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/debug/res
+et.hawassawater.citizen.app-main-6 /Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/res
+gradleHome-0 /private/tmp/hawassa-gradle

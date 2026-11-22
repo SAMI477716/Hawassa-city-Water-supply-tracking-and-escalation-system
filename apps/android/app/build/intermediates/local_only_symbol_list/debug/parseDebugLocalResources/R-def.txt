@@ -1,0 +1,10 @@
+R_DEF: Internal format may change without notice
+local
+string app_name
+string complaint
+string inbox
+string my_cases
+string new_request
+string settings
+string welcome
+style Theme.HawassaWater

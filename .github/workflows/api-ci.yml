@@ -1,0 +1,24 @@
+name: API CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: Replace_me_123!
+        ports: [1433:1433]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with: { dotnet-version: 10.0.x }
+      - run: dotnet restore HawassaWaterService.sln
+      - run: dotnet build HawassaWaterService.sln --no-restore --configuration Release
+      - run: dotnet test HawassaWaterService.sln --no-build --configuration Release
+      - name: Verify committed OpenAPI JSON
+        run: python3 -m json.tool contracts/openapi/hawassa.v1.json >/dev/null

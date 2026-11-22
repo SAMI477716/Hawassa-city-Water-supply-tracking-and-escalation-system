@@ -1,0 +1,26 @@
+{
+    "logs": [
+        {
+            "outputFile": "et.hawassawater.citizen.app-mergeDebugResources-1:/values-sid/values-sid.xml",
+            "map": [
+                {
+                    "source": "/Users/anteneh/Documents/Repos/Hawassa-city-Water-supply-tracking-and-escalation-system/apps/android/app/src/main/res/values-b+sid/strings.xml",
+                    "from": {
+                        "startLines": "0,0,0,0,0,0,0",
+                        "startColumns": "11,167,251,206,119,289,58",
+                        "startOffsets": "11,167,251,206,119,289,58",
+                        "endColumns": "58,206,289,251,167,330,119",
+                        "endOffsets": "58,206,289,251,167,330,119"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "55,107,151,194,244,297,343",
+                        "endColumns": "51,43,42,49,52,45,65",
+                        "endOffsets": "102,146,189,239,292,338,404"
+                    }
+                }
+            ]
+        }
+    ]
+}
