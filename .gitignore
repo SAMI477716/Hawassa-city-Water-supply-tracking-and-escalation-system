@@ -8,6 +8,7 @@ coverage/
 bin/
 obj/
 .gradle/
+apps/android/**/build/
 local.properties
 *.apk
 *.aab

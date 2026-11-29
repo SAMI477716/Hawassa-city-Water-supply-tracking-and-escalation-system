@@ -1,0 +1,66 @@
+package et.hawassawater.citizen
+
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.UUID
+
+enum class CaseKind { Service, Complaint }
+enum class CaseStatus(val label: String) { Review("In review"), NeedsInformation("Information needed"), Completed("Completed") }
+data class WaterCase(
+    val reference: String,
+    val category: String,
+    val kind: CaseKind = CaseKind.Service,
+    val status: CaseStatus = CaseStatus.Review,
+    val date: String = today(),
+    val location: String = "Tabor · Kebele 05",
+    val description: String = "",
+    val attachment: String = "",
+    val linkedReference: String = "",
+    val update: String = "Your submission has been received and is awaiting review.",
+    val overdue: Boolean = false,
+    val escalated: Boolean = false,
+    val accountNumber: String = "",
+)
+
+data class WaterNotice(val id: String, val title: String, val body: String, val reference: String, val date: String, val read: Boolean = false)
+data class ContactProfile(val name: String = "Citizen", val email: String = "", val phone: String = "", val location: String = "")
+
+val serviceNames = listOf("New Water Connection", "Water-Meter Inspection", "Water-Meter Replacement", "Water Reconnection")
+val serviceDescriptions = listOf(
+    "Apply for a new water connection for your home or property.",
+    "Request a check for an inaccurate or faulty water meter.",
+    "Replace a damaged or nonworking water meter.",
+    "Restore a previously disconnected water supply.",
+)
+val complaintCategories = listOf("Service Delay", "Unusual Meter Reading", "Payment Discrepancy", "Other Service-Related Complaint")
+
+fun today(): String = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH).format(Date())
+fun newReference(kind: CaseKind): String = "HW-${if (kind == CaseKind.Complaint) "C-" else ""}${SimpleDateFormat("yyyy", Locale.ENGLISH).format(Date())}-${UUID.randomUUID().toString().take(8).uppercase()}"
+
+object CaseRules {
+    fun validDescription(value: String) = value.trim().length >= 10
+    fun validService(location: String, description: String) = location.isNotBlank() && validDescription(description)
+    fun filter(cases: List<WaterCase>, query: String, kind: CaseKind?): List<WaterCase> = cases.filter {
+        (kind == null || it.kind == kind) && (it.reference.contains(query.trim(), true) || it.category.contains(query.trim(), true))
+    }
+    fun canFollowUp(case: WaterCase) = case.overdue && case.status != CaseStatus.Completed
+    fun canEscalate(case: WaterCase) = canFollowUp(case) && !case.escalated
+    fun provideInformation(case: WaterCase, message: String): WaterCase {
+        require(case.status == CaseStatus.NeedsInformation && validDescription(message))
+        return case.copy(status = CaseStatus.Review, update = "Your additional information was received: ${message.trim()}")
+    }
+}
+
+fun sampleCases() = listOf(
+    WaterCase("HW-C-2026-0058", "Unusual Meter Reading", CaseKind.Complaint, date = "21 Nov 2026", description = "My meter reading is much higher than usual, although our household usage has not changed.", update = "We received your concern and will review the meter-reading discrepancy."),
+    WaterCase("HW-2026-0142", serviceNames[0], date = "18 Nov 2026", description = "Please connect my home to the water supply. The property is near Tabor primary school.", update = "Your location details are being reviewed. An update was expected by 20 Nov.", overdue = true),
+    WaterCase("HW-2026-0097", serviceNames[1], status = CaseStatus.NeedsInformation, date = "12 Nov 2026", update = "Please upload a clear photo of the meter so we can continue reviewing your request."),
+    WaterCase("HW-2026-0071", serviceNames[3], status = CaseStatus.Completed, date = "05 Nov 2026", update = "Your water reconnection request is complete. Thank you for your patience."),
+)
+fun sampleNotices() = listOf(
+    WaterNotice("info", "Additional information needed", "Please add a clear photo of your meter.", "HW-2026-0097", "Today, 08:30"),
+    WaterNotice("complaint", "Complaint received", "Your meter-reading complaint is in review.", "HW-C-2026-0058", "Today, 09:15"),
+    WaterNotice("request", "Request updated", "Your connection request is now in review.", "HW-2026-0142", "19 Nov, 14:10"),
+    WaterNotice("complete", "Service completed", "Your water supply has been reconnected.", "HW-2026-0071", "19 Nov, 16:00", read = true),
+)

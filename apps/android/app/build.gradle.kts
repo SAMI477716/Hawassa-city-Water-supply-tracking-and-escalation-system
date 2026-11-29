@@ -1,10 +1,22 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
 val apiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("http://10.0.2.2:5080/api/v1/")
-val clerkPublishableKey = providers.gradleProperty("CLERK_PUBLISHABLE_KEY").orElse("pk_test_replace_me")
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val clerkPublishableKey = providers.gradleProperty("CLERK_PUBLISHABLE_KEY")
+    .orElse(providers.environmentVariable("CLERK_PUBLISHABLE_KEY"))
+    .orElse(providers.environmentVariable("VITE_CLERK_PUBLISHABLE_KEY"))
+    .orElse(providers.provider { localProperties.getProperty("CLERK_PUBLISHABLE_KEY", "") })
+    .get().trim()
+require(clerkPublishableKey.matches(Regex("pk_(test|live)_[A-Za-z0-9+/=]+")) && clerkPublishableKey != "pk_test_replace_me") {
+    "Set a valid CLERK_PUBLISHABLE_KEY in local.properties, a Gradle property, or the environment before building Android."
+}
 
 android {
     namespace = "et.hawassawater.citizen"
@@ -18,7 +30,7 @@ android {
         versionName = "0.1.0-demo"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API_BASE_URL", "\"${apiBaseUrl.get()}\"")
-        buildConfigField("String", "CLERK_PUBLISHABLE_KEY", "\"${clerkPublishableKey.get()}\"")
+        buildConfigField("String", "CLERK_PUBLISHABLE_KEY", "\"$clerkPublishableKey\"")
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

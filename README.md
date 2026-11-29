@@ -7,7 +7,7 @@ Review-demo monorepo for citizen water-service requests, complaints, staff case 
 - `apps/citizen-web` - responsive citizen portal with English, Amharic, and Sidamo locale resources
 - `apps/staff-web` - branch-scoped staff workspace, case actions, escalations, and CSV reporting
 - `services/api` - ASP.NET Core API with SQL Server persistence and policy boundaries
-- `apps/android` - Kotlin/Jetpack Compose citizen-client scaffold
+- `apps/android` - Kotlin/Jetpack Compose citizen client based on the mobile Figma mockups
 - `packages/demo-data` - shared synthetic fixtures and browser demo state
 - `contracts/openapi/hawassa.v1.json` - versioned HTTP contract
 
@@ -48,6 +48,38 @@ dotnet run --project services/api/src/Hawassa.Api
 cd apps/android
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+Before building Android, set `CLERK_PUBLISHABLE_KEY` in the ignored
+`apps/android/local.properties` file to your Clerk publishable key. You can also
+pass `-PCLERK_PUBLISHABLE_KEY=...` to Gradle or export `CLERK_PUBLISHABLE_KEY`
+(or `VITE_CLERK_PUBLISHABLE_KEY`). Builds reject missing or placeholder keys so
+Clerk cannot crash at startup due to the default placeholder.
+
+### Android UI
+
+The native screens follow the mobile section of `docs/Figma Design for FYP.pdf`.
+The app includes the welcome screen, service selection, request and complaint
+forms, submission confirmations, searchable request lists, progress timelines,
+notifications, contact-profile editing, and follow-up/information flows.
+Clerk supplies the themed sign-in, registration, and account-security screens,
+including provider-specific verification and password management.
+
+The request workspace is an explicitly labeled, device-local demo. Synthetic
+cases, demo submissions, notification read states, and contact edits persist in
+app-private storage separately for each Clerk account. Nothing is submitted to
+the water office. Attachments are checked as JPG/PNG/PDF up to 5 MiB; only their
+names are retained for the demo. The new screen copy follows the English mockups;
+complete Amharic and Sidamo translation remains a release gate.
+
+```bash
+cd apps/android
+./gradlew testDebugUnitTest assembleDebug lintDebug
+./gradlew connectedDebugAndroidTest
+```
+
+The UI tests exercise form validation, submission/tracking, filters, profile
+editing, information responses, escalation, and persistence. They capture review
+screenshots under the test device's app external-files `ui-review` directory.
 
 Apply deployment migrations independently of API startup:
 
