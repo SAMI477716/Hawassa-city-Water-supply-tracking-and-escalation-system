@@ -27,10 +27,25 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
     options.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = !string.IsNullOrWhiteSpace(issuer), ValidIssuer = issuer,
-        ValidateAudience = false, ValidateLifetime = true, ValidateIssuerSigningKey = true,
+        ValidateIssuer = !string.IsNullOrWhiteSpace(issuer),
+        ValidIssuer = issuer,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
         NameClaimType = ClaimTypes.NameIdentifier
     };
+    if (builder.Environment.IsDevelopment())
+    {
+        options.Events = new JwtBearerEvents
+        {
+            OnAuthenticationFailed = context =>
+            {
+                var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Hawassa.Auth");
+                logger.LogWarning("JWT authentication failed ({ExceptionType}): {Message}", context.Exception.GetType().Name, context.Exception.Message);
+                return Task.CompletedTask;
+            }
+        };
+    }
 });
 builder.Services.AddAuthorization();
 var origins = (builder.Configuration["Cors:AllowedOrigins"] ?? "http://localhost:5173,http://localhost:5174").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -72,10 +87,20 @@ api.MapPatch("/me/preferences", async (PreferencesRequest request, ClaimsPrincip
 api.MapPost("/households", async (HouseholdRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
 {
     var subject = principal.FindFirstValue("sub") ?? principal.FindFirstValue(ClaimTypes.NameIdentifier); if (string.IsNullOrWhiteSpace(subject)) return Problems.Forbidden("identity_missing", "Authenticated subject is missing.");
+    var displayName = request.DisplayName?.Trim() ?? "";
+    if (displayName.Length < 2 || displayName.Length > 160) return Problems.Validation("invalid_display_name", "displayName", "Display name must be between 2 and 160 characters.");
+    if (request.Locale is not ("en" or "am" or "sid")) return Problems.Validation("invalid_locale", "locale", "Use en, am, or sid.");
     if (await db.Accounts.AnyAsync(x => x.ClerkSubject == subject, ct)) return Problems.Conflict("account_exists", "This identity is already onboarded.");
-    var account = new Account { ClerkSubject = subject, DisplayName = request.DisplayName.Trim(), Kind = AccountKind.Citizen, PreferredLocale = request.Locale };
+    var account = new Account { ClerkSubject = subject, DisplayName = displayName, Kind = AccountKind.Citizen, PreferredLocale = request.Locale };
     var household = new Household { CitizenAccountId = account.Id };
-    db.AddRange(account, household); await db.SaveChangesAsync(ct); return Results.Created("/api/v1/me", new { household.Id, account.Id });
+    db.AddRange(account, household);
+    try { await db.SaveChangesAsync(ct); }
+    catch (DbUpdateException)
+    {
+        if (await db.Accounts.AnyAsync(x => x.ClerkSubject == subject, ct)) return Problems.Conflict("account_exists", "This identity is already onboarded.");
+        throw;
+    }
+    return Results.Created("/api/v1/me", new { householdId = household.Id, accountId = account.Id });
 }).RequireAuthorization();
 
 api.MapGet("/properties", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>

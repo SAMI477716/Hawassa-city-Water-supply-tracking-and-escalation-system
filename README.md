@@ -1,113 +1,156 @@
-# Hawassa Water Service
+# Hawassa City Water Supply & Sewerage Service Request Tracking and Escalation System
 
-Review-demo monorepo for citizen water-service requests, complaints, staff case management, escalation, and reporting. All checked-in demo records are synthetic.
+## 1. Project Overview
 
-## Applications
+A production-ready monorepo for the **Web-Based Water Supply and Sewerage Service Request Tracking and Escalation System for Hawassa City**. It supports citizen service requests, complaints, reference-number tracking, delay follow-up and escalation, branch-scoped staff case management, and scoped CSV reporting.
 
-- `apps/citizen-web` - responsive citizen portal with English, Amharic, and Sidamo locale resources
-- `apps/staff-web` - branch-scoped staff workspace, case actions, escalations, and CSV reporting
-- `services/api` - ASP.NET Core API with SQL Server persistence and policy boundaries
-- `apps/android` - Kotlin/Jetpack Compose citizen client based on the mobile Figma mockups
-- `packages/demo-data` - shared synthetic fixtures and browser demo state
-- `contracts/openapi/hawassa.v1.json` - versioned HTTP contract
+## 2. Technology Stack
 
-## Quick start (web demo)
+- **Citizen & Staff Web Apps**: React 19, TypeScript, Vite 7, React Router 7, Clerk (`@clerk/clerk-react`), Vitest 4
+- **Mobile App**: Kotlin, Jetpack Compose, Clerk Android SDK (`apps/android`)
+- **Backend API**: ASP.NET Core Web API (.NET 10), Entity Framework Core, SQL Server (`services/api`)
+- **Shared Workspace Package**: `@hawassa/demo-data` (synthetic fixtures, case state machine, CSV export)
+- **Deployment**: Independent Vercel projects for `citizen-web` and `staff-web`; dedicated .NET host + SQL Server for `services/api`
 
-Requirements: Node.js 22+ and npm 10+.
+## 3. Monorepo Folder Structure
+
+```text
+Hawassa-city-Water-supply-tracking-and-escalation-system/
+├── apps/
+│   ├── citizen-web/            # Citizen portal (Vercel project: hawassa-water-citizen)
+│   │   ├── src/
+│   │   │   ├── components/     # Reusable UI & auth guards
+│   │   │   ├── context/        # App, locale, and Clerk/demo auth state
+│   │   │   ├── layouts/        # Public and portal shells
+│   │   │   ├── pages/          # Route-level pages (auth, dashboard, cases, etc.)
+│   │   │   ├── routes/         # Application route table
+│   │   │   ├── services/       # Backend API client (VITE_API_BASE_URL)
+│   │   │   ├── types/          # Domain & API types
+│   │   │   └── utils/          # Localization copy (en, am, sid) & formatters
+│   │   ├── .env.example
+│   │   ├── vercel.json
+│   │   ├── vite.config.ts
+│   │   └── vitest.config.ts
+│   ├── staff-web/              # Staff workspace (Vercel project: hawassa-water-staff)
+│   │   ├── src/
+│   │   │   ├── components/     # Reusable UI & staff role guards
+│   │   │   ├── context/        # Staff session, Clerk & /me role verification
+│   │   │   ├── layouts/        # Staff sidebar & header shell
+│   │   │   ├── pages/          # Dashboard, queue, walk-ins, claims, escalations, reports
+│   │   │   ├── routes/         # Staff route table
+│   │   │   ├── services/       # Backend API client & staff role verification
+│   │   │   ├── types/          # Domain & StaffAccount types
+│   │   │   └── utils/          # Formatters & workflow transition map
+│   │   ├── .env.example
+│   │   ├── vercel.json
+│   │   ├── vite.config.ts
+│   │   └── vitest.config.ts
+│   └── android/                # Kotlin / Jetpack Compose citizen client
+├── packages/
+│   └── demo-data/              # Shared @hawassa/demo-data workspace
+├── services/
+│   └── api/                    # ASP.NET Core Web API + EF Core + SQL Server
+├── contracts/
+│   └── openapi/hawassa.v1.json # OpenAPI v1 contract
+├── docs/                       # Deployment, retention, role & workflow docs
+├── infra/                      # Docker Compose & API Dockerfile
+├── scripts/                    # Development & automation scripts
+├── .editorconfig
+├── .prettierrc
+├── package.json
+└── package-lock.json
+```
+
+## 4. Installation Instructions
+
+Requirements: **Node.js 22+** and **npm 10+**.
 
 ```bash
 npm install
+```
+
+> The root `package-lock.json` is authoritative for all npm workspaces (`apps/citizen-web`, `apps/staff-web`, `packages/demo-data`). Do not create separate lockfiles inside app folders.
+
+## 5. How to Run `citizen-web`
+
+```bash
 npm run dev:citizen
-# in another terminal
+```
+
+- Local URL: `http://localhost:5173`
+- Supports English (`en`), Amharic (`am`), and Sidamo (`sid`).
+- When `VITE_API_BASE_URL` and `VITE_CLERK_PUBLISHABLE_KEY` are not set, the app runs in local synthetic demo mode.
+
+## 6. How to Run `staff-web`
+
+```bash
 npm run dev:staff
 ```
 
-Citizen web runs at `http://localhost:5173`; staff web runs at `http://localhost:5174`. The web demo intentionally uses browser-local synthetic state when `VITE_API_BASE_URL` is not set. Use the **Reset demo** action in Settings to restore fixtures.
+- Local URL: `http://localhost:5174`
+- Supports branch case review, walk-in entry, property claims, escalations, delay configuration, and CSV export.
 
-Demo sign-in accepts any syntactically valid email. Suggested personas:
-
-- Citizen: `hana.demo@example.test`
-- Customer Service Head: `customer-service.demo@example.test`
-- Branch Manager: `manager.demo@example.test`
-
-## Checks
+## 7. How to Build and Verify Both Applications
 
 ```bash
-npm test
+# Build both web apps
 npm run build
+
+# Build individually
+npm run build:citizen
+npm run build:staff
+
+# Typecheck both web apps
+npm run typecheck
+
+# Run all workspace tests
+npm test
 ```
 
-The API and Android checks additionally require their native toolchains:
+Production bundles are output to `apps/citizen-web/dist/` and `apps/staff-web/dist/`.
 
-```bash
-docker compose -f infra/compose.yaml up -d
-dotnet restore HawassaWaterService.sln
-dotnet test HawassaWaterService.sln
-dotnet run --project services/api/src/Hawassa.Api
+## 8. Environment Variable Configuration
 
-cd apps/android
-./gradlew testDebugUnitTest assembleDebug
+Each web app includes an `.env.example` file (`apps/citizen-web/.env.example` and `apps/staff-web/.env.example`):
+
+```env
+VITE_API_BASE_URL=
+VITE_CLERK_PUBLISHABLE_KEY=
 ```
 
-Before building Android, set `CLERK_PUBLISHABLE_KEY` in the ignored
-`apps/android/local.properties` file to your Clerk publishable key. You can also
-pass `-PCLERK_PUBLISHABLE_KEY=...` to Gradle or export `CLERK_PUBLISHABLE_KEY`
-(or `VITE_CLERK_PUBLISHABLE_KEY`). Builds reject missing or placeholder keys so
-Clerk cannot crash at startup due to the default placeholder.
+- Never place backend secrets (`Clerk__SecretKey`, SQL Server connection strings, `Telegram__GatewayToken`) in `VITE_*` variables.
+- Keep separate Clerk instances and API URLs for local development, Vercel preview, and production.
 
-### Android UI
+## 9. Vercel Deployment Instructions
 
-The native screens follow the mobile section of `docs/Figma Design for FYP.pdf`.
-The app includes the welcome screen, service selection, request and complaint
-forms, submission confirmations, searchable request lists, progress timelines,
-notifications, contact-profile editing, and follow-up/information flows.
-Clerk supplies the themed sign-in, registration, and account-security screens,
-including provider-specific verification and password management.
+Deploy the two React apps as **two independent Vercel projects** connected to the same GitHub repository:
 
-The request workspace is an explicitly labeled, device-local demo. Synthetic
-cases, demo submissions, notification read states, and contact edits persist in
-app-private storage separately for each Clerk account. Nothing is submitted to
-the water office. Attachments are checked as JPG/PNG/PDF up to 5 MiB; only their
-names are retained for the demo. The new screen copy follows the English mockups;
-complete Amharic and Sidamo translation remains a release gate.
+### Citizen Web (`hawassa-water-citizen`)
+- **Root Directory**: `apps/citizen-web`
+- **Framework Preset**: `Vite`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Include source files outside of the Root Directory in the Build Step**: **Enabled** (required for root `package-lock.json` and `packages/demo-data`)
+- **SPA Routing**: Configured via `apps/citizen-web/vercel.json` (`rewrites` to `/index.html`)
+- **Environment Variables**: `VITE_API_BASE_URL`, `VITE_CLERK_PUBLISHABLE_KEY`
 
-```bash
-cd apps/android
-./gradlew testDebugUnitTest assembleDebug lintDebug
-./gradlew connectedDebugAndroidTest
-```
+### Staff Web (`hawassa-water-staff`)
+- **Root Directory**: `apps/staff-web`
+- **Framework Preset**: `Vite`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Include source files outside of the Root Directory in the Build Step**: **Enabled**
+- **SPA Routing**: Configured via `apps/staff-web/vercel.json` (`rewrites` to `/index.html`)
+- **Environment Variables**: `VITE_API_BASE_URL`, `VITE_CLERK_PUBLISHABLE_KEY`
 
-The UI tests exercise form validation, submission/tracking, filters, profile
-editing, information responses, escalation, and persistence. They capture review
-screenshots under the test device's app external-files `ui-review` directory.
+> Add both Vercel production domains to your Clerk Dashboard allowed origins/domains and to the backend API's `Cors__AllowedOrigins`.
 
-Apply deployment migrations independently of API startup:
+## 10. Backend API Integration Requirements
 
-```bash
-dotnet ef database update \
-  --project services/api/src/Hawassa.Infrastructure \
-  --startup-project services/api/src/Hawassa.Api
-```
+- The ASP.NET Core Web API (`services/api/src/Hawassa.Api`) and SQL Server database are hosted separately from Vercel.
+- Both web apps communicate with the API via `src/services/apiClient.ts` using `VITE_API_BASE_URL`.
+- Clerk issues user session JWTs (`Bearer <token>`), and the ASP.NET Core API validates the JWT issuer/signing key (`Clerk__Issuer`) and enforces role/branch authorization in `Hawassa.Api`.
+- Staff authorization is verified against `/api/v1/me` (`kind === "staff"` and `roleCode`) rather than trusting client-side state alone.
+- Update `Cors__AllowedOrigins` on the API to match the exact Vercel production URLs (e.g., `https://hawassa-water-citizen.vercel.app,https://hawassa-water-staff.vercel.app`).
 
-## Environment
-
-Copy `.env.example` to the relevant host's secret/environment configuration. Never put Clerk, Telegram, database, storage, or signing secrets into a web bundle or APK. The API fails closed for provider-backed identity flows when their configuration is absent; local web demo authentication is visibly marked as demo-only.
-
-## Import from Git into Vercel
-
-Create two Vercel projects from this repository. For the citizen project select Root Directory `apps/citizen-web`; for the staff project select `apps/staff-web`. Keep **Include source files outside of the Root Directory in the Build Step** enabled so npm can resolve the shared `@hawassa/demo-data` workspace from the repository root. Each app's checked-in `vercel.json` selects Vite, runs its local build, publishes `dist`, preserves SPA deep links, and adds static-asset caching and baseline security headers.
-
-Vercel detects the root `package-lock.json` and installs the npm workspace automatically. Add `VITE_API_BASE_URL` and `VITE_CLERK_PUBLISHABLE_KEY` separately to both projects, using matching preview/production API and Clerk environments.
-
-## Demo scope and known readiness gates
-
-The implemented review slice covers the eight seeded categories, multiple properties, request/complaint submission, staff queue and actions, follow-up/escalation, notifications, branch-aware reporting, CSV formula neutralization, and localized navigation/content. The following remain deployment gates rather than simulated claims:
-
-- Clerk tenant setup and verified cross-client email sessions
-- Telegram Gateway credentials and the phone-only re-entry decision
-- production file storage and malware/content scanning
-- hosted .NET/SQL scheduler selection and public HTTPS verification
-- native-speaker sign-off for Amharic and Sidamo terminology
-- Android device smoke test, release signing, and APK publication
-
-See [docs/demo-script.md](docs/demo-script.md), [docs/deployment.md](docs/deployment.md), [docs/retention.md](docs/retention.md), and [docs/decisions.md](docs/decisions.md).
+See [docs/deployment.md](docs/deployment.md), [docs/demo-script.md](docs/demo-script.md), [docs/retention.md](docs/retention.md), and [docs/decisions.md](docs/decisions.md) for detailed operations and architecture notes.

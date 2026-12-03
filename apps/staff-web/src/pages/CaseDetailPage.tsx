@@ -1,0 +1,203 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { transitionCase } from "@hawassa/demo-data";
+import { useStaff } from "@/context/StaffContext";
+import { WaterCase } from "@/types";
+import { Status } from "@/components/common/Status";
+import { PanelTitle } from "@/components/common/PanelTitle";
+import { actionTarget, categoryNameFor, formatDate } from "@/utils/format";
+import { NotFoundPage } from "./NotFoundPage";
+
+export function CaseDetailPage() {
+  const { reference } = useParams();
+  const {
+    state,
+    isLiveApiMode,
+    fetchStaffCaseByReference,
+    actOnCase,
+    staffAccount,
+  } = useStaff();
+  const cached = state.cases.find((entry) => entry.reference === reference);
+  const [liveItem, setLiveItem] = useState<WaterCase | null>(null);
+  const [loading, setLoading] = useState(isLiveApiMode);
+  const [note, setNote] = useState("Citizen-visible progress update.");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!isLiveApiMode || !reference) {
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    setLoading(true);
+    void (async () => {
+      try {
+        const detail = await fetchStaffCaseByReference(reference);
+        if (active) setLiveItem(detail);
+      } catch (cause) {
+        if (active) {
+          setError(cause instanceof Error ? cause.message : "Failed to load case");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [isLiveApiMode, reference, fetchStaffCaseByReference]);
+
+  const item = isLiveApiMode ? liveItem ?? cached : cached;
+
+  if (loading && !item) {
+    return (
+      <div className="empty">
+        <p>Loading case details...</p>
+      </div>
+    );
+  }
+
+  if (!item) return <NotFoundPage />;
+
+  const act = async (action: keyof typeof actionTarget) => {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await actOnCase(item, action, note);
+      if (isLiveApiMode) {
+        setLiveItem(updated);
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Action failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const available = Object.entries(actionTarget).filter(([, target]) => {
+    try {
+      transitionCase(
+        item,
+        target,
+        "A sufficiently clear citizen-visible explanation.",
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
+  return (
+    <>
+      <Link className="back" to="/cases">
+        ← Cases
+      </Link>
+      <div className="case-title">
+        <div>
+          <span className="eyebrow">{item.kind.replace("_", " ")}</span>
+          <h1>{item.reference}</h1>
+          <p>
+            {categoryNameFor(item.categoryCode)} · submitted{" "}
+            {formatDate(item.submittedAt)}
+          </p>
+        </div>
+        <Status status={item.status} />
+      </div>
+      {item.overdue && (
+        <div className="banner overdue">
+          <strong>Overdue under demo rule</strong>
+          <span>The configured review threshold has elapsed.</span>
+        </div>
+      )}
+      <div className="detail-grid">
+        <div>
+          <section className="panel">
+            <PanelTitle title="Request overview" />
+            <dl>
+              <div>
+                <dt>Service type</dt>
+                <dd>{categoryNameFor(item.categoryCode)}</dd>
+              </div>
+              <div>
+                <dt>Branch</dt>
+                <dd>{item.branchCode} · Dato Odahe</dd>
+              </div>
+              <div>
+                <dt>Property</dt>
+                <dd>{item.propertyLabel}</dd>
+              </div>
+              <div>
+                <dt>Description</dt>
+                <dd>{item.description}</dd>
+              </div>
+            </dl>
+          </section>
+          <section className="panel">
+            <PanelTitle title="Status & progress timeline" />
+            <ol className="timeline">
+              {item.timeline.map((entry) => (
+                <li key={entry.id}>
+                  <i />
+                  <div>
+                    <strong>{entry.title}</strong>
+                    <p>{entry.note}</p>
+                    <small>
+                      {formatDate(entry.at)} · {entry.visibility}
+                    </small>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+        <aside>
+          <section className="panel action-card">
+            <PanelTitle title="Staff actions" />
+            {error && <div className="error">{error}</div>}
+            <label>
+              Citizen-visible note
+              <textarea
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+            </label>
+            <div className="action-list">
+              {available.map(([action]) => (
+                <button
+                  className="button"
+                  key={action}
+                  disabled={busy}
+                  onClick={() => void act(action as keyof typeof actionTarget)}
+                >
+                  {action.replace("_", " ")}
+                </button>
+              ))}
+              {!available.length && <p>No further actions are available.</p>}
+            </div>
+            <small>
+              Every action records the actor, time, version, and rationale.
+            </small>
+          </section>
+          <section className="panel">
+            <PanelTitle title="Assignment" />
+            <p>
+              <strong>{item.assignedTo ?? "Not assigned"}</strong>
+            </p>
+            <p>
+              {staffAccount?.roleCode ?? "Customer Service Head"} · Dato Odahe
+            </p>
+          </section>
+          <section className="panel">
+            <PanelTitle title="Case version" />
+            <code>v{item.version}</code>
+            <p>
+              Updates require the expected version to prevent conflicting
+              writes.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </>
+  );
+}

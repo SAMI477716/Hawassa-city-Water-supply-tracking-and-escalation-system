@@ -8,6 +8,8 @@
     "dev:citizen": "npm run dev --workspace citizen-web",
     "dev:staff": "npm run dev --workspace staff-web",
     "build": "npm run build --workspace citizen-web && npm run build --workspace staff-web",
+    "build:citizen": "npm run build --workspace citizen-web",
+    "build:staff": "npm run build --workspace staff-web",
     "test": "npm run test --workspace @hawassa/demo-data && npm run test --workspace citizen-web && npm run test --workspace staff-web",
     "typecheck": "npm run typecheck --workspace citizen-web && npm run typecheck --workspace staff-web"
   }
