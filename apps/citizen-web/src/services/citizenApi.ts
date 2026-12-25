@@ -1,11 +1,13 @@
 import type {
   ApiCaseDetailDto,
   ApiCaseDto,
+  ApiEscalationDto,
   ApiNotificationDto,
   ApiPropertyDto,
   CaseKind,
   CitizenAccount,
   Locale,
+  Escalation,
   Notification,
   OnboardingResponse,
   Property,
@@ -171,6 +173,21 @@ export async function submitCase(
   return mapCase(created, propMap, input.description.trim());
 }
 
+export function submitFollowUp(
+  token: string,
+  reference: string,
+  input: { reason: string; message: string },
+): Promise<ApiCaseDetailDto> {
+  return apiRequest<ApiCaseDetailDto>(
+    `/cases/${encodeURIComponent(reference)}/follow-ups`,
+    {
+      method: "POST",
+      token,
+      body: { reason: input.reason.trim(), message: input.message.trim() },
+    },
+  );
+}
+
 export function submitInformationResponse(
   token: string,
   reference: string,
@@ -190,8 +207,8 @@ export function submitEscalation(
   token: string,
   reference: string,
   reason: string,
-): Promise<{ id: string; status: string }> {
-  return apiRequest<{ id: string; status: string }>(
+): Promise<{ id: string; status: string; reference: string }> {
+  return apiRequest<{ id: string; status: string; reference: string }>(
     `/cases/${encodeURIComponent(reference)}/escalations`,
     {
       method: "POST",
@@ -199,6 +216,18 @@ export function submitEscalation(
       body: { reason: reason.trim() },
     },
   );
+}
+
+export async function listEscalations(token: string): Promise<Escalation[]> {
+  const dtos = await apiRequest<ApiEscalationDto[]>("/escalations", { token });
+  return dtos.map((dto) => ({
+    id: dto.id,
+    caseReference: dto.reference,
+    reason: dto.reason,
+    state: dto.status,
+    submittedAt: dto.createdAt,
+    reviewer: dto.reviewerId ?? undefined,
+  }));
 }
 
 export async function listNotifications(token: string): Promise<Notification[]> {

@@ -139,7 +139,10 @@ td a { font-weight: 700; }
 .form-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .receipt { max-width: 680px; text-align: center; margin: 30px auto; padding: 55px; }.receipt h1 { font-size: 2.3rem; margin: 10px 0; }.receipt code { display: block; padding: 16px; background: #f0f6f7; font-size: 1.4rem; font-weight: 800; color: var(--navy); }.receipt .actions { justify-content: center; }
 .success-mark { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; margin: 0 auto 18px; background: #dff5e9; color: #278357; font-size: 1.8rem; }
-.narrow-card { max-width: 650px; margin: 10px auto; padding: 35px; }.narrow-card h1 { font-size: 2.2rem; margin: 10px 0; }.narrow-card form .button { width: 100%; }
+.narrow-card { max-width: 650px; margin: 10px auto; padding: 35px; }.narrow-card h1 { font-size: 2.2rem; margin: 10px 0; }.narrow-card form .button { width: 100%; margin-top: 10px; }
+.case-kicker { color: var(--blue); font-weight: 700; }
+.action-banner { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.action-banner p { margin: 6px 0 0; }
 .card-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 17px; }.property-card { display: flex; align-items: start; gap: 17px; }.property-card > div { flex: 1; }.property-card h2 { margin: 2px 0 6px; }.property-card p { margin-bottom: 7px; }.property-card small { color: var(--muted); }
 .notification-list { padding: 0; }.notification-list button { width: 100%; display: flex; gap: 15px; border: 0; border-bottom: 1px solid var(--line); background: white; padding: 21px 24px; text-align: left; cursor: pointer; }.notification-list button:hover { background: #f8fbfb; }.notification-list p { margin: 5px 0; }.notification-list small { color: var(--muted); }
 .empty { padding: 55px 20px; text-align: center; }.empty .service-icon { margin: auto; }.empty h2 { margin: 15px 0 5px; }.empty p { margin: 0; }

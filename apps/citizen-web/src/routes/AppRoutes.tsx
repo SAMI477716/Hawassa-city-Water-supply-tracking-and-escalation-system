@@ -13,6 +13,8 @@ import { SubmittedPage } from "@/pages/SubmittedPage";
 import { CasesPage } from "@/pages/CasesPage";
 import { CaseDetailPage } from "@/pages/CaseDetailPage";
 import { FollowUpPage } from "@/pages/FollowUpPage";
+import { RespondPage } from "@/pages/RespondPage";
+import { ActionSentPage } from "@/pages/ActionSentPage";
 import { NotificationsPage } from "@/pages/NotificationsPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 
@@ -45,11 +47,15 @@ export function AppRoutes() {
       <Route path="/cases/:reference" element={secure(<CaseDetailPage />)} />
       <Route
         path="/cases/:reference/respond"
-        element={secure(<CaseDetailPage />)}
+        element={secure(<RespondPage />)}
       />
       <Route
         path="/cases/:reference/follow-up"
         element={secure(<FollowUpPage />)}
+      />
+      <Route
+        path="/cases/:reference/sent/:kind"
+        element={secure(<ActionSentPage />)}
       />
       <Route path="/notifications" element={secure(<NotificationsPage />)} />
       <Route path="/settings" element={secure(<SettingsPage />)} />

@@ -201,14 +201,53 @@ api.MapGet("/cases/{reference}", async (string reference, ClaimsPrincipal princi
     return Results.Ok(CaseDetailDto.From(item, scope.Account.Kind == AccountKind.Staff));
 }).RequireAuthorization();
 
+api.MapGet("/escalations", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+{
+    var scope = await principal.Scope(db, ct); if (scope.Account is null || scope.Account.Kind != AccountKind.Citizen || scope.HouseholdId is null) return Problems.Forbidden("citizen_required", "Citizen account required.");
+    var query = from escalation in db.Escalations.AsNoTracking()
+                join item in db.Cases on escalation.CaseId equals item.Id
+                where item.HouseholdId == scope.HouseholdId
+                orderby escalation.CreatedAt descending
+                select new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId, escalation.Response, escalation.ResolvedAt };
+    return Results.Ok(await query.ToListAsync(ct));
+}).RequireAuthorization();
+
+api.MapPost("/cases/{reference}/follow-ups", async (string reference, FollowUpRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+{
+    var scope = await principal.Scope(db, ct); if (scope.Account is null || scope.Account.Kind != AccountKind.Citizen || scope.HouseholdId is null) return Problems.Forbidden("citizen_required", "Citizen account required.");
+    var item = await db.Cases.Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference && x.HouseholdId == scope.HouseholdId, ct); if (item is null) return Results.NotFound();
+    if (item.Status is CaseStatus.Closed or CaseStatus.Rejected) return Problems.Conflict("case_not_eligible", "Closed or rejected cases cannot receive a follow-up.");
+    var reason = request.Reason?.Trim() ?? "";
+    var message = request.Message?.Trim() ?? "";
+    if (reason.Length < 3) return Problems.Validation("reason_required", "reason", "Provide a short follow-up reason.");
+    if (message.Length < 10) return Problems.Validation("message_required", "message", "Enter a message of at least 10 characters.");
+    var note = $"{reason}: {message}";
+    item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = scope.Account.Id, Type = "follow_up", Status = item.Status, Note = note, Visibility = Visibility.Citizen });
+    db.Notifications.Add(new Notification { RecipientAccountId = scope.Account.Id, CaseId = item.Id, EventType = "follow_up_sent", Title = "Follow-up sent", Body = $"{item.Reference} follow-up was added to the request." });
+    var staffIds = await db.Accounts.Where(x => x.Kind == AccountKind.Staff && x.IsActive && x.BranchId == item.BranchId).Select(x => x.Id).ToListAsync(ct);
+    foreach (var staffId in staffIds)
+        db.Notifications.Add(new Notification { RecipientAccountId = staffId, CaseId = item.Id, EventType = "follow_up_received", Title = "Citizen follow-up received", Body = $"{item.Reference}: {reason}" });
+    await db.SaveChangesAsync(ct);
+    return Results.Ok(CaseDetailDto.From(item, false));
+}).RequireAuthorization();
+
 api.MapPost("/cases/{reference}/escalations", async (string reference, EscalationRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
 {
-    var scope = await principal.Scope(db, ct); if (scope.Account is null || scope.Account.Kind != AccountKind.Citizen) return Problems.Forbidden("citizen_required", "Citizen account required.");
-    var item = await db.Cases.SingleOrDefaultAsync(x => x.Reference == reference && x.HouseholdId == scope.HouseholdId, ct); if (item is null) return Results.NotFound();
+    var scope = await principal.Scope(db, ct); if (scope.Account is null || scope.Account.Kind != AccountKind.Citizen || scope.HouseholdId is null) return Problems.Forbidden("citizen_required", "Citizen account required.");
+    var item = await db.Cases.Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference && x.HouseholdId == scope.HouseholdId, ct); if (item is null) return Results.NotFound();
     if (item.Status is CaseStatus.Closed or CaseStatus.Rejected) return Problems.Conflict("case_not_eligible", "Closed or rejected cases cannot be escalated.");
     if (await db.Escalations.AnyAsync(x => x.CaseId == item.Id && x.Status != EscalationStatus.Resolved, ct)) return Problems.Conflict("open_escalation_exists", "This case already has an open escalation.");
-    var escalation = new Escalation { CaseId = item.Id, InitiatedById = scope.Account.Id, Reason = request.Reason.Trim() }; db.Escalations.Add(escalation); await db.SaveChangesAsync(ct);
-    return Results.Created($"/api/v1/staff/escalations/{escalation.Id}", new { escalation.Id, escalation.Status });
+    var reason = request.Reason?.Trim() ?? "";
+    if (reason.Length < 12) return Problems.Validation("reason_required", "reason", "Explain why this request needs branch review.");
+    var escalation = new Escalation { CaseId = item.Id, InitiatedById = scope.Account.Id, Reason = reason };
+    db.Escalations.Add(escalation);
+    item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = scope.Account.Id, Type = "escalation", Status = item.Status, Note = reason, Visibility = Visibility.Citizen });
+    db.Notifications.Add(new Notification { RecipientAccountId = scope.Account.Id, CaseId = item.Id, EventType = "escalation_requested", Title = "Escalation requested", Body = $"{item.Reference} was sent for branch review." });
+    var staffIds = await db.Accounts.Where(x => x.Kind == AccountKind.Staff && x.IsActive && x.BranchId == item.BranchId).Select(x => x.Id).ToListAsync(ct);
+    foreach (var staffId in staffIds)
+        db.Notifications.Add(new Notification { RecipientAccountId = staffId, CaseId = item.Id, EventType = "escalation_received", Title = "Escalation received", Body = $"{item.Reference} needs branch review." });
+    await db.SaveChangesAsync(ct);
+    return Results.Created($"/api/v1/escalations", new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt });
 }).RequireAuthorization();
 
 api.MapPost("/cases/{reference}/information-responses", async (string reference, InformationResponseRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
@@ -217,6 +256,10 @@ api.MapPost("/cases/{reference}/information-responses", async (string reference,
     var item = await db.Cases.Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference && x.HouseholdId == scope.HouseholdId, ct); if (item is null) return Results.NotFound();
     if (item.Status != CaseStatus.AwaitingInformation) return Problems.Conflict("no_open_information_request", "This case has no open information request.");
     item.Transition(CaseStatus.UnderReview, scope.Account.Id, request.Response, Visibility.Citizen, DateTimeOffset.UtcNow);
+    db.Notifications.Add(new Notification { RecipientAccountId = scope.Account.Id, CaseId = item.Id, EventType = "information_sent", Title = "Information sent", Body = $"{item.Reference} additional information was received." });
+    var staffIds = await db.Accounts.Where(x => x.Kind == AccountKind.Staff && x.IsActive && x.BranchId == item.BranchId).Select(x => x.Id).ToListAsync(ct);
+    foreach (var staffId in staffIds)
+        db.Notifications.Add(new Notification { RecipientAccountId = staffId, CaseId = item.Id, EventType = "information_received", Title = "Citizen information received", Body = $"{item.Reference} has a new information response." });
     await db.SaveChangesAsync(ct); return Results.Ok(CaseDetailDto.From(item, false));
 }).RequireAuthorization();
 
@@ -355,6 +398,7 @@ app.Run();
 record PreferencesRequest(string Locale);
 record HouseholdRequest(string DisplayName, string Locale = "en");
 record CreateCaseRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details, string? RelatedRequestReference);
+record FollowUpRequest(string Reason, string Message);
 record EscalationRequest(string Reason);
 record InformationResponseRequest(string Response);
 record StaffActionRequest(string Action, int ExpectedVersion, string Note, bool Internal = false, Guid? AssignedStaffId = null);

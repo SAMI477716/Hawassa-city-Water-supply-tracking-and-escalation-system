@@ -78,6 +78,17 @@ export type ApiCaseDetailDto = {
   }>;
 };
 
+export type ApiEscalationDto = {
+  id: string;
+  reference: string;
+  reason: string;
+  status: "pending_review" | "under_review" | "referred" | "resolved";
+  createdAt: string;
+  reviewerId?: string | null;
+  response?: string | null;
+  resolvedAt?: string | null;
+};
+
 export type ApiNotificationDto = {
   id: string;
   recipientAccountId: string;

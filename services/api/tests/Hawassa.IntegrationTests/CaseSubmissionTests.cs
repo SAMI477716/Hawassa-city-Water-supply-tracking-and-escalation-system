@@ -141,6 +141,33 @@ public sealed class CaseSubmissionTests : IAsyncLifetime
         Assert.Equal(CaseStatus.UnderReview, (await db.Cases.SingleAsync()).Status);
     }
 
+    [Fact]
+    public async Task Citizen_follow_up_and_escalation_are_recorded_for_the_household()
+    {
+        using var created = await PostCase(NewPayload("Need a new household water connection for follow-up."), "idem-follow");
+        var body = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var reference = body.GetProperty("reference").GetString();
+
+        using var followUp = await _client!.PostAsJsonAsync($"/api/v1/cases/{reference}/follow-ups", new
+        {
+            reason = "Expected update date has passed",
+            message = "Please share an update on my connection request."
+        });
+        Assert.Equal(HttpStatusCode.OK, followUp.StatusCode);
+
+        using var escalation = await _client!.PostAsJsonAsync($"/api/v1/cases/{reference}/escalations", new
+        {
+            reason = "Expected update date has passed. Please review this delayed request."
+        });
+        Assert.Equal(HttpStatusCode.Created, escalation.StatusCode);
+
+        using var listed = await _client!.GetAsync("/api/v1/escalations");
+        Assert.Equal(HttpStatusCode.OK, listed.StatusCode);
+        var escalations = await listed.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(1, escalations.GetArrayLength());
+        Assert.Equal(reference, escalations[0].GetProperty("reference").GetString());
+    }
+
     private object NewPayload(string description) => new
     {
         kind = "service_request",

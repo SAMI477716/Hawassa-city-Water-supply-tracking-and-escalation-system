@@ -36,7 +36,7 @@ export const copy = {
     selectProperty: "Select a property",
     selectCategory: "Select a category",
     timeline: "Progress timeline",
-    followUp: "Request follow-up",
+    followUp: "Follow up / Escalate",
     properties: "Your properties",
     settings: "Settings",
     reset: "Reset demo data",

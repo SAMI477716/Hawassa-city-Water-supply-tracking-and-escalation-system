@@ -165,6 +165,17 @@ export const initialState: DemoState = {
       ],
     },
     {
+      id: 'case-4', reference: 'HWS-2026-0097', kind: 'service_request', categoryCode: 'meter_inspection',
+      propertyId: 'prop-home', propertyLabel: 'Primary home', branchCode: 'DO',
+      description: 'Inspect the meter after an unusual reading.', status: 'awaiting_information',
+      submittedAt: '2026-11-20T08:00:00Z', acceptedAt: '2026-11-20T10:00:00Z', overdue: false, version: 3,
+      timeline: [
+        timeline('submitted', '2026-11-20T08:00:00Z', 'Application received.', 'tl-10'),
+        timeline('under_review', '2026-11-20T10:00:00Z', 'Review started.', 'tl-11'),
+        timeline('awaiting_information', '2026-11-21T09:10:00Z', 'Please upload a clear photo of the meter face and serial number.', 'tl-12'),
+      ],
+    },
+    {
       id: 'case-3', reference: 'HWS-2026-0195', kind: 'service_request', categoryCode: 'meter_replacement',
       propertyId: 'prop-home', propertyLabel: 'Primary home', branchCode: 'DO',
       description: 'Replace damaged meter cover.', status: 'closed',

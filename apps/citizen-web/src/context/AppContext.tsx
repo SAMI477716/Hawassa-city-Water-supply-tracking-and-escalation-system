@@ -22,12 +22,14 @@ import {
   getCaseDetail,
   getMe,
   listCases,
+  listEscalations,
   listNotifications,
   listProperties,
   markNotificationRead,
   onboardHousehold,
   submitCase,
   submitEscalation,
+  submitFollowUp,
   submitInformationResponse,
   updateLocalePreference,
 } from "@/services/citizenApi";
@@ -75,7 +77,10 @@ export type AppContextValue = {
     },
     idempotencyKey: string,
   ) => Promise<string>;
-  submitCaseFollowUp: (reference: string, reason: string) => Promise<void>;
+  submitCaseFollowUp: (
+    reference: string,
+    input: { reason: string; message: string; escalate: boolean },
+  ) => Promise<void>;
   submitInformationResponse: (
     reference: string,
     response: string,
@@ -276,15 +281,16 @@ function ClerkBackedProvider({ children }: { children: ReactNode }) {
         return;
       }
       const properties = await listProperties(token);
-      const [cases, notifications] = await Promise.all([
+      const [cases, notifications, escalations] = await Promise.all([
         listCases(token, properties),
         listNotifications(token),
+        listEscalations(token),
       ]);
       setLiveState({
         properties,
         cases,
         notifications,
-        escalations: [],
+        escalations,
       });
     } catch (cause) {
       setDataError(
@@ -408,15 +414,56 @@ function ClerkBackedProvider({ children }: { children: ReactNode }) {
   );
 
   const submitCaseFollowUp = useCallback<AppContextValue["submitCaseFollowUp"]>(
-    async (reference, reason) => {
+    async (reference, input) => {
+      const reason = `${input.reason.trim()}\n\n${input.message.trim()}`.trim();
       if (!isLiveApiMode) {
-        const next = addEscalation(demoState, reference, reason);
-        setDemoState(next);
+        if (input.escalate) {
+          setDemoState(addEscalation(demoState, reference, reason));
+          return;
+        }
+        const item = demoState.cases.find((entry) => entry.reference === reference);
+        if (!item || ["closed", "rejected"].includes(item.status)) {
+          throw new Error("This case is not eligible for follow-up");
+        }
+        const now = new Date().toISOString();
+        setDemoState({
+          ...demoState,
+          cases: demoState.cases.map((entry) =>
+            entry.reference === reference
+              ? {
+                  ...entry,
+                  timeline: [
+                    ...entry.timeline,
+                    {
+                      id: crypto.randomUUID(),
+                      status: entry.status,
+                      title: "follow up",
+                      note: reason,
+                      at: now,
+                      visibility: "citizen",
+                    },
+                  ],
+                }
+              : entry,
+          ),
+          notifications: [
+            {
+              id: crypto.randomUUID(),
+              title: "Follow-up sent",
+              body: `${reference} follow-up was added to the request.`,
+              reference,
+              createdAt: now,
+              read: false,
+            },
+            ...demoState.notifications,
+          ],
+        });
         return;
       }
       const token = await getToken();
       if (!token) throw new Error("Authentication token is unavailable.");
-      await submitEscalation(token, reference, reason);
+      if (input.escalate) await submitEscalation(token, reference, reason);
+      else await submitFollowUp(token, reference, input);
       await reloadPortalData();
     },
     [isLiveApiMode, demoState, setDemoState, getToken, reloadPortalData],
@@ -591,9 +638,49 @@ function DemoBackedProvider({ children }: { children: ReactNode }) {
   );
 
   const submitCaseFollowUp = useCallback<AppContextValue["submitCaseFollowUp"]>(
-    async (reference, reason) => {
-      const next = addEscalation(state, reference, reason);
-      setState(next);
+    async (reference, input) => {
+      const reason = `${input.reason.trim()}\n\n${input.message.trim()}`.trim();
+      if (input.escalate) {
+        setState(addEscalation(state, reference, reason));
+        return;
+      }
+      const item = state.cases.find((entry) => entry.reference === reference);
+      if (!item || ["closed", "rejected"].includes(item.status)) {
+        throw new Error("This case is not eligible for follow-up");
+      }
+      const now = new Date().toISOString();
+      setState({
+        ...state,
+        cases: state.cases.map((entry) =>
+          entry.reference === reference
+            ? {
+                ...entry,
+                timeline: [
+                  ...entry.timeline,
+                  {
+                    id: crypto.randomUUID(),
+                    status: entry.status,
+                    title: "follow up",
+                    note: reason,
+                    at: now,
+                    visibility: "citizen",
+                  },
+                ],
+              }
+            : entry,
+        ),
+        notifications: [
+          {
+            id: crypto.randomUUID(),
+            title: "Follow-up sent",
+            body: `${reference} follow-up was added to the request.`,
+            reference,
+            createdAt: now,
+            read: false,
+          },
+          ...state.notifications,
+        ],
+      });
     },
     [state, setState],
   );

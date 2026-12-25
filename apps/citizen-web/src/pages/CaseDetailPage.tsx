@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { categories } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
@@ -11,20 +11,11 @@ import { formatDate } from "@/utils/format";
 
 export function CaseDetailPage() {
   const { reference } = useParams();
-  const {
-    state,
-    locale,
-    t,
-    isLiveApiMode,
-    fetchCaseByReference,
-    submitInformationResponse,
-  } = useApp();
+  const { state, locale, t, isLiveApiMode, fetchCaseByReference } = useApp();
   const cached = state.cases.find((entry) => entry.reference === reference);
   const [liveItem, setLiveItem] = useState<WaterCase | null>(null);
   const [loading, setLoading] = useState(isLiveApiMode);
   const [error, setError] = useState("");
-  const [response, setResponse] = useState("");
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isLiveApiMode || !reference) {
@@ -56,29 +47,10 @@ export function CaseDetailPage() {
   }, [isLiveApiMode, reference, fetchCaseByReference]);
 
   const item = isLiveApiMode ? liveItem ?? cached : cached;
-
-  const sendInformation = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!item) return;
-    setSubmitting(true);
-    setError("");
-    try {
-      await submitInformationResponse(item.reference, response);
-      if (isLiveApiMode) {
-        const detail = await fetchCaseByReference(item.reference);
-        setLiveItem(detail);
-      }
-      setResponse("");
-    } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Unable to send the requested information.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  const openEscalation = state.escalations.find(
+    (entry) =>
+      entry.caseReference === item?.reference && entry.state !== "resolved",
+  );
 
   if (loading && !item) {
     return (
@@ -104,6 +76,9 @@ export function CaseDetailPage() {
   const category = categories.find(
     (entry) => entry.code === item.categoryCode,
   )!;
+  const latestUpdate = item.timeline
+    .filter((entry) => entry.visibility === "citizen")
+    .at(-1);
   return (
     <Layout portal>
       <Page>
@@ -120,14 +95,47 @@ export function CaseDetailPage() {
           </div>
           <Status status={item.status} />
         </div>
-        {item.overdue && (
+        {item.status === "awaiting_information" && (
+          <div className="notice warning action-banner">
+            <div>
+              <strong>Your action is needed</strong>
+              <p>
+                {latestUpdate?.note ||
+                  "Please provide the requested details so the review can continue."}
+              </p>
+            </div>
+            <Link className="button" to={`/cases/${item.reference}/respond`}>
+              Provide information
+            </Link>
+          </div>
+        )}
+        {openEscalation && (
           <div className="notice warning">
-            <strong>This case is beyond the proposed demo threshold.</strong>{" "}
-            You can request a follow-up for branch review.
+            <strong>Branch review in progress</strong>
+            <p>
+              Escalation {openEscalation.id} is {openEscalation.state.replace("_", " ")}.
+              The original request stays open.
+            </p>
           </div>
         )}
         <div className="detail-grid">
           <article className="panel">
+            <h2>Your request progress</h2>
+            <p>Updates shared with you, from submission to resolution.</p>
+            <ol className="timeline">
+              {item.timeline
+                .filter((x) => x.visibility === "citizen")
+                .map((entry) => (
+                  <li key={entry.id}>
+                    <span />
+                    <div>
+                      <strong>{entry.title}</strong>
+                      <p>{entry.note}</p>
+                      <small>{formatDate(entry.at)}</small>
+                    </div>
+                  </li>
+                ))}
+            </ol>
             <h2>{t.details}</h2>
             <dl className="detail-list">
               <div>
@@ -147,47 +155,27 @@ export function CaseDetailPage() {
                 <dd>{item.description}</dd>
               </div>
             </dl>
-            <h2>{t.timeline}</h2>
-            <ol className="timeline">
-              {item.timeline
-                .filter((x) => x.visibility === "citizen")
-                .map((entry) => (
-                  <li key={entry.id}>
-                    <span />
-                    <div>
-                      <strong>{entry.title}</strong>
-                      <p>{entry.note}</p>
-                      <small>{formatDate(entry.at)}</small>
-                    </div>
-                  </li>
-                ))}
-            </ol>
           </article>
           <aside className="panel side-actions">
-            <h2>What you can do</h2>
+            <h2>Have a question?</h2>
+            <p>
+              Send a follow-up about this request if you need clarification.
+            </p>
             {error && <div className="notice error">{error}</div>}
             {item.status === "awaiting_information" && (
-              <form onSubmit={(event) => void sendInformation(event)}>
-                <label>
-                  Requested information
-                  <textarea
-                    required
-                    minLength={8}
-                    value={response}
-                    onChange={(event) => setResponse(event.target.value)}
-                  />
-                </label>
-                <button className="button" type="submit" disabled={submitting}>
-                  {submitting ? "Sending..." : "Send information"}
-                </button>
-              </form>
+              <Link
+                className="button"
+                to={`/cases/${item.reference}/respond`}
+              >
+                Provide information
+              </Link>
             )}
             {!["closed", "rejected"].includes(item.status) && (
               <Link
                 className="button"
                 to={`/cases/${item.reference}/follow-up`}
               >
-                {t.followUp}
+                Follow up / Escalate
               </Link>
             )}
             <Link className="button secondary" to="/notifications">
