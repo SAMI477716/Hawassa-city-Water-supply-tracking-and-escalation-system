@@ -21,7 +21,7 @@ internal object ApiClient {
         val base = BuildConfig.API_BASE_URL.trimEnd('/')
         val normalized = if (path.startsWith("/")) path else "/$path"
         val connection = (URL("$base$normalized").openConnection() as HttpURLConnection).apply {
-            requestMethod = method
+            setHttpMethod(method)
             connectTimeout = 20_000
             readTimeout = 30_000
             setRequestProperty("Accept", "application/json")
@@ -33,10 +33,14 @@ internal object ApiClient {
                 outputStream.use { it.write(body.toString().toByteArray()) }
             }
         }
-        val status = connection.responseCode
-        val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-        val text = stream?.bufferedReader()?.use(BufferedReader::readText).orEmpty()
-        connection.disconnect()
+        val status = try { connection.responseCode } catch (cause: Exception) {
+            connection.disconnect()
+            throw ApiException(0, "network_error", cause.message ?: "Couldn't reach the water service.")
+        }
+        val stream = try {
+            if (status in 200..299) connection.inputStream else connection.errorStream
+        } catch (_: Exception) { null }
+        val text = try { stream?.bufferedReader()?.use(BufferedReader::readText).orEmpty() } finally { connection.disconnect() }
         if (status !in 200..299) {
             val problem = runCatching { JSONObject(text) }.getOrNull()
             throw ApiException(
@@ -52,4 +56,15 @@ internal object ApiClient {
 
     fun jsonObject(raw: String) = if (raw.isBlank()) JSONObject() else JSONObject(raw)
     fun jsonArray(raw: String) = if (raw.isBlank()) JSONArray() else JSONArray(raw)
+}
+
+private fun HttpURLConnection.setHttpMethod(method: String) {
+    try {
+        requestMethod = method
+    } catch (_: java.net.ProtocolException) {
+        val field = generateSequence<Class<*>>(javaClass) { it.superclass }
+            .firstNotNullOf { type -> runCatching { type.getDeclaredField("method") }.getOrNull() }
+        field.isAccessible = true
+        field.set(this, method)
+    }
 }

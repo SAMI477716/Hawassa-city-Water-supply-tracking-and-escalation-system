@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clerk.api.Clerk
 import kotlinx.coroutines.launch
@@ -62,7 +63,7 @@ class MainActivity : ComponentActivity() {
         store.error != null && store.cases.isEmpty() && store.notices.isEmpty() -> Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
             PageHeading("Couldn't load your requests", store.error ?: "Check your connection and try again.")
             Spacer(Modifier.height(24.dp))
-            PrimaryAction("Try Again") { scope.launch { store.bootstrap() } }
+            PrimaryAction("Try Again", { scope.launch { store.bootstrap() } })
         }
         else -> key(user?.id) { CitizenApp(store) }
     }
