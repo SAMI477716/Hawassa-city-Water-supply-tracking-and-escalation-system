@@ -9,6 +9,7 @@ import {
 } from "react";
 import { ClerkProvider, useAuth } from "@clerk/react";
 import {
+  createCase,
   csvForCases,
   DemoState,
   loadDemoState,
@@ -22,13 +23,16 @@ import {
   verifyStaffAccount,
 } from "@/services/apiClient";
 import {
+  createStaffWalkIn,
   downloadStaffCasesCsv,
   getStaffCaseDetail,
   listStaffCases,
   listStaffEscalations,
   listStaffNotifications,
   listStaffProperties,
+  markStaffNotificationRead,
   performStaffCaseAction,
+  reviewStaffEscalation,
 } from "@/services/staffApi";
 import { actionTarget } from "@/utils/format";
 
@@ -66,6 +70,18 @@ export type StaffContextValue = {
     action: keyof typeof actionTarget | "request_information" | "publish_update",
     note: string,
   ) => Promise<WaterCase>;
+  createWalkIn: (input: {
+    kind: "service_request" | "complaint";
+    categoryCode: string;
+    propertyId: string;
+    description: string;
+  }) => Promise<string>;
+  reviewEscalation: (
+    id: string,
+    action: "acknowledge" | "refer" | "resolve",
+    response?: string,
+  ) => Promise<void>;
+  markNotificationAsRead: (id: string) => Promise<void>;
   exportCasesCsv: (filtered: WaterCase[]) => Promise<string>;
   signOutUser: () => Promise<void>;
   getAuthToken: () => Promise<string | null>;
@@ -97,6 +113,9 @@ function BaseStaffProvider({
   reloadStaffData,
   fetchStaffCaseByReference,
   actOnCase,
+  createWalkIn,
+  reviewEscalation,
+  markNotificationAsRead,
   exportCasesCsv,
   signOutUser,
   getAuthToken,
@@ -116,6 +135,9 @@ function BaseStaffProvider({
   reloadStaffData: () => Promise<void>;
   fetchStaffCaseByReference: StaffContextValue["fetchStaffCaseByReference"];
   actOnCase: StaffContextValue["actOnCase"];
+  createWalkIn: StaffContextValue["createWalkIn"];
+  reviewEscalation: StaffContextValue["reviewEscalation"];
+  markNotificationAsRead: StaffContextValue["markNotificationAsRead"];
   exportCasesCsv: StaffContextValue["exportCasesCsv"];
   signOutUser: () => Promise<void>;
   getAuthToken: () => Promise<string | null>;
@@ -137,6 +159,9 @@ function BaseStaffProvider({
       reloadStaffData,
       fetchStaffCaseByReference,
       actOnCase,
+      createWalkIn,
+      reviewEscalation,
+      markNotificationAsRead,
       exportCasesCsv,
       signOutUser,
       getAuthToken,
@@ -156,6 +181,9 @@ function BaseStaffProvider({
       reloadStaffData,
       fetchStaffCaseByReference,
       actOnCase,
+      createWalkIn,
+      reviewEscalation,
+      markNotificationAsRead,
       exportCasesCsv,
       signOutUser,
       getAuthToken,
@@ -299,8 +327,30 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
   const actOnCase = useCallback<StaffContextValue["actOnCase"]>(
     async (item, action, note) => {
       if (!isLiveApiMode) {
-        const target = actionTarget[action as keyof typeof actionTarget];
-        const nextItem = transitionCase(item, target, note);
+        const nextItem =
+          action === "publish_update"
+            ? {
+                ...item,
+                version: item.version + 1,
+                timeline: [
+                  ...item.timeline,
+                  {
+                    id: crypto.randomUUID(),
+                    status: item.status,
+                    title: "progress",
+                    note,
+                    at: new Date().toISOString(),
+                    visibility: "citizen" as const,
+                  },
+                ],
+              }
+            : transitionCase(
+                item,
+                action === "request_information"
+                  ? "awaiting_information"
+                  : actionTarget[action as keyof typeof actionTarget],
+                note,
+              );
         const next = {
           ...demoState,
           cases: demoState.cases.map((entry) =>
@@ -348,6 +398,75 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
     ],
   );
 
+  const createWalkIn = useCallback<StaffContextValue["createWalkIn"]>(
+    async (input) => {
+      if (!isLiveApiMode) {
+        const next = createCase(demoState, input);
+        setDemoState(next);
+        return next.cases[0].reference;
+      }
+      const token = await getToken();
+      if (!token) throw new Error("Authentication token is unavailable.");
+      const created = await createStaffWalkIn(token, input, liveState.properties);
+      await reloadStaffData();
+      return created.reference;
+    },
+    [isLiveApiMode, demoState, setDemoState, getToken, liveState.properties, reloadStaffData],
+  );
+
+  const reviewEscalation = useCallback<StaffContextValue["reviewEscalation"]>(
+    async (id, action, response) => {
+      if (!isLiveApiMode) {
+        const nextState =
+          action === "acknowledge"
+            ? "under_review"
+            : action === "refer"
+              ? "referred"
+              : "resolved";
+        setDemoState({
+          ...demoState,
+          escalations: demoState.escalations.map((item) =>
+            item.id === id
+              ? { ...item, state: nextState, reviewer: "Bekele Tesfaye" }
+              : item,
+          ),
+        });
+        return;
+      }
+      const token = await getToken();
+      if (!token) throw new Error("Authentication token is unavailable.");
+      await reviewStaffEscalation(token, id, { action, response });
+      await reloadStaffData();
+    },
+    [isLiveApiMode, demoState, setDemoState, getToken, reloadStaffData],
+  );
+
+  const markNotificationAsRead = useCallback<
+    StaffContextValue["markNotificationAsRead"]
+  >(
+    async (id) => {
+      if (!isLiveApiMode) {
+        setDemoState({
+          ...demoState,
+          notifications: demoState.notifications.map((item) =>
+            item.id === id ? { ...item, read: true } : item,
+          ),
+        });
+        return;
+      }
+      const token = await getToken();
+      if (!token) return;
+      await markStaffNotificationRead(token, id);
+      setLiveState((prev) => ({
+        ...prev,
+        notifications: prev.notifications.map((item) =>
+          item.id === id ? { ...item, read: true } : item,
+        ),
+      }));
+    },
+    [isLiveApiMode, demoState, setDemoState, getToken],
+  );
+
   const exportCasesCsv = useCallback<StaffContextValue["exportCasesCsv"]>(
     async (filtered) => {
       if (!isLiveApiMode) {
@@ -387,6 +506,9 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
       reloadStaffData={reloadStaffData}
       fetchStaffCaseByReference={fetchStaffCaseByReference}
       actOnCase={actOnCase}
+      createWalkIn={createWalkIn}
+      reviewEscalation={reviewEscalation}
+      markNotificationAsRead={markNotificationAsRead}
       exportCasesCsv={exportCasesCsv}
       signOutUser={signOutUser}
       getAuthToken={getAuthToken}
@@ -416,8 +538,30 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
 
   const actOnCase = useCallback<StaffContextValue["actOnCase"]>(
     async (item, action, note) => {
-      const target = actionTarget[action as keyof typeof actionTarget];
-      const nextItem = transitionCase(item, target, note);
+      const nextItem =
+        action === "publish_update"
+          ? {
+              ...item,
+              version: item.version + 1,
+              timeline: [
+                ...item.timeline,
+                {
+                  id: crypto.randomUUID(),
+                  status: item.status,
+                  title: "progress",
+                  note,
+                  at: new Date().toISOString(),
+                  visibility: "citizen" as const,
+                },
+              ],
+            }
+          : transitionCase(
+              item,
+              action === "request_information"
+                ? "awaiting_information"
+                : actionTarget[action as keyof typeof actionTarget],
+              note,
+            );
       const next = {
         ...state,
         cases: state.cases.map((entry) =>
@@ -437,6 +581,49 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
       };
       setState(next);
       return nextItem;
+    },
+    [state, setState],
+  );
+
+  const createWalkIn = useCallback<StaffContextValue["createWalkIn"]>(
+    async (input) => {
+      const next = createCase(state, input);
+      setState(next);
+      return next.cases[0].reference;
+    },
+    [state, setState],
+  );
+
+  const reviewEscalation = useCallback<StaffContextValue["reviewEscalation"]>(
+    async (id, action) => {
+      const nextState =
+        action === "acknowledge"
+          ? "under_review"
+          : action === "refer"
+            ? "referred"
+            : "resolved";
+      setState({
+        ...state,
+        escalations: state.escalations.map((item) =>
+          item.id === id
+            ? { ...item, state: nextState, reviewer: "Bekele Tesfaye" }
+            : item,
+        ),
+      });
+    },
+    [state, setState],
+  );
+
+  const markNotificationAsRead = useCallback<
+    StaffContextValue["markNotificationAsRead"]
+  >(
+    async (id) => {
+      setState({
+        ...state,
+        notifications: state.notifications.map((item) =>
+          item.id === id ? { ...item, read: true } : item,
+        ),
+      });
     },
     [state, setState],
   );
@@ -469,6 +656,9 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
       reloadStaffData={noopAsync}
       fetchStaffCaseByReference={fetchStaffCaseByReference}
       actOnCase={actOnCase}
+      createWalkIn={createWalkIn}
+      reviewEscalation={reviewEscalation}
+      markNotificationAsRead={markNotificationAsRead}
       exportCasesCsv={exportCasesCsv}
       signOutUser={signOutUser}
       getAuthToken={getAuthToken}

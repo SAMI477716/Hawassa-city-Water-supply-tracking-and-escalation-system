@@ -75,6 +75,23 @@ export function CaseDetailPage() {
     }
   };
 
+  const actExtra = async (
+    action: "request_information" | "publish_update",
+  ) => {
+    setBusy(true);
+    setError("");
+    try {
+      const updated = await actOnCase(item, action, note);
+      if (isLiveApiMode) {
+        setLiveItem(updated);
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Action failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const available = Object.entries(actionTarget).filter(([, target]) => {
     try {
       transitionCase(
@@ -173,6 +190,24 @@ export function CaseDetailPage() {
                   {action.replace("_", " ")}
                 </button>
               ))}
+              {!["closed", "rejected"].includes(item.status) && (
+                <>
+                  <button
+                    className="button secondary"
+                    disabled={busy}
+                    onClick={() => void actExtra("request_information")}
+                  >
+                    request information
+                  </button>
+                  <button
+                    className="button secondary"
+                    disabled={busy}
+                    onClick={() => void actExtra("publish_update")}
+                  >
+                    publish update
+                  </button>
+                </>
+              )}
               {!available.length && <p>No further actions are available.</p>}
             </div>
             <small>

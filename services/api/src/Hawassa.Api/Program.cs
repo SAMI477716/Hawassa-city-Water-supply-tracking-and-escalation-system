@@ -6,12 +6,30 @@ using System.Text.Json.Serialization;
 using Hawassa.Domain;
 using Hawassa.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+var hosted = !builder.Environment.IsDevelopment() && !builder.Environment.IsEnvironment("IntegrationTesting");
 var connectionString = builder.Configuration.GetConnectionString("Hawassa");
-if (string.IsNullOrWhiteSpace(connectionString)) connectionString = "Server=localhost,1433;Database=HawassaWater;User Id=sa;Password=Replace_me_123!;TrustServerCertificate=True";
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    if (hosted) throw new InvalidOperationException("ConnectionStrings:Hawassa is required outside Development.");
+    connectionString = "Server=localhost,1433;Database=HawassaWater;User Id=sa;Password=Replace_me_123!;TrustServerCertificate=True";
+}
+var clerkIssuer = builder.Configuration["Clerk:Issuer"]?.TrimEnd('/');
+if (hosted && string.IsNullOrWhiteSpace(clerkIssuer)) throw new InvalidOperationException("Clerk:Issuer is required outside Development.");
+var corsOrigins = builder.Configuration["Cors:AllowedOrigins"];
+if (string.IsNullOrWhiteSpace(corsOrigins))
+{
+    if (hosted) throw new InvalidOperationException("Cors:AllowedOrigins is required outside Development.");
+    corsOrigins = "http://localhost:5173,http://localhost:5174";
+}
+var origins = corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+var azureIngressHandlesHttps = builder.Configuration.GetValue("Azure:IngressHandlesHttps", hosted);
+var authorizedParties = (builder.Configuration["Clerk:AuthorizedParties"] ?? "")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
 builder.Services.AddDbContext<HawassaDbContext>(options => options.UseSqlServer(connectionString, sql => sql.EnableRetryOnFailure()));
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -19,52 +37,69 @@ builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower));
 });
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
 builder.Services.AddOpenApi();
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {
-    var issuer = builder.Configuration["Clerk:Issuer"]?.TrimEnd('/');
-    options.Authority = string.IsNullOrWhiteSpace(issuer) ? null : issuer;
-    options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+    options.Authority = string.IsNullOrWhiteSpace(clerkIssuer) ? null : clerkIssuer;
+    options.RequireHttpsMetadata = hosted;
     options.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = !string.IsNullOrWhiteSpace(issuer),
-        ValidIssuer = issuer,
+        ValidateIssuer = !string.IsNullOrWhiteSpace(clerkIssuer),
+        ValidIssuer = clerkIssuer,
         ValidateAudience = false,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
         NameClaimType = ClaimTypes.NameIdentifier
     };
-    if (builder.Environment.IsDevelopment())
+    options.Events = new JwtBearerEvents
     {
-        options.Events = new JwtBearerEvents
+        OnTokenValidated = context =>
         {
-            OnAuthenticationFailed = context =>
+            if (authorizedParties.Length == 0) return Task.CompletedTask;
+            var azp = context.Principal?.FindFirstValue("azp");
+            if (!string.IsNullOrWhiteSpace(azp) && !authorizedParties.Contains(azp, StringComparer.OrdinalIgnoreCase))
+                context.Fail("The token authorized party is not allowed.");
+            return Task.CompletedTask;
+        },
+        OnAuthenticationFailed = context =>
+        {
+            if (builder.Environment.IsDevelopment())
             {
                 var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Hawassa.Auth");
                 logger.LogWarning("JWT authentication failed ({ExceptionType}): {Message}", context.Exception.GetType().Name, context.Exception.Message);
-                return Task.CompletedTask;
             }
-        };
-    }
+            return Task.CompletedTask;
+        }
+    };
 });
 builder.Services.AddAuthorization();
-var origins = (builder.Configuration["Cors:AllowedOrigins"] ?? "http://localhost:5173,http://localhost:5174").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
+app.UseForwardedHeaders();
 app.UseExceptionHandler(exception => exception.Run(async context =>
 {
     var error = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    var logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("Hawassa.Errors");
     var (status, code) = error switch
     {
         DomainRuleException domain => (StatusCodes.Status422UnprocessableEntity, domain.Code),
         DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "concurrency_conflict"),
         _ => (StatusCodes.Status500InternalServerError, "unexpected_error")
     };
+    if (status == StatusCodes.Status500InternalServerError) logger.LogError(error, "Unexpected error {TraceId}", context.TraceIdentifier);
+    var title = status == StatusCodes.Status500InternalServerError ? "Unexpected error" : error?.Message ?? "Unexpected error";
     context.Response.StatusCode = status; context.Response.ContentType = "application/problem+json";
-    await context.Response.WriteAsJsonAsync(new { type = $"https://hawassawater.example/problems/{code}", title = error?.Message ?? "Unexpected error", status, code, traceId = context.TraceIdentifier });
+    await context.Response.WriteAsJsonAsync(new { type = $"https://hawassawater.example/problems/{code}", title, status, code, traceId = context.TraceIdentifier });
 }));
-app.UseHttpsRedirection(); app.UseCors(); app.UseAuthentication(); app.UseAuthorization();
+if (!azureIngressHandlesHttps) app.UseHttpsRedirection();
+app.UseCors(); app.UseAuthentication(); app.UseAuthorization();
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapGet("/healthz", () => Results.Ok(new { status = "healthy", time = DateTimeOffset.UtcNow })).AllowAnonymous();
 
@@ -133,12 +168,20 @@ api.MapPost("/cases", async (CreateCaseRequest request, HttpRequest http, Claims
         related = await db.Cases.SingleOrDefaultAsync(x => x.Reference == request.RelatedRequestReference && x.HouseholdId == scope.HouseholdId && x.PropertyId == property.Id && x.Kind == CaseKind.ServiceRequest, ct);
         if (related is null) return Problems.Validation("invalid_related_request", "relatedRequestReference", "Related request must belong to the same household and property.");
     }
-    await using var transaction = await db.Database.BeginTransactionAsync(ct);
-    var item = new ServiceCase { Reference = References.New(request.Kind, property.BranchId == DemoIds.DatoOdahe ? "DO" : "BR"), Kind = request.Kind, CategoryCode = request.CategoryCode, HouseholdId = scope.HouseholdId.Value, PropertyId = property.Id, BranchId = property.BranchId, LocationSnapshot = property.Address, Description = request.Description.Trim(), DetailsJson = request.Details.GetRawText(), RelatedRequestId = related?.Id };
+    var item = new ServiceCase { Reference = References.New(request.Kind, property.BranchId == DemoIds.DatoOdahe ? "DO" : "BR"), Kind = request.Kind, CategoryCode = request.CategoryCode, HouseholdId = scope.HouseholdId.Value, PropertyId = property.Id, BranchId = property.BranchId, LocationSnapshot = property.Address, Description = request.Description.Trim(), DetailsJson = request.Details.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ? "{}" : request.Details.GetRawText(), RelatedRequestId = related?.Id };
     item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = scope.Account.Id, Type = "status", Status = CaseStatus.Submitted, Note = "Application received.", Visibility = Visibility.Citizen });
     db.Cases.Add(item); db.IdempotencyRecords.Add(new IdempotencyRecord { AccountId = scope.Account.Id, Key = key, RequestHash = hash, CaseId = item.Id });
     db.Notifications.Add(new Notification { RecipientAccountId = scope.Account.Id, CaseId = item.Id, EventType = "case_submitted", Title = "Submission received", Body = $"{item.Reference} was submitted successfully." });
-    await db.SaveChangesAsync(ct); await transaction.CommitAsync(ct); return Results.Created($"/api/v1/cases/{item.Reference}", CaseDto.From(item));
+    try { await db.SaveChangesAsync(ct); }
+    catch (DbUpdateException)
+    {
+        db.ChangeTracker.Clear();
+        var committed = await db.IdempotencyRecords.AsNoTracking().FirstOrDefaultAsync(x => x.AccountId == scope.Account.Id && x.Key == key, ct);
+        if (committed is null) throw;
+        if (committed.RequestHash != hash) return Problems.Conflict("idempotency_payload_mismatch", "The key was already used for a different payload.");
+        var priorCase = await db.Cases.AsNoTracking().SingleAsync(x => x.Id == committed.CaseId, ct); return Results.Ok(CaseDto.From(priorCase));
+    }
+    return Results.Created($"/api/v1/cases/{item.Reference}", CaseDto.From(item));
 }).RequireAuthorization();
 
 api.MapGet("/cases", async (int? page, int? pageSize, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
@@ -212,11 +255,80 @@ staff.MapPost("/cases/{reference}/actions", async (string reference, StaffAction
     await db.SaveChangesAsync(ct); return Results.Ok(CaseDetailDto.From(item, true));
 });
 
+staff.MapPost("/walk-ins", async (WalkInRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+{
+    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
+    var property = await db.Properties.SingleOrDefaultAsync(x => x.Id == request.PropertyId && x.BranchId == account.BranchId, ct);
+    if (property is null) return Problems.Forbidden("property_out_of_scope", "Property is not in this staff branch.");
+    var category = Catalog.All.SingleOrDefault(x => x.Code == request.CategoryCode);
+    if (category is null || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
+    if ((request.Description?.Trim().Length ?? 0) < 12) return Problems.Validation("description_too_short", "description", "Provide at least 12 characters.");
+    var branch = await db.Branches.SingleAsync(x => x.Id == property.BranchId, ct);
+    var detailsJson = request.Details.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ? "{}" : request.Details.GetRawText();
+    var item = new ServiceCase
+    {
+        Reference = References.New(request.Kind, branch.Code),
+        Kind = request.Kind,
+        CategoryCode = request.CategoryCode,
+        HouseholdId = property.HouseholdId,
+        PropertyId = property.Id,
+        BranchId = property.BranchId,
+        LocationSnapshot = property.Address,
+        Description = request.Description!.Trim(),
+        DetailsJson = detailsJson,
+        Source = "walk_in"
+    };
+    item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = account.Id, Type = "status", Status = CaseStatus.Submitted, Note = "Walk-in application recorded by staff.", Visibility = Visibility.Citizen });
+    db.Cases.Add(item);
+    var household = await db.Households.SingleAsync(x => x.Id == property.HouseholdId, ct);
+    if (household.CitizenAccountId is Guid citizenId)
+        db.Notifications.Add(new Notification { RecipientAccountId = citizenId, CaseId = item.Id, EventType = "case_submitted", Title = "Walk-in submission recorded", Body = $"{item.Reference} was recorded at the branch." });
+    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = "walk_in_created", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { property.Id, request.Kind, request.CategoryCode }) });
+    await db.SaveChangesAsync(ct);
+    return Results.Created($"/api/v1/cases/{item.Reference}", CaseDto.From(item));
+});
+
 staff.MapGet("/escalations", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
 {
     var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var query = from escalation in db.Escalations.AsNoTracking() join item in db.Cases on escalation.CaseId equals item.Id where item.BranchId == account.BranchId orderby escalation.CreatedAt descending select new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId };
+    var query = from escalation in db.Escalations.AsNoTracking() join item in db.Cases on escalation.CaseId equals item.Id where item.BranchId == account.BranchId orderby escalation.CreatedAt descending select new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId, escalation.Response };
     return Results.Ok(await query.ToListAsync(ct));
+});
+
+staff.MapPost("/escalations/{id:guid}/review", async (Guid id, EscalationReviewRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+{
+    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
+    var escalation = await db.Escalations.SingleOrDefaultAsync(x => x.Id == id, ct); if (escalation is null) return Results.NotFound();
+    var item = await db.Cases.SingleOrDefaultAsync(x => x.Id == escalation.CaseId && x.BranchId == account.BranchId, ct); if (item is null) return Results.NotFound();
+    if (escalation.Status == EscalationStatus.Resolved) return Problems.Conflict("escalation_closed", "This escalation is already resolved.");
+    var action = request.Action?.Trim().ToLowerInvariant();
+    if (action is not ("acknowledge" or "refer" or "resolve")) return Problems.Validation("invalid_action", "action", "Use acknowledge, refer, or resolve.");
+    var response = request.Response?.Trim() ?? "";
+    if (action == "resolve" && response.Length < 8) return Problems.Validation("response_required", "response", "A resolution response of at least 8 characters is required.");
+    escalation.ReviewerId = account.Id;
+    escalation.Status = action switch
+    {
+        "acknowledge" => EscalationStatus.UnderReview,
+        "refer" => EscalationStatus.Referred,
+        _ => EscalationStatus.Resolved
+    };
+    if (!string.IsNullOrWhiteSpace(response)) escalation.Response = response;
+    if (escalation.Status == EscalationStatus.Resolved) escalation.ResolvedAt = DateTimeOffset.UtcNow;
+    var household = await db.Households.SingleAsync(x => x.Id == item.HouseholdId, ct);
+    if (household.CitizenAccountId is Guid citizenId)
+    {
+        db.Notifications.Add(new Notification
+        {
+            RecipientAccountId = citizenId,
+            CaseId = item.Id,
+            EventType = "escalation_updated",
+            Title = "Escalation updated",
+            Body = $"{item.Reference} escalation is now {escalation.Status}."
+        });
+    }
+    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"escalation_{action}", ResourceType = "escalation", ResourceId = escalation.Id.ToString(), MetadataJson = JsonSerializer.Serialize(new { item.Reference, escalation.Status }) });
+    await db.SaveChangesAsync(ct);
+    return Results.Ok(new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId, escalation.Response, escalation.ResolvedAt });
 });
 
 staff.MapGet("/reports/summary", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
@@ -246,6 +358,8 @@ record CreateCaseRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, st
 record EscalationRequest(string Reason);
 record InformationResponseRequest(string Response);
 record StaffActionRequest(string Action, int ExpectedVersion, string Note, bool Internal = false, Guid? AssignedStaffId = null);
+record WalkInRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details = default);
+record EscalationReviewRequest(string Action, string? Response);
 record CaseDto(Guid Id, string Reference, CaseKind Kind, string CategoryCode, Guid PropertyId, Guid BranchId, CaseStatus Status, DateTimeOffset SubmittedAt, DateTimeOffset? AcceptedAt, DateTimeOffset? ResolvedAt, int Version)
 {
     public static CaseDto From(ServiceCase item) => new(item.Id, item.Reference, item.Kind, item.CategoryCode, item.PropertyId, item.BranchId, item.Status, item.SubmittedAt, item.AcceptedAt, item.ResolvedAt, item.Version);

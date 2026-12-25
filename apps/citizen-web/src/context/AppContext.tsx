@@ -28,6 +28,7 @@ import {
   onboardHousehold,
   submitCase,
   submitEscalation,
+  submitInformationResponse,
   updateLocalePreference,
 } from "@/services/citizenApi";
 import { copy, CopyDictionary } from "@/utils/copy";
@@ -75,6 +76,10 @@ export type AppContextValue = {
     idempotencyKey: string,
   ) => Promise<string>;
   submitCaseFollowUp: (reference: string, reason: string) => Promise<void>;
+  submitInformationResponse: (
+    reference: string,
+    response: string,
+  ) => Promise<void>;
   markNotificationAsRead: (id: string) => Promise<void>;
   fetchCaseByReference: (reference: string) => Promise<WaterCase | null>;
   signOutUser: () => Promise<void>;
@@ -110,6 +115,7 @@ function BaseAppProvider({
   reloadPortalData,
   submitNewCase,
   submitCaseFollowUp,
+  submitInformationResponse: submitInformationResponseFn,
   markNotificationAsRead,
   fetchCaseByReference,
   signOutUser,
@@ -134,6 +140,7 @@ function BaseAppProvider({
   reloadPortalData: () => Promise<void>;
   submitNewCase: AppContextValue["submitNewCase"];
   submitCaseFollowUp: AppContextValue["submitCaseFollowUp"];
+  submitInformationResponse: AppContextValue["submitInformationResponse"];
   markNotificationAsRead: AppContextValue["markNotificationAsRead"];
   fetchCaseByReference: AppContextValue["fetchCaseByReference"];
   signOutUser: () => Promise<void>;
@@ -190,6 +197,7 @@ function BaseAppProvider({
       reloadPortalData,
       submitNewCase,
       submitCaseFollowUp,
+      submitInformationResponse: submitInformationResponseFn,
       markNotificationAsRead,
       fetchCaseByReference,
       signOutUser,
@@ -215,6 +223,7 @@ function BaseAppProvider({
       reloadPortalData,
       submitNewCase,
       submitCaseFollowUp,
+      submitInformationResponseFn,
       markNotificationAsRead,
       fetchCaseByReference,
       signOutUser,
@@ -413,6 +422,54 @@ function ClerkBackedProvider({ children }: { children: ReactNode }) {
     [isLiveApiMode, demoState, setDemoState, getToken, reloadPortalData],
   );
 
+  const submitInformationResponseFn = useCallback<
+    AppContextValue["submitInformationResponse"]
+  >(
+    async (reference, response) => {
+      if (!isLiveApiMode) {
+        const item = demoState.cases.find(
+          (entry) => entry.reference === reference,
+        );
+        if (!item || item.status !== "awaiting_information") {
+          throw new Error("This case has no open information request.");
+        }
+        if (response.trim().length < 8) {
+          throw new Error("Provide at least 8 characters.");
+        }
+        const now = new Date().toISOString();
+        setDemoState({
+          ...demoState,
+          cases: demoState.cases.map((entry) =>
+            entry.id === item.id
+              ? {
+                  ...entry,
+                  status: "under_review",
+                  version: entry.version + 1,
+                  timeline: [
+                    ...entry.timeline,
+                    {
+                      id: crypto.randomUUID(),
+                      status: "under_review",
+                      title: "under review",
+                      note: response.trim(),
+                      at: now,
+                      visibility: "citizen",
+                    },
+                  ],
+                }
+              : entry,
+          ),
+        });
+        return;
+      }
+      const token = await getToken();
+      if (!token) throw new Error("Authentication token is unavailable.");
+      await submitInformationResponse(token, reference, response);
+      await reloadPortalData();
+    },
+    [isLiveApiMode, demoState, setDemoState, getToken, reloadPortalData],
+  );
+
   const markNotificationAsRead = useCallback<
     AppContextValue["markNotificationAsRead"]
   >(
@@ -497,6 +554,7 @@ function ClerkBackedProvider({ children }: { children: ReactNode }) {
       reloadPortalData={reloadPortalData}
       submitNewCase={submitNewCase}
       submitCaseFollowUp={submitCaseFollowUp}
+      submitInformationResponse={submitInformationResponseFn}
       markNotificationAsRead={markNotificationAsRead}
       fetchCaseByReference={fetchCaseByReference}
       signOutUser={signOutUser}
@@ -536,6 +594,45 @@ function DemoBackedProvider({ children }: { children: ReactNode }) {
     async (reference, reason) => {
       const next = addEscalation(state, reference, reason);
       setState(next);
+    },
+    [state, setState],
+  );
+
+  const submitInformationResponseFn = useCallback<
+    AppContextValue["submitInformationResponse"]
+  >(
+    async (reference, response) => {
+      const item = state.cases.find((entry) => entry.reference === reference);
+      if (!item || item.status !== "awaiting_information") {
+        throw new Error("This case has no open information request.");
+      }
+      if (response.trim().length < 8) {
+        throw new Error("Provide at least 8 characters.");
+      }
+      const now = new Date().toISOString();
+      setState({
+        ...state,
+        cases: state.cases.map((entry) =>
+          entry.id === item.id
+            ? {
+                ...entry,
+                status: "under_review",
+                version: entry.version + 1,
+                timeline: [
+                  ...entry.timeline,
+                  {
+                    id: crypto.randomUUID(),
+                    status: "under_review",
+                    title: "under review",
+                    note: response.trim(),
+                    at: now,
+                    visibility: "citizen",
+                  },
+                ],
+              }
+            : entry,
+        ),
+      });
     },
     [state, setState],
   );
@@ -589,6 +686,7 @@ function DemoBackedProvider({ children }: { children: ReactNode }) {
       reloadPortalData={noopAsync}
       submitNewCase={submitNewCase}
       submitCaseFollowUp={submitCaseFollowUp}
+      submitInformationResponse={submitInformationResponseFn}
       markNotificationAsRead={markNotificationAsRead}
       fetchCaseByReference={fetchCaseByReference}
       signOutUser={signOutUser}

@@ -20,24 +20,24 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
     {
         model.Entity<Branch>(entity =>
         {
-            entity.ToTable("Branches"); entity.HasKey(x => x.Id); entity.HasIndex(x => x.Code).IsUnique();
+            entity.ToTable("Branches"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.Code).IsUnique();
             entity.Property(x => x.Code).HasMaxLength(12); entity.Property(x => x.Name).HasMaxLength(120);
         });
         model.Entity<Account>(entity =>
         {
-            entity.ToTable("Accounts"); entity.HasKey(x => x.Id); entity.HasIndex(x => x.ClerkSubject).IsUnique();
+            entity.ToTable("Accounts"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.ClerkSubject).IsUnique();
             entity.Property(x => x.ClerkSubject).HasMaxLength(200); entity.Property(x => x.DisplayName).HasMaxLength(160);
             entity.Property(x => x.PreferredLocale).HasMaxLength(8); entity.Property(x => x.RoleCode).HasMaxLength(60);
             entity.HasOne<Branch>().WithMany().HasForeignKey(x => x.BranchId).OnDelete(DeleteBehavior.Restrict);
         });
         model.Entity<Household>(entity =>
         {
-            entity.ToTable("Households"); entity.HasKey(x => x.Id); entity.HasIndex(x => x.CitizenAccountId).IsUnique().HasFilter("[CitizenAccountId] IS NOT NULL");
+            entity.ToTable("Households"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.CitizenAccountId).IsUnique().HasFilter("[CitizenAccountId] IS NOT NULL");
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.CitizenAccountId).OnDelete(DeleteBehavior.Restrict);
         });
         model.Entity<Property>(entity =>
         {
-            entity.ToTable("Properties"); entity.HasKey(x => x.Id); entity.HasIndex(x => new { x.HouseholdId, x.BranchId });
+            entity.ToTable("Properties"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => new { x.HouseholdId, x.BranchId });
             entity.HasIndex(x => new { x.BranchId, x.WaterCustomerNumber }).IsUnique().HasFilter("[WaterCustomerNumber] IS NOT NULL");
             entity.Property(x => x.Label).HasMaxLength(100); entity.Property(x => x.Address).HasMaxLength(500); entity.Property(x => x.WaterCustomerNumber).HasMaxLength(80);
             entity.HasOne<Household>().WithMany().HasForeignKey(x => x.HouseholdId).OnDelete(DeleteBehavior.Restrict);
@@ -45,7 +45,7 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
         });
         model.Entity<ServiceCase>(entity =>
         {
-            entity.ToTable("Cases"); entity.HasKey(x => x.Id); entity.HasIndex(x => x.Reference).IsUnique();
+            entity.ToTable("Cases"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.Reference).IsUnique();
             entity.HasIndex(x => new { x.BranchId, x.Status, x.SubmittedAt }); entity.HasIndex(x => new { x.HouseholdId, x.SubmittedAt }); entity.HasIndex(x => x.AssignedStaffId);
             entity.Property(x => x.Reference).HasMaxLength(32); entity.Property(x => x.CategoryCode).HasMaxLength(80); entity.Property(x => x.Description).HasMaxLength(4000);
             entity.Property(x => x.LocationSnapshot).HasMaxLength(500); entity.Property(x => x.Source).HasMaxLength(30); entity.Property(x => x.RowVersion).IsRowVersion();
@@ -58,13 +58,13 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
         });
         model.Entity<CaseActivity>(entity =>
         {
-            entity.ToTable("CaseActivities"); entity.HasKey(x => x.Id); entity.HasIndex(x => new { x.CaseId, x.CreatedAt });
+            entity.ToTable("CaseActivities"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => new { x.CaseId, x.CreatedAt });
             entity.Property(x => x.Type).HasMaxLength(40); entity.Property(x => x.Note).HasMaxLength(3000);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.ActorAccountId).OnDelete(DeleteBehavior.Restrict);
         });
         model.Entity<Escalation>(entity =>
         {
-            entity.ToTable("Escalations"); entity.HasKey(x => x.Id); entity.HasIndex(x => new { x.CaseId, x.Status }); entity.Property(x => x.RowVersion).IsRowVersion();
+            entity.ToTable("Escalations"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => new { x.CaseId, x.Status }); entity.Property(x => x.RowVersion).IsRowVersion();
             entity.Property(x => x.Reason).HasMaxLength(2000); entity.Property(x => x.Response).HasMaxLength(3000);
             entity.HasOne<ServiceCase>().WithMany().HasForeignKey(x => x.CaseId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.InitiatedById).OnDelete(DeleteBehavior.Restrict);
@@ -72,20 +72,20 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
         });
         model.Entity<Notification>(entity =>
         {
-            entity.ToTable("Notifications"); entity.HasKey(x => x.Id); entity.HasIndex(x => new { x.RecipientAccountId, x.ReadAt });
+            entity.ToTable("Notifications"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => new { x.RecipientAccountId, x.ReadAt });
             entity.Property(x => x.EventType).HasMaxLength(60); entity.Property(x => x.Title).HasMaxLength(200); entity.Property(x => x.Body).HasMaxLength(1000);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.RecipientAccountId).OnDelete(DeleteBehavior.Cascade);
             entity.HasOne<ServiceCase>().WithMany().HasForeignKey(x => x.CaseId).OnDelete(DeleteBehavior.Cascade);
         });
         model.Entity<IdempotencyRecord>(entity =>
         {
-            entity.ToTable("IdempotencyRecords"); entity.HasKey(x => x.Id); entity.HasIndex(x => new { x.AccountId, x.Key }).IsUnique();
+            entity.ToTable("IdempotencyRecords"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => new { x.AccountId, x.Key }).IsUnique();
             entity.Property(x => x.Key).HasMaxLength(100); entity.Property(x => x.RequestHash).HasMaxLength(64);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Cascade);
         });
         model.Entity<AuditEvent>(entity =>
         {
-            entity.ToTable("AuditEvents"); entity.HasKey(x => x.Id); entity.HasIndex(x => x.CreatedAt);
+            entity.ToTable("AuditEvents"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.CreatedAt);
             entity.Property(x => x.EventType).HasMaxLength(80); entity.Property(x => x.ResourceType).HasMaxLength(60); entity.Property(x => x.ResourceId).HasMaxLength(100);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.ActorAccountId).OnDelete(DeleteBehavior.Restrict);
         });

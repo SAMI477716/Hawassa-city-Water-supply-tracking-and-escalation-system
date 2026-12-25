@@ -175,6 +175,68 @@ export function markStaffNotificationRead(
   });
 }
 
+export async function createStaffWalkIn(
+  token: string,
+  input: {
+    kind: "service_request" | "complaint";
+    categoryCode: string;
+    propertyId: string;
+    description: string;
+  },
+  properties: Property[] = [],
+): Promise<WaterCase> {
+  const created = await apiRequest<ApiCaseDto>("/staff/walk-ins", {
+    method: "POST",
+    token,
+    body: {
+      kind: input.kind,
+      categoryCode: input.categoryCode,
+      propertyId: input.propertyId,
+      description: input.description.trim(),
+      details: {},
+    },
+  });
+  const propMap = new Map(properties.map((p) => [p.id, p]));
+  return mapCase(created, propMap, input.description.trim());
+}
+
+export async function reviewStaffEscalation(
+  token: string,
+  id: string,
+  input: { action: "acknowledge" | "refer" | "resolve"; response?: string },
+): Promise<Escalation> {
+  const dto = await apiRequest<ApiEscalationDto>(
+    `/staff/escalations/${encodeURIComponent(id)}/review`,
+    {
+      method: "POST",
+      token,
+      body: {
+        action: input.action,
+        response: input.response?.trim() ?? "",
+      },
+    },
+  );
+  return {
+    id: dto.id,
+    caseReference: dto.reference,
+    reason: dto.reason,
+    state: dto.status,
+    submittedAt: dto.createdAt,
+    reviewer: dto.reviewerId ?? undefined,
+  };
+}
+
+export async function getStaffReportSummary(token: string): Promise<{
+  total: number;
+  open: number;
+  complaints: number;
+}> {
+  return apiRequest<{ total: number; open: number; complaints: number }>(
+    "/staff/reports/summary",
+    { token },
+  );
+}
+
 export async function downloadStaffCasesCsv(token: string): Promise<string> {
   const response = await fetch(`${API_BASE_URL}/staff/reports/cases.csv`, {
     method: "GET",

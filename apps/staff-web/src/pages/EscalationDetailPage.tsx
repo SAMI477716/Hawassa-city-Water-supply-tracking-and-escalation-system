@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useStaff } from "@/context/StaffContext";
 import { PageTitle } from "@/components/common/PageTitle";
@@ -7,9 +8,27 @@ import { NotFoundPage } from "./NotFoundPage";
 
 export function EscalationDetailPage() {
   const { id } = useParams();
-  const { state, setState } = useStaff();
+  const { state, reviewEscalation } = useStaff();
   const item = state.escalations.find((entry) => entry.id === id);
+  const [response, setResponse] = useState(
+    "We reviewed the case timeline and assigned the responsible service head.",
+  );
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   if (!item) return <NotFoundPage />;
+
+  const resolve = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await reviewEscalation(item.id, "resolve", response);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to resolve escalation");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <>
       <Link className="back" to="/escalations">
@@ -26,26 +45,22 @@ export function EscalationDetailPage() {
           <h2>{item.reason}</h2>
           <p>
             The citizen requested branch review. Record a factual response and
-            disposition below.
+            disposition below. Resolving the escalation does not close the case.
           </p>
+          {error && <div className="error">{error}</div>}
           <label>
             Review response
-            <textarea defaultValue="We reviewed the case timeline and assigned the responsible service head." />
+            <textarea
+              value={response}
+              onChange={(e) => setResponse(e.target.value)}
+            />
           </label>
           <button
             className="button"
-            onClick={() =>
-              setState({
-                ...state,
-                escalations: state.escalations.map((x) =>
-                  x.id === id
-                    ? { ...x, state: "resolved", reviewer: "Bekele Tesfaye" }
-                    : x,
-                ),
-              })
-            }
+            disabled={busy || item.state === "resolved"}
+            onClick={() => void resolve()}
           >
-            Record resolution
+            {item.state === "resolved" ? "Already resolved" : "Record resolution"}
           </button>
         </section>
         <aside className="panel">

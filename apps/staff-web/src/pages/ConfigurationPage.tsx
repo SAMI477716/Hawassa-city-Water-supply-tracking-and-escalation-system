@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { PageTitle } from "@/components/common/PageTitle";
+import { useStaff } from "@/context/StaffContext";
 
 export function ConfigurationPage() {
+  const { isLiveApiMode } = useStaff();
   const [threshold, setThreshold] = useState(3);
   const [saved, setSaved] = useState(false);
   return (
@@ -36,10 +38,16 @@ export function ConfigurationPage() {
           Escalation route
           <input value="Customer Service Head → Branch Manager" readOnly />
         </label>
-        <button className="button" onClick={() => setSaved(true)}>
-          Save new version
-        </button>
-        {saved && (
+        {isLiveApiMode ? (
+          <span className="saved">
+            Delay-rule configuration is not stored in the live API yet.
+          </span>
+        ) : (
+          <button className="button" onClick={() => setSaved(true)}>
+            Save new version
+          </button>
+        )}
+        {saved && !isLiveApiMode && (
           <span className="saved">
             ✓ Configuration version saved and audited.
           </span>

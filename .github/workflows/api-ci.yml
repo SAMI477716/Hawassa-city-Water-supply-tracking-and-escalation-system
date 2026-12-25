@@ -13,6 +13,13 @@ jobs:
           ACCEPT_EULA: Y
           MSSQL_SA_PASSWORD: Replace_me_123!
         ports: [1433:1433]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Replace_me_123! -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      HAWASSA_TEST_SQL: Server=localhost,1433;Database=HawassaWaterTests;User Id=sa;Password=Replace_me_123!;TrustServerCertificate=True
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
@@ -22,3 +29,20 @@ jobs:
       - run: dotnet test HawassaWaterService.sln --no-build --configuration Release
       - name: Verify committed OpenAPI JSON
         run: python3 -m json.tool contracts/openapi/hawassa.v1.json >/dev/null
+      - name: Build API image and probe /healthz
+        run: |
+          docker build -f infra/api/Dockerfile -t hawassa-api:ci .
+          docker run -d --name hawassa-api -p 8080:8080 \
+            -e ASPNETCORE_ENVIRONMENT=Staging \
+            -e ASPNETCORE_URLS=http://0.0.0.0:8080 \
+            -e Azure__IngressHandlesHttps=true \
+            -e ConnectionStrings__Hawassa="$HAWASSA_TEST_SQL" \
+            -e Clerk__Issuer="https://intense-oryx-421.clerk.accounts.dev" \
+            -e Cors__AllowedOrigins="https://hawassa-city-water-supply-tracking.vercel.app,https://hawassa-water-staff.vercel.app" \
+            hawassa-api:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/healthz; then exit 0; fi
+            sleep 2
+          done
+          docker logs hawassa-api
+          exit 1

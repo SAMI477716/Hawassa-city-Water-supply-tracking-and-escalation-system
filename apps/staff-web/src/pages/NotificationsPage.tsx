@@ -3,21 +3,26 @@ import { PageTitle } from "@/components/common/PageTitle";
 import { formatDate } from "@/utils/format";
 
 export function NotificationsPage() {
-  const { state } = useStaff();
+  const { state, markNotificationAsRead } = useStaff();
   return (
     <>
       <PageTitle eyebrow="Staff inbox" title="Notifications" />
       <section className="panel">
         {state.notifications.length ? (
           state.notifications.map((item) => (
-            <div className="activity" key={item.id}>
+            <button
+              className="activity"
+              key={item.id}
+              type="button"
+              onClick={() => void markNotificationAsRead(item.id)}
+            >
               <i />
               <div>
                 <strong>{item.title}</strong>
                 <p>{item.body}</p>
                 <small>{formatDate(item.createdAt)}</small>
               </div>
-            </div>
+            </button>
           ))
         ) : (
           <p>No notifications yet.</p>

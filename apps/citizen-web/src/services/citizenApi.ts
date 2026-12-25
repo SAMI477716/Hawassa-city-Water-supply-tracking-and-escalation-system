@@ -171,6 +171,21 @@ export async function submitCase(
   return mapCase(created, propMap, input.description.trim());
 }
 
+export function submitInformationResponse(
+  token: string,
+  reference: string,
+  response: string,
+): Promise<ApiCaseDetailDto> {
+  return apiRequest<ApiCaseDetailDto>(
+    `/cases/${encodeURIComponent(reference)}/information-responses`,
+    {
+      method: "POST",
+      token,
+      body: { response: response.trim() },
+    },
+  );
+}
+
 export function submitEscalation(
   token: string,
   reference: string,

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { PageTitle } from "@/components/common/PageTitle";
+import { useStaff } from "@/context/StaffContext";
 
 export function PropertyClaimsPage() {
+  const { isLiveApiMode } = useStaff();
   const [decision, setDecision] = useState("pending");
   return (
     <>
@@ -23,7 +25,9 @@ export function PropertyClaimsPage() {
           <p>Proposed link: Hana Tesfaye household → Dato Odahe family shop</p>
           <small>Synthetic evidence: tenancy-letter-demo.pdf</small>
         </div>
-        {decision === "pending" ? (
+        {isLiveApiMode ? (
+          <strong>Property-claim review is not stored in the live API yet.</strong>
+        ) : decision === "pending" ? (
           <div>
             <button
               className="button secondary"

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStaff } from "@/context/StaffContext";
 import { PageTitle } from "@/components/common/PageTitle";
@@ -5,19 +6,31 @@ import { Stat } from "@/components/common/Stat";
 import { Status } from "@/components/common/Status";
 
 export function EscalationsPage() {
-  const { state, setState } = useStaff();
-  const update = (
+  const { state, reviewEscalation } = useStaff();
+  const [error, setError] = useState("");
+  const update = async (
     id: string,
     value: "under_review" | "referred" | "resolved",
-  ) =>
-    setState({
-      ...state,
-      escalations: state.escalations.map((item) =>
-        item.id === id
-          ? { ...item, state: value, reviewer: "Bekele Tesfaye" }
-          : item,
-      ),
-    });
+  ) => {
+    setError("");
+    try {
+      const action =
+        value === "under_review"
+          ? "acknowledge"
+          : value === "referred"
+            ? "refer"
+            : "resolve";
+      await reviewEscalation(
+        id,
+        action,
+        action === "resolve"
+          ? "Escalation reviewed and resolved by branch staff."
+          : undefined,
+      );
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to update escalation");
+    }
+  };
 
   return (
     <>
@@ -26,6 +39,7 @@ export function EscalationsPage() {
         title="Escalation management"
         body="Review citizen concerns and record an accountable response."
       />
+      {error && <div className="error">{error}</div>}
       <div className="stats">
         <Stat
           label="All escalations"
@@ -96,7 +110,7 @@ export function EscalationsPage() {
                       aria-label={`Action ${item.id}`}
                       value={item.state}
                       onChange={(e) =>
-                        update(
+                        void update(
                           item.id,
                           e.target.value as
                             | "under_review"

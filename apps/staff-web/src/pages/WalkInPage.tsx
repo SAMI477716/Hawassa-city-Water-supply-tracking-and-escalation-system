@@ -1,33 +1,47 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { categories, createCase } from "@hawassa/demo-data";
+import { categories } from "@hawassa/demo-data";
 import { useStaff } from "@/context/StaffContext";
 import { PageTitle } from "@/components/common/PageTitle";
 
 export function WalkInPage() {
-  const { state, setState } = useStaff();
+  const { state, createWalkIn, staffAccount } = useStaff();
   const navigate = useNavigate();
   const [kind, setKind] = useState<"service_request" | "complaint">(
     "service_request",
   );
   const [categoryCode, setCategory] = useState("new_connection");
-  const [propertyId, setProperty] = useState(state.properties[0].id);
+  const [propertyId, setProperty] = useState(state.properties[0]?.id ?? "");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const submit = (e: FormEvent) => {
+  useEffect(() => {
+    if (!propertyId && state.properties[0]?.id) {
+      setProperty(state.properties[0].id);
+    }
+  }, [propertyId, state.properties]);
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!propertyId) {
+      setError("A branch property is required before recording a walk-in.");
+      return;
+    }
+    setSubmitting(true);
+    setError("");
     try {
-      const next = createCase(state, {
+      const reference = await createWalkIn({
         kind,
         categoryCode,
         propertyId,
         description,
       });
-      setState(next);
-      navigate(`/cases/${next.cases[0].reference}`);
+      navigate(`/cases/${reference}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Invalid form");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -40,7 +54,7 @@ export function WalkInPage() {
         title="Record a walk-in case"
         body="Capture a request for a citizen and retain the staff actor in the audit trail."
       />
-      <form className="panel form" onSubmit={submit}>
+      <form className="panel form" onSubmit={(e) => void submit(e)}>
         {error && <div className="error">{error}</div>}
         <div className="form-grid">
           <label>
@@ -85,7 +99,10 @@ export function WalkInPage() {
           </label>
           <label>
             Source
-            <input value="Walk-in · entered by Bekele Tesfaye" readOnly />
+            <input
+              value={`Walk-in · entered by ${staffAccount?.displayName ?? "staff"}`}
+              readOnly
+            />
           </label>
         </div>
         <label>
@@ -101,8 +118,8 @@ export function WalkInPage() {
           <Link className="button secondary" to="/cases">
             Cancel
           </Link>
-          <button className="button" type="submit">
-            Create case
+          <button className="button" type="submit" disabled={submitting}>
+            {submitting ? "Creating..." : "Create case"}
           </button>
         </div>
       </form>

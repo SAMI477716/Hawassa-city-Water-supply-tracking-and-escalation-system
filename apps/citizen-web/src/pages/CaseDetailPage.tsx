@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { categories } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
@@ -11,11 +11,20 @@ import { formatDate } from "@/utils/format";
 
 export function CaseDetailPage() {
   const { reference } = useParams();
-  const { state, locale, t, isLiveApiMode, fetchCaseByReference } = useApp();
+  const {
+    state,
+    locale,
+    t,
+    isLiveApiMode,
+    fetchCaseByReference,
+    submitInformationResponse,
+  } = useApp();
   const cached = state.cases.find((entry) => entry.reference === reference);
   const [liveItem, setLiveItem] = useState<WaterCase | null>(null);
   const [loading, setLoading] = useState(isLiveApiMode);
   const [error, setError] = useState("");
+  const [response, setResponse] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isLiveApiMode || !reference) {
@@ -47,6 +56,29 @@ export function CaseDetailPage() {
   }, [isLiveApiMode, reference, fetchCaseByReference]);
 
   const item = isLiveApiMode ? liveItem ?? cached : cached;
+
+  const sendInformation = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!item) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      await submitInformationResponse(item.reference, response);
+      if (isLiveApiMode) {
+        const detail = await fetchCaseByReference(item.reference);
+        setLiveItem(detail);
+      }
+      setResponse("");
+    } catch (cause) {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "Unable to send the requested information.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   if (loading && !item) {
     return (
@@ -133,6 +165,23 @@ export function CaseDetailPage() {
           </article>
           <aside className="panel side-actions">
             <h2>What you can do</h2>
+            {error && <div className="notice error">{error}</div>}
+            {item.status === "awaiting_information" && (
+              <form onSubmit={(event) => void sendInformation(event)}>
+                <label>
+                  Requested information
+                  <textarea
+                    required
+                    minLength={8}
+                    value={response}
+                    onChange={(event) => setResponse(event.target.value)}
+                  />
+                </label>
+                <button className="button" type="submit" disabled={submitting}>
+                  {submitting ? "Sending..." : "Send information"}
+                </button>
+              </form>
+            )}
             {!["closed", "rejected"].includes(item.status) && (
               <Link
                 className="button"
