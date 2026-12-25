@@ -21,6 +21,9 @@ data class WaterCase(
     val overdue: Boolean = false,
     val escalated: Boolean = false,
     val accountNumber: String = "",
+    val id: String = "",
+    val propertyId: String = "",
+    val apiStatus: String = "",
 )
 
 data class WaterNotice(val id: String, val title: String, val body: String, val reference: String, val date: String, val read: Boolean = false)
@@ -44,7 +47,7 @@ object CaseRules {
     fun filter(cases: List<WaterCase>, query: String, kind: CaseKind?): List<WaterCase> = cases.filter {
         (kind == null || it.kind == kind) && (it.reference.contains(query.trim(), true) || it.category.contains(query.trim(), true))
     }
-    fun canFollowUp(case: WaterCase) = case.overdue && case.status != CaseStatus.Completed
+    fun canFollowUp(case: WaterCase) = case.status != CaseStatus.Completed && (case.overdue || case.apiStatus.isNotBlank())
     fun canEscalate(case: WaterCase) = canFollowUp(case) && !case.escalated
     fun provideInformation(case: WaterCase, message: String): WaterCase {
         require(case.status == CaseStatus.NeedsInformation && validDescription(message))

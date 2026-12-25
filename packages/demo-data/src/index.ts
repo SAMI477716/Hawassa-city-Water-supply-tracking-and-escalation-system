@@ -33,7 +33,25 @@ export type TimelineItem = {
   note: string;
   at: string;
   visibility: 'citizen' | 'staff';
+  type?: string;
 };
+
+export function informationRequestNote(timeline: TimelineItem[]): string | undefined {
+  const citizen = timeline.filter((entry) => entry.visibility === 'citizen');
+  for (let index = citizen.length - 1; index >= 0; index -= 1) {
+    const entry = citizen[index];
+    const isRequest =
+      entry.status === 'awaiting_information' &&
+      (entry.type === 'status' ||
+        (!entry.type && entry.title.replaceAll('_', ' ') === 'awaiting information'));
+    if (!isRequest) continue;
+    const laterProgress = [...citizen.slice(index + 1)]
+      .reverse()
+      .find((later) => later.type === 'progress' || later.title === 'progress');
+    return laterProgress?.note || entry.note;
+  }
+  return undefined;
+}
 
 export type WaterCase = {
   id: string;
@@ -210,6 +228,7 @@ export const allowedTransitions: Record<CaseStatus, CaseStatus[]> = {
 export function transitionCase(item: WaterCase, next: CaseStatus, note: string, now = new Date().toISOString()): WaterCase {
   if (!allowedTransitions[item.status].includes(next)) throw new Error(`Cannot move ${item.status} to ${next}`);
   if ((next === 'closed' || next === 'rejected') && note.trim().length < 8) throw new Error('A citizen-visible explanation is required');
+  if (next === 'awaiting_information' && note.trim().length < 12) throw new Error('Explain what information is needed from the citizen');
   return {
     ...item,
     status: next,

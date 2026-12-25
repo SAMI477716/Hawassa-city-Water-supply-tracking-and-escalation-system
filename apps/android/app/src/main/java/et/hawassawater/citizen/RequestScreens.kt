@@ -53,25 +53,40 @@ import kotlinx.coroutines.withContext
     var category by rememberSaveable { mutableStateOf(if (complaint) complaintCategories.first() else initialService) }
     var account by rememberSaveable { mutableStateOf("") }
     var location by rememberSaveable { mutableStateOf(store.profile.location) }
+    var propertyId by rememberSaveable { mutableStateOf(store.properties.firstOrNull()?.id.orEmpty()) }
     var description by rememberSaveable { mutableStateOf("") }
     var linked by rememberSaveable { mutableStateOf("") }
     var attachment by rememberSaveable { mutableStateOf("") }
     var attachmentError by rememberSaveable { mutableStateOf<String?>(null) }
     var attachmentBusy by remember { mutableStateOf(false) }
     var attempted by rememberSaveable { mutableStateOf(false) }
-    val descriptionError = if (attempted && !CaseRules.validDescription(description)) "Describe what happened (at least 10 characters)." else null
-    val locationError = if (attempted && !complaint && location.isBlank()) "Enter the service location." else null
+    var submitError by rememberSaveable { mutableStateOf<String?>(null) }
+    var submitting by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val minDescription = if (store.liveApi) 12 else 10
+    val descriptionError = if (attempted && description.trim().length < minDescription) "Describe what happened (at least $minDescription characters)." else null
+    val locationError = if (attempted && !store.liveApi && !complaint && location.isBlank()) "Enter the service location." else null
+    val propertyError = if (attempted && store.liveApi && propertyId.isBlank()) "A linked household property is required." else null
     PageLayout(if (complaint) "Submit complaint" else "Service request", onBack, footer = {
-        PrimaryAction(if (complaint) "Submit Complaint" else "Submit Request", {
+        PrimaryAction(if (submitting) "Sending…" else if (complaint) "Submit Complaint" else "Submit Request", {
             attempted = true
-            if ((complaint || location.isNotBlank()) && CaseRules.validDescription(description) && attachmentError == null && !attachmentBusy) {
-                onSubmitted(store.submit(category, kind, if (complaint) store.profile.location else location, description, attachment, linked, account))
+            if ((store.liveApi || complaint || location.isNotBlank()) && description.trim().length >= minDescription && attachmentError == null && !attachmentBusy && (!store.liveApi || propertyId.isNotBlank())) {
+                if (!store.liveApi) onSubmitted(store.submit(category, kind, if (complaint) store.profile.location else location, description, attachment, linked, account))
+                else scope.launch {
+                    submitting = true
+                    submitError = null
+                    try { onSubmitted(store.submitLive(category, kind, propertyId, description, linked)) }
+                    catch (cause: Exception) { submitError = cause.message ?: "Unable to submit this request." }
+                    finally { submitting = false }
+                }
             }
-        }, enabled = !attachmentBusy)
+        }, enabled = !attachmentBusy && !submitting)
         Text(if (complaint) "Your complaint gets its own reference number." else "You will receive a unique reference number.", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
     }) {
         PageHeading(if (complaint) "We're here to listen" else "Request a water service", if (complaint) "You do not need an existing service request." else "Your contact details come from your profile.")
-        if (attempted && (descriptionError != null || locationError != null || attachmentError != null)) InfoNote("Check the highlighted fields to continue.", error = true)
+        if (submitError != null) InfoNote(submitError!!, error = true)
+        if (store.liveApi && store.properties.isEmpty()) InfoNote("No water-service property is linked to your household yet. Ask the branch to link a property before submitting.", error = true)
+        if (attempted && (descriptionError != null || locationError != null || attachmentError != null || propertyError != null)) InfoNote("Check the highlighted fields to continue.", error = true)
         if (complaint) {
             Text("Complaint category *", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
             complaintCategories.chunked(2).forEach { pair -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { pair.forEach { option ->
@@ -85,12 +100,18 @@ import kotlinx.coroutines.withContext
         } else {
             SelectField("Service type *", category, serviceNames) { category = it }
             Field("Customer / account number (if applicable)", account, { account = it }, "Not required for a new connection")
-            Field("Service location *", location, { location = it }, "Sub-city, kebele and nearby landmark", error = locationError)
+            if (!store.liveApi) Field("Service location *", location, { location = it }, "Sub-city, kebele and nearby landmark", error = locationError)
+        }
+        if (store.liveApi && store.properties.isNotEmpty()) {
+            val selected = store.properties.firstOrNull { it.id == propertyId } ?: store.properties.first()
+            SelectField("Property *", selected.label.ifBlank { selected.address }, store.properties.map { it.label.ifBlank { it.address } }) { label ->
+                propertyId = store.properties.first { it.label.ifBlank { it.address } == label }.id
+            }
         }
         Field("Description *", description, { description = it }, if (complaint) "Explain what happened" else "Describe the service you need", error = descriptionError, lines = 3)
         AttachmentPicker(attachment, attachmentError, attachmentBusy, onChange = { attachment = it; attachmentError = null }, onError = { attachmentError = it }, onBusy = { attachmentBusy = it })
         InfoNote(if (complaint) "Meter-reading and payment issues are reported here. No readings or payments are managed in the app." else "Required fields are marked *. No payment is collected in this app.")
-        DemoLabel()
+        DemoLabel(store.liveApi)
     }
 }
 
@@ -164,26 +185,26 @@ private fun validateAttachment(context: Context, uri: Uri): String {
     return name
 }
 
-@Composable internal fun FollowUpScreen(row: WaterCase, onBack: () -> Unit, onSend: (String, Boolean) -> Unit) {
+@Composable internal fun FollowUpScreen(row: WaterCase, onBack: () -> Unit, live: Boolean = false, onSend: (String, String, Boolean) -> Unit) {
     var reason by rememberSaveable { mutableStateOf("Expected update date has passed") }
     var message by rememberSaveable { mutableStateOf("") }
     var attempted by rememberSaveable { mutableStateOf(false) }
-    fun send(escalate: Boolean) { attempted = true; if (CaseRules.validDescription(message)) onSend("${reason.trim()}\n\n${message.trim()}", escalate) }
+    fun send(escalate: Boolean) { attempted = true; if (CaseRules.validDescription(message)) onSend(reason.trim(), message.trim(), escalate) }
     PageLayout("Follow up / Escalate", onBack, footer = {
         PrimaryAction("Send Follow-up", { send(false) })
         if (CaseRules.canEscalate(row)) SecondaryAction("Request Escalation", { send(true) })
     }) {
         PageHeading("Ask for an update")
         Text("${row.category}\n${row.reference}", color = WaterBlue, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-        InfoNote(if (row.escalated) "An escalation is already open for this demo request. You can still add a follow-up." else "An update was expected for this request. You can send a follow-up or ask for escalation.")
+        InfoNote(if (row.escalated) "An escalation is already open for this request. You can still add a follow-up." else "An update was expected for this request. You can send a follow-up or ask for escalation.")
         Field("Reason", reason, { reason = it })
         Field("Message *", message, { message = it }, "Please share an update on my request…", error = if (attempted && !CaseRules.validDescription(message)) "Enter a message of at least 10 characters." else null, lines = 4)
         WhiteCard { Text("When should I escalate?", style = MaterialTheme.typography.titleMedium); Text("If the expected update date has passed and you still need help, request a further review. You can track the outcome here.", style = MaterialTheme.typography.bodyMedium, color = WaterMuted) }
-        DemoLabel()
+        DemoLabel(live)
     }
 }
 
-@Composable internal fun InformationScreen(row: WaterCase, onBack: () -> Unit, onSend: (String, String) -> Unit) {
+@Composable internal fun InformationScreen(row: WaterCase, onBack: () -> Unit, live: Boolean = false, onSend: (String, String) -> Unit) {
     var message by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
@@ -198,8 +219,8 @@ private fun validateAttachment(context: Context, uri: Uri): String {
         InfoNote(row.update)
         Field("Your message *", message, { message = it }, "Add the details requested by the service office", error = if (attempted && !CaseRules.validDescription(message)) "Enter at least 10 characters." else null, lines = 4)
         AttachmentPicker(name, error, busy, { name = it; error = null }, { error = it }, { busy = it })
-        Text("Your response will be added to this demo request's updates.", color = WaterMuted, style = MaterialTheme.typography.bodyMedium)
-        DemoLabel()
+        Text(if (live) "Your response will be added to this request's updates." else "Your response will be added to this demo request's updates.", color = WaterMuted, style = MaterialTheme.typography.bodyMedium)
+        DemoLabel(live)
     }
 }
 

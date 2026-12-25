@@ -72,6 +72,8 @@ public sealed class ServiceCase
             throw new DomainRuleException("invalid_status_transition", $"Cannot move {Status} to {target}.");
         if (target is CaseStatus.Closed or CaseStatus.Rejected && note.Trim().Length < 8)
             throw new DomainRuleException("explanation_required", "Closure and rejection require a citizen-visible explanation.");
+        if (target == CaseStatus.AwaitingInformation && note.Trim().Length < 12)
+            throw new DomainRuleException("information_request_required", "Explain what information is needed from the citizen.");
 
         Status = target;
         Version++;

@@ -10,7 +10,7 @@ public final class BuildConfig {
   public static final int VERSION_CODE = 1;
   public static final String VERSION_NAME = "0.1.0-demo";
   // Field from default config.
-  public static final String API_BASE_URL = "http://10.0.2.2:5080/api/v1/";
+  public static final String API_BASE_URL = "https://hawassa-water-api.runasp.net/api/v1/";
   // Field from default config.
-  public static final String CLERK_PUBLISHABLE_KEY = "pk_test_replace_me";
+  public static final String CLERK_PUBLISHABLE_KEY = "pk_test_aW50ZW5zZS1vcnl4LTQyMS5jbGVyay5hY2NvdW50cy5kZXYk";
 }

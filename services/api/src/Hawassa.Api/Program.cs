@@ -291,9 +291,23 @@ staff.MapPost("/cases/{reference}/actions", async (string reference, StaffAction
     if (item.Version != request.ExpectedVersion) return Problems.Conflict("version_conflict", "The case was changed by another staff member. Refresh and retry.");
     var target = request.Action switch { "accept" => CaseStatus.UnderReview, "request_information" => CaseStatus.AwaitingInformation, "assign" => CaseStatus.Assigned, "record_milestone" => CaseStatus.InProgress, "resolve" => CaseStatus.Resolved, "close" => CaseStatus.Closed, "reject" => CaseStatus.Rejected, "publish_update" => item.Status, _ => (CaseStatus?)null };
     if (target is null) return Problems.Validation("invalid_action", "action", "Unknown case action.");
-    if (request.Action == "publish_update") item.PublishUpdate(account.Id, request.Note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
-    else if (request.Action == "assign" && request.AssignedStaffId is Guid assigned) item.Assign(assigned, account.Id, request.Note, DateTimeOffset.UtcNow);
-    else item.Transition(target.Value, account.Id, request.Note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
+    var note = request.Note?.Trim() ?? "";
+    if (request.Action == "request_information")
+    {
+        if (note.Length < 12) return Problems.Validation("information_request_required", "note", "Explain what information is needed from the citizen.");
+        if (note.Equals("Citizen-visible progress update.", StringComparison.OrdinalIgnoreCase))
+            return Problems.Validation("information_request_required", "note", "Explain what is missing or what the citizen must send.");
+        item.Transition(CaseStatus.AwaitingInformation, account.Id, note, Visibility.Citizen, DateTimeOffset.UtcNow);
+        if (item.HouseholdId is Guid householdId)
+        {
+            var citizenId = await db.Households.Where(x => x.Id == householdId).Select(x => x.CitizenAccountId).SingleOrDefaultAsync(ct);
+            if (citizenId is Guid recipient)
+                db.Notifications.Add(new Notification { RecipientAccountId = recipient, CaseId = item.Id, EventType = "information_requested", Title = "Additional information needed", Body = note });
+        }
+    }
+    else if (request.Action == "publish_update") item.PublishUpdate(account.Id, note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
+    else if (request.Action == "assign" && request.AssignedStaffId is Guid assigned) item.Assign(assigned, account.Id, note, DateTimeOffset.UtcNow);
+    else item.Transition(target.Value, account.Id, note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
     db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"case_{request.Action}", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { request.ExpectedVersion, NewVersion = item.Version }) });
     await db.SaveChangesAsync(ct); return Results.Ok(CaseDetailDto.From(item, true));
 });

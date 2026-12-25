@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val apiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("http://10.0.2.2:5080/api/v1/")
+val apiBaseUrl = providers.gradleProperty("API_BASE_URL").orElse("https://hawassa-water-api.runasp.net/api/v1/")
 val localProperties = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }

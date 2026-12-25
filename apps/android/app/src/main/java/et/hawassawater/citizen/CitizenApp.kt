@@ -83,25 +83,47 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
                     Screen.ServiceForm, Screen.ComplaintForm -> CaseFormScreen(store, if (screen == Screen.ComplaintForm) CaseKind.Complaint else CaseKind.Service, selectedService, back) {
                         selectedReference = it.reference; draftVersion++; screen = Screen.Submitted
                     }
-                    Screen.Submitted -> if (row != null) ConfirmationScreen(if (row.kind == CaseKind.Complaint) "Complaint received" else "Request submitted", "${if (row.kind == CaseKind.Complaint) "Thank you for reporting the issue." else "Your service request has been saved."}\nYou can follow your demo submission at any time.", row, if (row.kind == CaseKind.Complaint) "Track Complaint" else "Track Request", { detailOrigin = Screen.Cases; screen = Screen.Detail }, "Back to Home", { screen = Screen.Home })
+                    Screen.Submitted -> if (row != null) ConfirmationScreen(if (row.kind == CaseKind.Complaint) "Complaint received" else "Request submitted", "${if (row.kind == CaseKind.Complaint) "Thank you for reporting the issue." else "Your service request has been saved."}\nYou can follow this submission at any time.", row, if (row.kind == CaseKind.Complaint) "Track Complaint" else "Track Request", { detailOrigin = Screen.Cases; screen = Screen.Detail }, "Back to Home", { screen = Screen.Home }, live = store.liveApi)
                     Screen.Cases -> RequestsScreen(store.cases, onCase = { openCase(it, Screen.Cases) }, onNew = { screen = Screen.ChooseService }, onComplaint = { screen = Screen.ComplaintForm })
-                    Screen.Detail -> if (row != null) CaseDetailScreen(row, back, onFollowUp = { screen = Screen.FollowUp }, onInformation = { screen = Screen.Information }, onNotifications = { screen = Screen.Notifications }, onRequests = { screen = Screen.Cases })
-                    Screen.Notifications -> NotificationsScreen(store) { notice -> store.markRead(notice.id); store.cases.firstOrNull { it.reference == notice.reference }?.let { openCase(it, Screen.Notifications) } }
+                    Screen.Detail -> if (row != null) {
+                        LaunchedEffect(row.reference, store.liveApi) { if (store.liveApi) runCatching { store.loadDetail(row.reference) } }
+                        CaseDetailScreen(store.cases.firstOrNull { it.reference == row.reference } ?: row, back, onFollowUp = { screen = Screen.FollowUp }, onInformation = { screen = Screen.Information }, onNotifications = { screen = Screen.Notifications }, onRequests = { screen = Screen.Cases }, live = store.liveApi)
+                    }
+                    Screen.Notifications -> NotificationsScreen(store) { notice ->
+                        scope.launch { if (store.liveApi) store.markReadLive(notice.id) else store.markRead(notice.id) }
+                        store.cases.firstOrNull { it.reference == notice.reference }?.let { openCase(it, Screen.Notifications) }
+                    }
                     Screen.Profile -> ProfileScreen(store.profile, onEdit = { screen = Screen.EditProfile }, onAccount = { screen = Screen.Account })
                     Screen.EditProfile -> EditProfileScreen(store.profile, back) { store.updateProfile(it); screen = Screen.Profile; scope.launch { snackbar.showSnackbar("Demo contact details saved on this device.") } }
                     Screen.Account -> Column(Modifier.fillMaxSize()) {
                         BackBar("Account & security", back)
                         UserProfileView(clerkTheme = waterClerkTheme, onDismiss = back)
                     }
-                    Screen.FollowUp -> if (row != null) FollowUpScreen(row, back) { message, escalate ->
-                        store.followUp(row.reference, message, escalate)
-                        messageTitle = if (escalate) "Escalation requested" else "Follow-up sent"
-                        screen = Screen.MessageSent
+                    Screen.FollowUp -> if (row != null) FollowUpScreen(row, back, live = store.liveApi) { reason, message, escalate ->
+                        scope.launch {
+                            try {
+                                if (store.liveApi) store.followUpLive(row.reference, reason, message, escalate)
+                                else store.followUp(row.reference, "$reason\n\n$message", escalate)
+                                messageTitle = if (escalate) "Escalation requested" else "Follow-up sent"
+                                screen = Screen.MessageSent
+                            } catch (cause: Exception) {
+                                snackbar.showSnackbar(cause.message ?: "Unable to send this follow-up.")
+                            }
+                        }
                     }
-                    Screen.Information -> if (row != null) InformationScreen(row, back) { message, attachment ->
-                        store.provideInformation(row.reference, message, attachment); messageTitle = "Information sent"; screen = Screen.MessageSent
+                    Screen.Information -> if (row != null) InformationScreen(row, back, live = store.liveApi) { message, attachment ->
+                        scope.launch {
+                            try {
+                                if (store.liveApi) store.provideInformationLive(row.reference, message)
+                                else store.provideInformation(row.reference, message, attachment)
+                                messageTitle = "Information sent"
+                                screen = Screen.MessageSent
+                            } catch (cause: Exception) {
+                                snackbar.showSnackbar(cause.message ?: "Unable to send this information.")
+                            }
+                        }
                     }
-                    Screen.MessageSent -> ConfirmationScreen(messageTitle, "Your message has been added to\n$selectedReference.", null, "View Notifications", { screen = Screen.Notifications }, "Back to My Requests", { screen = Screen.Cases })
+                    Screen.MessageSent -> ConfirmationScreen(messageTitle, "Your message has been added to\n$selectedReference.", null, "View Notifications", { screen = Screen.Notifications }, "Back to My Requests", { screen = Screen.Cases }, live = store.liveApi)
                 }
             }
         }
@@ -149,7 +171,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
         item { Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text("Recent requests", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); TextButton(onTrack) { Text("View all", style = MaterialTheme.typography.bodySmall) } } }
         items(store.cases.take(1), key = { it.reference }) { CaseCard(it) { onCase(it) } }
         item { InfoNote("Need help? Contact the water service office.", icon = Icons.AutoMirrored.Outlined.HelpOutline) }
-        item { DemoLabel() }
+        item { DemoLabel(store.liveApi) }
     }
 }
 
@@ -161,7 +183,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
     }
 }
 
-@Composable internal fun DemoLabel() { Text("Demo workspace · Saved on this device", style = MaterialTheme.typography.bodySmall, color = WaterMuted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
+@Composable internal fun DemoLabel(live: Boolean = false) { Text(if (live) "Connected to Hawassa Water" else "Demo workspace · Saved on this device", style = MaterialTheme.typography.bodySmall, color = WaterMuted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
 
 @Composable internal fun CaseCard(row: WaterCase, onClick: () -> Unit) {
     Surface(onClick, Modifier.fillMaxWidth(), color = Color.White, shape = WaterShape, border = BorderStroke(1.dp, WaterBorder.copy(alpha = .6f))) {
@@ -199,7 +221,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
     }
 }
 
-@Composable private fun CaseDetailScreen(row: WaterCase, onBack: () -> Unit, onFollowUp: () -> Unit, onInformation: () -> Unit, onNotifications: () -> Unit, onRequests: () -> Unit) {
+@Composable private fun CaseDetailScreen(row: WaterCase, onBack: () -> Unit, onFollowUp: () -> Unit, onInformation: () -> Unit, onNotifications: () -> Unit, onRequests: () -> Unit, live: Boolean = false) {
     PageLayout(if (row.kind == CaseKind.Complaint) "Track complaint" else "Track request", onBack) {
         WhiteCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(row.reference, Modifier.weight(1f), color = WaterBlue, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold); StatusBadge(row.status) }
@@ -216,12 +238,12 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
         if (row.description.isNotBlank()) WhiteCard { Text("Your description", style = MaterialTheme.typography.titleMedium); Text(row.description, style = MaterialTheme.typography.bodyMedium, color = WaterMuted); if (row.attachment.isNotBlank()) Text("Attachment: ${row.attachment}", style = MaterialTheme.typography.bodySmall, color = WaterTeal) }
         if (row.kind == CaseKind.Complaint) Text(if (row.linkedReference.isBlank()) "No existing service request linked." else "Linked request: ${row.linkedReference}", color = WaterMuted, style = MaterialTheme.typography.bodySmall)
         when {
-            row.status == CaseStatus.NeedsInformation -> { InfoNote("Please provide the requested details so the review can continue."); PrimaryAction("Provide Information", onInformation) }
+            row.status == CaseStatus.NeedsInformation -> { InfoNote(row.update.ifBlank { "Please provide the requested details so the review can continue." }); PrimaryAction("Provide Information", onInformation) }
             row.status == CaseStatus.Completed -> PrimaryAction("Back to My Requests", onRequests)
-            CaseRules.canFollowUp(row) -> { InfoNote("The expected update date has passed.\nYou may follow up or request escalation."); PrimaryAction("Follow up / Escalate", onFollowUp) }
+            CaseRules.canFollowUp(row) -> { InfoNote(if (live) "You can send a follow-up or ask for escalation." else "The expected update date has passed.\nYou may follow up or request escalation."); PrimaryAction("Follow up / Escalate", onFollowUp) }
             else -> PrimaryAction("View Notifications", onNotifications)
         }
-        DemoLabel()
+        DemoLabel(live)
     }
 }
 
@@ -278,7 +300,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
         ProfileAction(if (signingOut) "Signing out…" else "Logout", Icons.AutoMirrored.Outlined.Logout, { if (!signingOut) confirmSignOut = true }, danger = true)
         if (error != null) InfoNote(error!!, error = true)
         Text("Only you can access your requests and complaints.\nHawassa Water · Citizen services", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall, color = WaterMuted)
-        DemoLabel()
+        DemoLabel(false)
     }
     if (confirmSignOut) AlertDialog(onDismissRequest = { confirmSignOut = false }, title = { Text("Logout?") }, text = { Text("Your saved demo requests stay on this device. Unsaved drafts will be cleared.") }, confirmButton = { TextButton({
         confirmSignOut = false; signingOut = true
@@ -303,7 +325,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
 
 @Composable internal fun RoundIcon(icon: ImageVector) { Box(Modifier.size(82.dp).background(WaterPale, CircleShape), contentAlignment = Alignment.Center) { Icon(icon, null, Modifier.size(36.dp), tint = WaterTeal) } }
 
-@Composable private fun ConfirmationScreen(title: String, body: String, row: WaterCase?, primary: String, onPrimary: () -> Unit, secondary: String, onSecondary: () -> Unit) {
+@Composable private fun ConfirmationScreen(title: String, body: String, row: WaterCase?, primary: String, onPrimary: () -> Unit, secondary: String, onSecondary: () -> Unit, live: Boolean = false) {
     Column(Modifier.fillMaxSize().padding(24.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 60.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
             RoundIcon(Icons.Outlined.CheckCircle)
@@ -314,7 +336,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
                 Text(row.reference, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = WaterBlue, style = MaterialTheme.typography.titleLarge)
                 Text("${row.category} · ${row.date}", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
             }
-            InfoNote("A confirmation is available in Notifications.\nThis demo is saved on your device; nothing has been sent to the water office.")
+            InfoNote(if (live) "A confirmation is available in Notifications." else "A confirmation is available in Notifications.\nThis demo is saved on your device; nothing has been sent to the water office.")
         }
         PrimaryAction(primary, onPrimary)
         Spacer(Modifier.height(10.dp))

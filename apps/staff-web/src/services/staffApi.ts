@@ -94,6 +94,7 @@ export async function getStaffCaseDetail(
     note: entry.note,
     at: entry.createdAt,
     visibility: entry.visibility,
+    type: entry.type,
   }));
   return mapCase(detail.case, propMap, detail.description, timeline);
 }
@@ -130,6 +131,7 @@ export async function performStaffCaseAction(
     note: entry.note,
     at: entry.createdAt,
     visibility: entry.visibility,
+    type: entry.type,
   }));
   return mapCase(detail.case, propMap, detail.description, timeline);
 }

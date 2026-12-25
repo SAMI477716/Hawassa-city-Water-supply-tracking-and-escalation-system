@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { categories } from "@hawassa/demo-data";
+import { categories, informationRequestNote } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
 import { WaterCase } from "@/types";
 import { Layout } from "@/layouts/Layout";
@@ -32,13 +32,7 @@ export function RespondPage() {
   }, [fetchCaseByReference, isLiveApiMode, reference]);
 
   const item = isLiveApiMode ? liveItem ?? cached : cached;
-  const requestNote = item?.timeline
-    .filter(
-      (entry) =>
-        entry.visibility === "citizen" &&
-        entry.status === "awaiting_information",
-    )
-    .at(-1)?.note;
+  const requestNote = item ? informationRequestNote(item.timeline) : undefined;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();

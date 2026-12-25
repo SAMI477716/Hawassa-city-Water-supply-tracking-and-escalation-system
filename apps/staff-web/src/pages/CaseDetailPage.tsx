@@ -20,7 +20,7 @@ export function CaseDetailPage() {
   const cached = state.cases.find((entry) => entry.reference === reference);
   const [liveItem, setLiveItem] = useState<WaterCase | null>(null);
   const [loading, setLoading] = useState(isLiveApiMode);
-  const [note, setNote] = useState("Citizen-visible progress update.");
+  const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -78,10 +78,18 @@ export function CaseDetailPage() {
   const actExtra = async (
     action: "request_information" | "publish_update",
   ) => {
+    if (action === "request_information" && note.trim().length < 12) {
+      setError("Explain what is missing or what the citizen must send.");
+      return;
+    }
+    if (action === "publish_update" && note.trim().length < 3) {
+      setError("Enter a citizen-visible update.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const updated = await actOnCase(item, action, note);
+      const updated = await actOnCase(item, action, note.trim());
       if (isLiveApiMode) {
         setLiveItem(updated);
       }
@@ -177,8 +185,13 @@ export function CaseDetailPage() {
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
+                placeholder="Explain what is missing or what the citizen must send."
               />
             </label>
+            <small>
+              Request information only after writing the exact message the
+              citizen should see.
+            </small>
             <div className="action-list">
               {available.map(([action]) => (
                 <button
@@ -192,13 +205,17 @@ export function CaseDetailPage() {
               ))}
               {!["closed", "rejected"].includes(item.status) && (
                 <>
-                  <button
-                    className="button secondary"
-                    disabled={busy}
-                    onClick={() => void actExtra("request_information")}
-                  >
-                    request information
-                  </button>
+                  {["under_review", "assigned", "in_progress"].includes(
+                    item.status,
+                  ) && (
+                    <button
+                      className="button secondary"
+                      disabled={busy}
+                      onClick={() => void actExtra("request_information")}
+                    >
+                      request information
+                    </button>
+                  )}
                   <button
                     className="button secondary"
                     disabled={busy}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { categories } from "@hawassa/demo-data";
+import { categories, informationRequestNote } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
 import { WaterCase } from "@/types";
 import { Layout } from "@/layouts/Layout";
@@ -76,9 +76,7 @@ export function CaseDetailPage() {
   const category = categories.find(
     (entry) => entry.code === item.categoryCode,
   )!;
-  const latestUpdate = item.timeline
-    .filter((entry) => entry.visibility === "citizen")
-    .at(-1);
+  const requestedInformation = informationRequestNote(item.timeline);
   return (
     <Layout portal>
       <Page>
@@ -100,7 +98,7 @@ export function CaseDetailPage() {
             <div>
               <strong>Your action is needed</strong>
               <p>
-                {latestUpdate?.note ||
+                {requestedInformation ||
                   "Please provide the requested details so the review can continue."}
               </p>
             </div>

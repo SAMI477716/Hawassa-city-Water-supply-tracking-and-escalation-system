@@ -168,6 +168,47 @@ public sealed class CaseSubmissionTests : IAsyncLifetime
         Assert.Equal(reference, escalations[0].GetProperty("reference").GetString());
     }
 
+    [Fact]
+    public async Task Request_information_requires_a_specific_citizen_message()
+    {
+        using var created = await PostCase(NewPayload("Need a meter inspection for the family home."), "idem-info");
+        var body = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var reference = body.GetProperty("reference").GetString();
+
+        using var staffClient = _factory!.CreateClient();
+        staffClient.DefaultRequestHeaders.Add("X-Test-Subject", StaffSubject);
+        using var accepted = await staffClient.PostAsJsonAsync($"/api/v1/staff/cases/{reference}/actions", new
+        {
+            action = "accept",
+            expectedVersion = 1,
+            note = "Documents received."
+        });
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+
+        using var generic = await staffClient.PostAsJsonAsync($"/api/v1/staff/cases/{reference}/actions", new
+        {
+            action = "request_information",
+            expectedVersion = 2,
+            note = "Citizen-visible progress update."
+        });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, generic.StatusCode);
+
+        const string requestNote = "Please upload a clear photo of the meter face and serial number.";
+        using var requested = await staffClient.PostAsJsonAsync($"/api/v1/staff/cases/{reference}/actions", new
+        {
+            action = "request_information",
+            expectedVersion = 2,
+            note = requestNote
+        });
+        Assert.Equal(HttpStatusCode.OK, requested.StatusCode);
+
+        using var detail = await _client!.GetAsync($"/api/v1/cases/{reference}");
+        var payload = await detail.Content.ReadFromJsonAsync<JsonElement>();
+        var timeline = payload.GetProperty("timeline");
+        Assert.Equal(requestNote, timeline[timeline.GetArrayLength() - 1].GetProperty("note").GetString());
+        Assert.Equal("awaiting_information", payload.GetProperty("case").GetProperty("status").GetString());
+    }
+
     private object NewPayload(string description) => new
     {
         kind = "service_request",
