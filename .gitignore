@@ -17,6 +17,8 @@ local.properties
 .idea/
 .DS_Store
 tmp/
+artifacts/
+*.publishSettings
 TestResults/
 demo-files/
 
