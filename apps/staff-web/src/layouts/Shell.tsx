@@ -1,13 +1,22 @@
 import { ReactNode } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, Navigate, NavLink } from "react-router-dom";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
+import {
+  ROLE_LABELS,
+  homePath,
+  navItems,
+  rolePrefix,
+} from "@/auth/permissions";
 
 export function Shell({ children }: { children: ReactNode }) {
   const { state, staffAccount, isClerkEnabled, signOutUser } = useStaff();
   const unread = state.notifications.filter((item) => !item.read).length;
   const displayName = staffAccount?.displayName ?? "Bekele Tesfaye";
-  const roleLabel = staffAccount?.roleCode ?? "Customer Service Head";
+  const roleCode = staffAccount?.roleCode ?? "customer_service_head";
+  const roleLabel = ROLE_LABELS[roleCode] ?? roleCode;
+  const branchName = staffAccount?.branchName ?? "Dato Odahe";
+  const prefix = rolePrefix(roleCode);
   const initials = displayName
     .split(" ")
     .map((part) => part[0])
@@ -20,32 +29,18 @@ export function Shell({ children }: { children: ReactNode }) {
       <aside className="sidebar">
         <Brand />
         <nav aria-label="Staff workspace">
-          <NavLink to="/dashboard">
-            ▦ <span>Dashboard</span>
-          </NavLink>
-          <NavLink to="/cases">
-            ▤ <span>Service requests</span>
-          </NavLink>
-          <NavLink to="/walk-ins/new">
-            ＋ <span>Walk-in entry</span>
-          </NavLink>
-          <NavLink to="/property-claims">
-            ⌂ <span>Property claims</span>
-          </NavLink>
-          <NavLink to="/escalations">
-            ⚑ <span>Escalations</span>
-          </NavLink>
-          <NavLink to="/reports">
-            ▥ <span>Reports</span>
-          </NavLink>
-          <NavLink to="/configuration">
-            ⚙ <span>Configuration</span>
-          </NavLink>
+          {navItems(roleCode).map((item) => (
+            <NavLink key={`${item.permission}-${item.to}`} to={item.to}>
+              {item.icon} <span>{item.label}</span>
+            </NavLink>
+          ))}
         </nav>
         <div className="branch-card">
-          <small>Operating branch</small>
-          <strong>Dato Odahe</strong>
-          <span>Review demo</span>
+          <small>
+            {roleCode === "system_admin" ? "System scope" : "Operating branch"}
+          </small>
+          <strong>{roleCode === "system_admin" ? "Hawassa Water" : branchName}</strong>
+          <span>{roleLabel}</span>
         </div>
         <div className="staff-person">
           <span>{initials}</span>
@@ -62,20 +57,28 @@ export function Shell({ children }: { children: ReactNode }) {
             <strong>Staff workspace</strong>
           </div>
           <div className="header-actions">
-            <span className="branch-select">⌖ Dato Odahe</span>
-            <Link to="/notifications" aria-label={`${unread} unread notifications`}>
-              ♧<b>{unread}</b>
+            {roleCode !== "system_admin" && (
+              <span className="branch-select">⌖ {branchName}</span>
+            )}
+            {navItems(roleCode).some((item) => item.permission === "notifications") && (
+              <Link
+                to={`${prefix}/notifications`}
+                aria-label={`${unread} unread notifications`}
+              >
+                ♧<b>{unread}</b>
+              </Link>
+            )}
+            <Link className="profile" to={`${prefix}/profile`} title="Profile">
+              {initials}
             </Link>
-            {isClerkEnabled ? (
+            {isClerkEnabled && (
               <button
-                className="profile"
+                className="button secondary"
                 onClick={() => void signOutUser()}
                 title="Sign out"
               >
-                {initials}
+                Sign out
               </button>
-            ) : (
-              <span className="profile">{initials}</span>
             )}
           </div>
         </header>
@@ -83,4 +86,9 @@ export function Shell({ children }: { children: ReactNode }) {
       </div>
     </div>
   );
+}
+
+export function RoleHomeRedirect() {
+  const { staffAccount } = useStaff();
+  return <Navigate to={homePath(staffAccount?.roleCode)} replace />;
 }

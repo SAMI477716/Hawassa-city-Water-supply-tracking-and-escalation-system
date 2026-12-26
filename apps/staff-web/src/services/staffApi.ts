@@ -4,9 +4,14 @@ import type {
   ApiEscalationDto,
   ApiNotificationDto,
   ApiPropertyDto,
+  AuditRow,
+  DelayRule,
   Escalation,
   Notification,
   Property,
+  StaffAdminAccount,
+  StaffDirectoryPerson,
+  TechnicalTask,
   WaterCase,
 } from "@/types";
 import { API_BASE_URL, apiRequest } from "./apiClient";
@@ -43,7 +48,7 @@ function mapCase(
     kind: dto.kind,
     categoryCode: dto.categoryCode,
     propertyId: dto.propertyId,
-    propertyLabel: prop?.label ?? "Branch property",
+    propertyLabel: prop?.label ?? dto.locationSnapshot ?? "Branch property",
     branchCode: prop?.branchCode ?? BRANCH_ID_TO_CODE[dto.branchId] ?? "DO",
     description,
     status: dto.status,
@@ -52,6 +57,7 @@ function mapCase(
     resolvedAt: dto.resolvedAt ?? undefined,
     overdue: false,
     version: dto.version,
+    assignedTo: dto.assignedStaffName ?? undefined,
     timeline,
   };
 }
@@ -237,6 +243,134 @@ export async function getStaffReportSummary(token: string): Promise<{
     "/staff/reports/summary",
     { token },
   );
+}
+
+export async function listStaffDirectory(
+  token: string,
+  roleCode?: string,
+): Promise<StaffDirectoryPerson[]> {
+  const query = roleCode ? `?roleCode=${encodeURIComponent(roleCode)}` : "";
+  return apiRequest<StaffDirectoryPerson[]>(`/staff/directory${query}`, {
+    token,
+  });
+}
+
+export async function listStaffTasks(
+  token: string,
+  mine = false,
+): Promise<TechnicalTask[]> {
+  return apiRequest<TechnicalTask[]>(
+    `/staff/tasks${mine ? "?mine=true" : ""}`,
+    { token },
+  );
+}
+
+export async function assignStaffTask(
+  token: string,
+  reference: string,
+  input: {
+    kind: "survey" | "plumbing";
+    assignedToAccountId: string;
+    instructions: string;
+    dueAt?: string;
+  },
+): Promise<TechnicalTask> {
+  return apiRequest<TechnicalTask>(
+    `/staff/cases/${encodeURIComponent(reference)}/tasks`,
+    { method: "POST", token, body: input },
+  );
+}
+
+export async function actOnStaffTask(
+  token: string,
+  id: string,
+  input: { action: string; note?: string; findings?: string },
+): Promise<TechnicalTask> {
+  return apiRequest<TechnicalTask>(`/staff/tasks/${encodeURIComponent(id)}/actions`, {
+    method: "POST",
+    token,
+    body: input,
+  });
+}
+
+export function listAdminAccounts(token: string) {
+  return apiRequest<StaffAdminAccount[]>("/staff/admin/accounts", { token });
+}
+
+export function createAdminAccount(
+  token: string,
+  body: {
+    displayName: string;
+    clerkSubject: string;
+    roleCode: string;
+    branchId?: string | null;
+    isActive: boolean;
+  },
+) {
+  return apiRequest<StaffAdminAccount>("/staff/admin/accounts", {
+    method: "POST",
+    token,
+    body,
+  });
+}
+
+export function updateAdminAccount(
+  token: string,
+  id: string,
+  body: {
+    displayName: string;
+    clerkSubject: string;
+    roleCode: string;
+    branchId?: string | null;
+    isActive: boolean;
+  },
+) {
+  return apiRequest<StaffAdminAccount>(
+    `/staff/admin/accounts/${encodeURIComponent(id)}`,
+    { method: "PATCH", token, body },
+  );
+}
+
+export function listAdminBranches(token: string) {
+  return apiRequest<
+    Array<{ id: string; code: string; name: string; isActive: boolean }>
+  >("/staff/admin/branches", { token });
+}
+
+export function updateAdminBranch(
+  token: string,
+  id: string,
+  body: { name?: string; isActive?: boolean },
+) {
+  return apiRequest<{
+    id: string;
+    code: string;
+    name: string;
+    isActive: boolean;
+  }>(`/staff/admin/branches/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    token,
+    body,
+  });
+}
+
+export function listDelayRules(token: string) {
+  return apiRequest<DelayRule[]>("/staff/admin/delay-rules", { token });
+}
+
+export function createDelayRule(
+  token: string,
+  body: { branchId: string; thresholdDays: number; escalationRoute: string },
+) {
+  return apiRequest<DelayRule>("/staff/admin/delay-rules", {
+    method: "POST",
+    token,
+    body,
+  });
+}
+
+export function listAuditEvents(token: string) {
+  return apiRequest<AuditRow[]>("/staff/admin/audit", { token });
 }
 
 export async function downloadStaffCasesCsv(token: string): Promise<string> {

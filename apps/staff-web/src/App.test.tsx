@@ -20,6 +20,6 @@ it("renders the branch dashboard", async () => {
     </MemoryRouter>,
   );
   expect(
-    screen.getByRole("heading", { name: /branch dashboard/i }),
+    await screen.findByRole("heading", { name: /customer service dashboard/i }),
   ).toBeInTheDocument();
 });

@@ -15,6 +15,8 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<IdempotencyRecord> IdempotencyRecords => Set<IdempotencyRecord>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+    public DbSet<TechnicalTask> TechnicalTasks => Set<TechnicalTask>();
+    public DbSet<DelayRule> DelayRules => Set<DelayRule>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -88,6 +90,25 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
             entity.ToTable("AuditEvents"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.CreatedAt);
             entity.Property(x => x.EventType).HasMaxLength(80); entity.Property(x => x.ResourceType).HasMaxLength(60); entity.Property(x => x.ResourceId).HasMaxLength(100);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.ActorAccountId).OnDelete(DeleteBehavior.Restrict);
+        });
+        model.Entity<TechnicalTask>(entity =>
+        {
+            entity.ToTable("TechnicalTasks"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => new { x.AssignedToAccountId, x.Status }); entity.HasIndex(x => x.CaseId);
+            entity.Property(x => x.Instructions).HasMaxLength(2000); entity.Property(x => x.Findings).HasMaxLength(4000);
+            entity.Property(x => x.ReturnReason).HasMaxLength(2000); entity.Property(x => x.RowVersion).IsRowVersion();
+            entity.HasOne<ServiceCase>().WithMany().HasForeignKey(x => x.CaseId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.AssignedToAccountId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.AssignedByAccountId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.VerifiedById).OnDelete(DeleteBehavior.Restrict);
+        });
+        model.Entity<DelayRule>(entity =>
+        {
+            entity.ToTable("DelayRules"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => new { x.BranchId, x.IsCurrent });
+            entity.Property(x => x.EscalationRoute).HasMaxLength(240);
+            entity.HasOne<Branch>().WithMany().HasForeignKey(x => x.BranchId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.CreatedById).OnDelete(DeleteBehavior.Restrict);
         });
 
         Seed(model);

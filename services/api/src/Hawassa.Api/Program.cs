@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Hawassa.Api;
 using Hawassa.Domain;
 using Hawassa.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -82,6 +83,10 @@ builder.Services.AddAuthorization();
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
+using (var migrateScope = app.Services.CreateScope())
+{
+    migrateScope.ServiceProvider.GetRequiredService<HawassaDbContext>().Database.Migrate();
+}
 app.UseForwardedHeaders();
 app.UseExceptionHandler(exception => exception.Run(async context =>
 {
@@ -109,7 +114,13 @@ api.MapGet("/catalog/categories", () => Results.Ok(Catalog.All)).AllowAnonymous(
 api.MapGet("/me", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
 {
     var account = await principal.Account(db, ct); if (account is null) return Problems.Forbidden("account_not_onboarded", "This Clerk identity is not linked to a local account.");
-    return Results.Ok(new { account.Id, account.DisplayName, kind = account.Kind, account.PreferredLocale, account.BranchId, account.RoleCode });
+    string? branchName = null; string? branchCode = null;
+    if (account.BranchId is Guid branchId)
+    {
+        var branch = await db.Branches.AsNoTracking().SingleOrDefaultAsync(x => x.Id == branchId, ct);
+        branchName = branch?.Name; branchCode = branch?.Code;
+    }
+    return Results.Ok(new { account.Id, account.DisplayName, kind = account.Kind, account.PreferredLocale, account.BranchId, account.RoleCode, branchName, branchCode });
 }).RequireAuthorization();
 
 api.MapPatch("/me/preferences", async (PreferencesRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
@@ -143,6 +154,8 @@ api.MapGet("/properties", async (ClaimsPrincipal principal, HawassaDbContext db,
     var scope = await principal.Scope(db, ct); if (scope.Account is null) return Problems.Forbidden("account_not_onboarded", "Account not found.");
     IQueryable<Property> query = db.Properties.AsNoTracking();
     if (scope.Account.Kind == AccountKind.Citizen) query = query.Where(x => x.HouseholdId == scope.HouseholdId);
+    else if (StaffRoles.Is(scope.Account, StaffRoles.SystemAdmin, StaffRoles.Surveyor, StaffRoles.Plumber))
+        return Problems.Forbidden("role_forbidden", "Property directory is limited to customer service and branch operations roles.");
     else query = query.Where(x => x.BranchId == scope.Account.BranchId);
     return Results.Ok(await query.OrderBy(x => x.Label).ToListAsync(ct));
 }).RequireAuthorization();
@@ -188,8 +201,10 @@ api.MapGet("/cases", async (int? page, int? pageSize, ClaimsPrincipal principal,
 {
     var scope = await principal.Scope(db, ct); if (scope.Account is null) return Problems.Forbidden("account_not_onboarded", "Account not found.");
     var size = Math.Clamp(pageSize ?? 20, 1, 100); var current = Math.Max(page ?? 1, 1); IQueryable<ServiceCase> query = db.Cases.AsNoTracking();
-    query = scope.Account.Kind == AccountKind.Citizen ? query.Where(x => x.HouseholdId == scope.HouseholdId) : query.Where(x => x.BranchId == scope.Account.BranchId);
-    var count = await query.CountAsync(ct); var entities = await query.OrderByDescending(x => x.SubmittedAt).ThenBy(x => x.Id).Skip((current - 1) * size).Take(size).ToListAsync(ct); var items = entities.Select(CaseDto.From).ToList();
+    query = scope.Account.Kind == AccountKind.Citizen
+        ? query.Where(x => x.HouseholdId == scope.HouseholdId)
+        : StaffAccess.VisibleCases(scope.Account, db);
+    var count = await query.CountAsync(ct); var entities = await query.OrderByDescending(x => x.SubmittedAt).ThenBy(x => x.Id).Skip((current - 1) * size).Take(size).ToListAsync(ct); var items = entities.Select(item => CaseDto.From(item)).ToList();
     return Results.Ok(new { items, page = current, pageSize = size, total = count });
 }).RequireAuthorization();
 
@@ -197,7 +212,8 @@ api.MapGet("/cases/{reference}", async (string reference, ClaimsPrincipal princi
 {
     var scope = await principal.Scope(db, ct); if (scope.Account is null) return Problems.Forbidden("account_not_onboarded", "Account not found.");
     var item = await db.Cases.AsNoTracking().Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference, ct); if (item is null) return Results.NotFound();
-    if (scope.Account.Kind == AccountKind.Citizen && item.HouseholdId != scope.HouseholdId || scope.Account.Kind == AccountKind.Staff && item.BranchId != scope.Account.BranchId) return Results.NotFound();
+    if (scope.Account.Kind == AccountKind.Citizen && item.HouseholdId != scope.HouseholdId) return Results.NotFound();
+    if (scope.Account.Kind == AccountKind.Staff && !await StaffAccess.CanViewCase(scope.Account, item, db, ct)) return Results.NotFound();
     return Results.Ok(CaseDetailDto.From(item, scope.Account.Kind == AccountKind.Staff));
 }).RequireAuthorization();
 
@@ -277,132 +293,7 @@ api.MapPatch("/notifications/{id:guid}", async (Guid id, ClaimsPrincipal princip
 }).RequireAuthorization();
 
 var staff = api.MapGroup("/staff").RequireAuthorization();
-staff.MapGet("/cases", async (string? status, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var query = db.Cases.AsNoTracking().Where(x => x.BranchId == account.BranchId); if (Enum.TryParse<CaseStatus>(status, true, out var parsed)) query = query.Where(x => x.Status == parsed);
-    var entities = await query.OrderByDescending(x => x.SubmittedAt).Take(200).ToListAsync(ct); return Results.Ok(entities.Select(CaseDto.From));
-});
-
-staff.MapPost("/cases/{reference}/actions", async (string reference, StaffActionRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var item = await db.Cases.Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference && x.BranchId == account.BranchId, ct); if (item is null) return Results.NotFound();
-    if (item.Version != request.ExpectedVersion) return Problems.Conflict("version_conflict", "The case was changed by another staff member. Refresh and retry.");
-    var target = request.Action switch { "accept" => CaseStatus.UnderReview, "request_information" => CaseStatus.AwaitingInformation, "assign" => CaseStatus.Assigned, "record_milestone" => CaseStatus.InProgress, "resolve" => CaseStatus.Resolved, "close" => CaseStatus.Closed, "reject" => CaseStatus.Rejected, "publish_update" => item.Status, _ => (CaseStatus?)null };
-    if (target is null) return Problems.Validation("invalid_action", "action", "Unknown case action.");
-    var note = request.Note?.Trim() ?? "";
-    if (request.Action == "request_information")
-    {
-        if (note.Length < 12) return Problems.Validation("information_request_required", "note", "Explain what information is needed from the citizen.");
-        if (note.Equals("Citizen-visible progress update.", StringComparison.OrdinalIgnoreCase))
-            return Problems.Validation("information_request_required", "note", "Explain what is missing or what the citizen must send.");
-        item.Transition(CaseStatus.AwaitingInformation, account.Id, note, Visibility.Citizen, DateTimeOffset.UtcNow);
-        if (item.HouseholdId is Guid householdId)
-        {
-            var citizenId = await db.Households.Where(x => x.Id == householdId).Select(x => x.CitizenAccountId).SingleOrDefaultAsync(ct);
-            if (citizenId is Guid recipient)
-                db.Notifications.Add(new Notification { RecipientAccountId = recipient, CaseId = item.Id, EventType = "information_requested", Title = "Additional information needed", Body = note });
-        }
-    }
-    else if (request.Action == "publish_update") item.PublishUpdate(account.Id, note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
-    else if (request.Action == "assign" && request.AssignedStaffId is Guid assigned) item.Assign(assigned, account.Id, note, DateTimeOffset.UtcNow);
-    else item.Transition(target.Value, account.Id, note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
-    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"case_{request.Action}", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { request.ExpectedVersion, NewVersion = item.Version }) });
-    await db.SaveChangesAsync(ct); return Results.Ok(CaseDetailDto.From(item, true));
-});
-
-staff.MapPost("/walk-ins", async (WalkInRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var property = await db.Properties.SingleOrDefaultAsync(x => x.Id == request.PropertyId && x.BranchId == account.BranchId, ct);
-    if (property is null) return Problems.Forbidden("property_out_of_scope", "Property is not in this staff branch.");
-    var category = Catalog.All.SingleOrDefault(x => x.Code == request.CategoryCode);
-    if (category is null || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
-    if ((request.Description?.Trim().Length ?? 0) < 12) return Problems.Validation("description_too_short", "description", "Provide at least 12 characters.");
-    var branch = await db.Branches.SingleAsync(x => x.Id == property.BranchId, ct);
-    var detailsJson = request.Details.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ? "{}" : request.Details.GetRawText();
-    var item = new ServiceCase
-    {
-        Reference = References.New(request.Kind, branch.Code),
-        Kind = request.Kind,
-        CategoryCode = request.CategoryCode,
-        HouseholdId = property.HouseholdId,
-        PropertyId = property.Id,
-        BranchId = property.BranchId,
-        LocationSnapshot = property.Address,
-        Description = request.Description!.Trim(),
-        DetailsJson = detailsJson,
-        Source = "walk_in"
-    };
-    item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = account.Id, Type = "status", Status = CaseStatus.Submitted, Note = "Walk-in application recorded by staff.", Visibility = Visibility.Citizen });
-    db.Cases.Add(item);
-    var household = await db.Households.SingleAsync(x => x.Id == property.HouseholdId, ct);
-    if (household.CitizenAccountId is Guid citizenId)
-        db.Notifications.Add(new Notification { RecipientAccountId = citizenId, CaseId = item.Id, EventType = "case_submitted", Title = "Walk-in submission recorded", Body = $"{item.Reference} was recorded at the branch." });
-    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = "walk_in_created", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { property.Id, request.Kind, request.CategoryCode }) });
-    await db.SaveChangesAsync(ct);
-    return Results.Created($"/api/v1/cases/{item.Reference}", CaseDto.From(item));
-});
-
-staff.MapGet("/escalations", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var query = from escalation in db.Escalations.AsNoTracking() join item in db.Cases on escalation.CaseId equals item.Id where item.BranchId == account.BranchId orderby escalation.CreatedAt descending select new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId, escalation.Response };
-    return Results.Ok(await query.ToListAsync(ct));
-});
-
-staff.MapPost("/escalations/{id:guid}/review", async (Guid id, EscalationReviewRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var escalation = await db.Escalations.SingleOrDefaultAsync(x => x.Id == id, ct); if (escalation is null) return Results.NotFound();
-    var item = await db.Cases.SingleOrDefaultAsync(x => x.Id == escalation.CaseId && x.BranchId == account.BranchId, ct); if (item is null) return Results.NotFound();
-    if (escalation.Status == EscalationStatus.Resolved) return Problems.Conflict("escalation_closed", "This escalation is already resolved.");
-    var action = request.Action?.Trim().ToLowerInvariant();
-    if (action is not ("acknowledge" or "refer" or "resolve")) return Problems.Validation("invalid_action", "action", "Use acknowledge, refer, or resolve.");
-    var response = request.Response?.Trim() ?? "";
-    if (action == "resolve" && response.Length < 8) return Problems.Validation("response_required", "response", "A resolution response of at least 8 characters is required.");
-    escalation.ReviewerId = account.Id;
-    escalation.Status = action switch
-    {
-        "acknowledge" => EscalationStatus.UnderReview,
-        "refer" => EscalationStatus.Referred,
-        _ => EscalationStatus.Resolved
-    };
-    if (!string.IsNullOrWhiteSpace(response)) escalation.Response = response;
-    if (escalation.Status == EscalationStatus.Resolved) escalation.ResolvedAt = DateTimeOffset.UtcNow;
-    var household = await db.Households.SingleAsync(x => x.Id == item.HouseholdId, ct);
-    if (household.CitizenAccountId is Guid citizenId)
-    {
-        db.Notifications.Add(new Notification
-        {
-            RecipientAccountId = citizenId,
-            CaseId = item.Id,
-            EventType = "escalation_updated",
-            Title = "Escalation updated",
-            Body = $"{item.Reference} escalation is now {escalation.Status}."
-        });
-    }
-    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"escalation_{action}", ResourceType = "escalation", ResourceId = escalation.Id.ToString(), MetadataJson = JsonSerializer.Serialize(new { item.Reference, escalation.Status }) });
-    await db.SaveChangesAsync(ct);
-    return Results.Ok(new { escalation.Id, item.Reference, escalation.Reason, escalation.Status, escalation.CreatedAt, escalation.ReviewerId, escalation.Response, escalation.ResolvedAt });
-});
-
-staff.MapGet("/reports/summary", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
-    var query = db.Cases.AsNoTracking().Where(x => x.BranchId == account.BranchId); return Results.Ok(new { total = await query.CountAsync(ct), open = await query.CountAsync(x => x.Status != CaseStatus.Closed && x.Status != CaseStatus.Rejected, ct), complaints = await query.CountAsync(x => x.Kind == CaseKind.Complaint, ct) });
-});
-
-staff.MapGet("/reports/cases.csv", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
-{
-    var account = await principal.Staff(db, ct); if (account is null) return Results.Forbid(); var rows = await db.Cases.AsNoTracking().Where(x => x.BranchId == account.BranchId).OrderByDescending(x => x.SubmittedAt).ToListAsync(ct);
-    static string Cell(object? value) { var text = Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) ?? ""; if (text.Length > 0 && "=+-@".Contains(text[0])) text = "'" + text; return $"\"{text.Replace("\"", "\"\"")}\""; }
-    var csv = new StringBuilder("\uFEFF\"Reference\",\"Kind\",\"Category\",\"Branch\",\"Submitted UTC\",\"Accepted UTC\",\"Status\",\"Resolution UTC\"\r\n");
-    foreach (var row in rows) csv.AppendLine(string.Join(',', Cell(row.Reference), Cell(row.Kind), Cell(row.CategoryCode), Cell("DO"), Cell(row.SubmittedAt), Cell(row.AcceptedAt), Cell(row.Status), Cell(row.ResolvedAt)));
-    db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = "report_exported", ResourceType = "report", ResourceId = DateTimeOffset.UtcNow.ToString("O"), MetadataJson = JsonSerializer.Serialize(new { count = rows.Count, branchId = account.BranchId }) }); await db.SaveChangesAsync(ct);
-    return Results.File(Encoding.UTF8.GetBytes(csv.ToString()), "text/csv; charset=utf-8", $"hawassa-cases-{DateTime.UtcNow:yyyy-MM-dd}.csv");
-});
+StaffEndpoints.Map(staff);
 
 api.MapPost("/auth/telegram/challenges", () => Problems.Unavailable("telegram_not_configured", "Telegram Gateway proof requires server credentials and an approved returning sign-in design.")).AllowAnonymous();
 api.MapPost("/auth/telegram/challenges/{id:guid}/verify", (Guid id) => Problems.Unavailable("telegram_not_configured", "Telegram verification is unavailable until provider configuration is complete.")).AllowAnonymous();
@@ -418,9 +309,10 @@ record InformationResponseRequest(string Response);
 record StaffActionRequest(string Action, int ExpectedVersion, string Note, bool Internal = false, Guid? AssignedStaffId = null);
 record WalkInRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details = default);
 record EscalationReviewRequest(string Action, string? Response);
-record CaseDto(Guid Id, string Reference, CaseKind Kind, string CategoryCode, Guid PropertyId, Guid BranchId, CaseStatus Status, DateTimeOffset SubmittedAt, DateTimeOffset? AcceptedAt, DateTimeOffset? ResolvedAt, int Version)
+record CaseDto(Guid Id, string Reference, CaseKind Kind, string CategoryCode, Guid PropertyId, Guid BranchId, CaseStatus Status, DateTimeOffset SubmittedAt, DateTimeOffset? AcceptedAt, DateTimeOffset? ResolvedAt, int Version, Guid? AssignedStaffId = null, string? AssignedStaffName = null, string LocationSnapshot = "")
 {
-    public static CaseDto From(ServiceCase item) => new(item.Id, item.Reference, item.Kind, item.CategoryCode, item.PropertyId, item.BranchId, item.Status, item.SubmittedAt, item.AcceptedAt, item.ResolvedAt, item.Version);
+    public static CaseDto From(ServiceCase item, string? assignedStaffName = null) =>
+        new(item.Id, item.Reference, item.Kind, item.CategoryCode, item.PropertyId, item.BranchId, item.Status, item.SubmittedAt, item.AcceptedAt, item.ResolvedAt, item.Version, item.AssignedStaffId, assignedStaffName, item.LocationSnapshot);
 }
 record CaseDetailDto(CaseDto Case, string Description, IReadOnlyList<object> Timeline)
 {
@@ -452,7 +344,13 @@ static class PrincipalExtensions
     {
         var account = await principal.Account(db, ct); if (account is null) return (null, null); var household = account.Kind == AccountKind.Citizen ? await db.Households.Where(x => x.CitizenAccountId == account.Id).Select(x => (Guid?)x.Id).SingleOrDefaultAsync(ct) : null; return (account, household);
     }
-    public static async Task<Account?> Staff(this ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) { var account = await principal.Account(db, ct); return account is { Kind: AccountKind.Staff, BranchId: not null, RoleCode: not null } ? account : null; }
+    public static async Task<Account?> Staff(this ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct)
+    {
+        var account = await principal.Account(db, ct);
+        if (account is not { Kind: AccountKind.Staff, RoleCode: not null }) return null;
+        if (StaffRoles.Is(account, StaffRoles.SystemAdmin)) return account;
+        return account.BranchId is not null ? account : null;
+    }
 }
 static class Problems
 {

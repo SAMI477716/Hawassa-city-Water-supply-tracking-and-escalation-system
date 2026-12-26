@@ -84,7 +84,7 @@ export function ReportsPage() {
       </div>
       <section className="panel">
         <PanelTitle title="Report rows" />
-        <CaseTable cases={filtered} />
+        <CaseTable cases={filtered} basePath="/branch-manager/cases" />
       </section>
     </>
   );

@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useStaff } from "@/context/StaffContext";
+import { hasPermission, rolePrefix } from "@/auth/permissions";
 import { PageTitle } from "@/components/common/PageTitle";
 import { Stat } from "@/components/common/Stat";
 import { Status } from "@/components/common/Status";
 
 export function EscalationsPage() {
-  const { state, reviewEscalation } = useStaff();
+  const { state, reviewEscalation, staffAccount } = useStaff();
+  const prefix = rolePrefix(staffAccount?.roleCode);
+  const firstLevel = hasPermission(staffAccount?.roleCode, "escalations.first");
+  const finalReview = hasPermission(staffAccount?.roleCode, "escalations.final");
   const [error, setError] = useState("");
   const update = async (
     id: string,
@@ -35,9 +39,13 @@ export function EscalationsPage() {
   return (
     <>
       <PageTitle
-        eyebrow="Branch oversight"
-        title="Escalation management"
-        body="Review citizen concerns and record an accountable response."
+        eyebrow={finalReview ? "UC-19 final review" : "UC-13 first-level review"}
+        title={finalReview ? "Final escalation review" : "First-level escalations"}
+        body={
+          finalReview
+            ? "Review escalations referred by Customer Service Head. Resolving an escalation does not close the parent case."
+            : "Acknowledge, resolve at Customer Service Head level, or refer to the Branch Manager."
+        }
       />
       {error && <div className="error">{error}</div>}
       <div className="stats">
@@ -83,10 +91,10 @@ export function EscalationsPage() {
               {state.escalations.map((item) => (
                 <tr key={item.id}>
                   <td>
-                    <Link to={`/escalations/${item.id}`}>{item.id}</Link>
+                    <Link to={`${prefix}/escalations/${item.id}`}>{item.id}</Link>
                   </td>
                   <td>
-                    <Link to={`/cases/${item.caseReference}`}>
+                    <Link to={`${prefix}/cases/${item.caseReference}`}>
                       {item.caseReference}
                     </Link>
                   </td>
@@ -122,9 +130,17 @@ export function EscalationsPage() {
                       <option value="pending_review" disabled>
                         Pending review
                       </option>
-                      <option value="under_review">Acknowledge</option>
-                      <option value="referred">Refer</option>
-                      <option value="resolved">Resolve</option>
+                      {firstLevel && <option value="under_review">Acknowledge</option>}
+                      {firstLevel && <option value="referred">Refer to Branch Manager</option>}
+                      {firstLevel && <option value="resolved">Resolve</option>}
+                      {finalReview && item.state === "referred" && (
+                        <>
+                          <option value="referred" disabled>
+                            Referred
+                          </option>
+                          <option value="resolved">Resolve</option>
+                        </>
+                      )}
                     </select>
                   </td>
                 </tr>

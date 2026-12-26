@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useStaff } from "@/context/StaffContext";
+import { hasPermission, rolePrefix } from "@/auth/permissions";
 import { PageTitle } from "@/components/common/PageTitle";
 import { PanelTitle } from "@/components/common/PanelTitle";
 import { formatDate } from "@/utils/format";
@@ -8,7 +9,10 @@ import { NotFoundPage } from "./NotFoundPage";
 
 export function EscalationDetailPage() {
   const { id } = useParams();
-  const { state, reviewEscalation } = useStaff();
+  const { state, reviewEscalation, staffAccount } = useStaff();
+  const prefix = rolePrefix(staffAccount?.roleCode);
+  const firstLevel = hasPermission(staffAccount?.roleCode, "escalations.first");
+  const finalReview = hasPermission(staffAccount?.roleCode, "escalations.final");
   const item = state.escalations.find((entry) => entry.id === id);
   const [response, setResponse] = useState(
     "We reviewed the case timeline and assigned the responsible service head.",
@@ -31,7 +35,7 @@ export function EscalationDetailPage() {
 
   return (
     <>
-      <Link className="back" to="/escalations">
+      <Link className="back" to={`${prefix}/escalations`}>
         ← Escalations
       </Link>
       <PageTitle
@@ -57,16 +61,30 @@ export function EscalationDetailPage() {
           </label>
           <button
             className="button"
-            disabled={busy || item.state === "resolved"}
+            disabled={
+              busy ||
+              item.state === "resolved" ||
+              (finalReview && item.state !== "referred") ||
+              (firstLevel && item.state === "referred")
+            }
             onClick={() => void resolve()}
           >
             {item.state === "resolved" ? "Already resolved" : "Record resolution"}
           </button>
+          {firstLevel && item.state !== "resolved" && item.state !== "referred" && (
+            <button
+              className="button secondary"
+              disabled={busy}
+              onClick={() => void reviewEscalation(item.id, "refer", response)}
+            >
+              Refer to Branch Manager
+            </button>
+          )}
         </section>
         <aside className="panel">
           <PanelTitle title="Case snapshot" />
           <p>
-            <Link to={`/cases/${item.caseReference}`}>
+            <Link to={`${prefix}/cases/${item.caseReference}`}>
               {item.caseReference}
             </Link>
           </p>

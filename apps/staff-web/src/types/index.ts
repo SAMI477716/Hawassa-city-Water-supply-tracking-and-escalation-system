@@ -28,6 +28,69 @@ export type StaffAccount = {
   preferredLocale: string;
   branchId?: string | null;
   roleCode?: string | null;
+  branchName?: string | null;
+  branchCode?: string | null;
+};
+
+export type TechnicalTask = {
+  id: string;
+  caseId: string;
+  reference: string;
+  categoryCode: string;
+  locationSnapshot: string;
+  kind: "survey" | "plumbing";
+  status:
+    | "assigned"
+    | "accepted"
+    | "in_progress"
+    | "completed"
+    | "returned"
+    | "verified";
+  assignedToAccountId: string;
+  assignedToName?: string;
+  instructions: string;
+  findings?: string | null;
+  returnReason?: string | null;
+  dueAt?: string | null;
+  createdAt: string;
+  completedAt?: string | null;
+  verifiedAt?: string | null;
+};
+
+export type StaffDirectoryPerson = {
+  id: string;
+  displayName: string;
+  roleCode: string;
+};
+
+export type StaffAdminAccount = {
+  id: string;
+  displayName: string;
+  clerkSubject: string;
+  roleCode: string | null;
+  branchId: string | null;
+  isActive: boolean;
+};
+
+export type DelayRule = {
+  id: string;
+  branchId: string;
+  thresholdDays: number;
+  escalationRoute: string;
+  version: number;
+  createdById: string;
+  createdAt: string;
+  isCurrent: boolean;
+};
+
+export type AuditRow = {
+  id: string;
+  actorAccountId: string;
+  eventType: string;
+  resourceType: string;
+  resourceId: string;
+  metadataJson: string;
+  createdAt: string;
 };
 
 export type ApiPropertyDto = {
@@ -51,6 +114,9 @@ export type ApiCaseDto = {
   acceptedAt?: string | null;
   resolvedAt?: string | null;
   version: number;
+  assignedStaffId?: string | null;
+  assignedStaffName?: string | null;
+  locationSnapshot?: string;
 };
 
 export type ApiCaseDetailDto = {

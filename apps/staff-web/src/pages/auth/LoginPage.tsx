@@ -16,9 +16,18 @@ export function LoginPage() {
 
   return (
     <div className="login">
-      <Brand />
+      <div className="login-copy">
+        <Brand />
+        <p className="login-kicker">Hawassa Water · Staff portal</p>
+        <h1>Every Request Matters. Every Update Counts.</h1>
+        <p>
+          Track service requests, follow progress, and escalate unresolved cases
+          through a transparent service process.
+        </p>
+        <p className="login-alt">Submit. Track. Follow Up. Stay Informed.</p>
+      </div>
       {isClerkEnabled ? (
-        <div style={{ gridColumn: 2, margin: "80px auto" }}>
+        <div className="login-panel">
           <SignIn
             routing="path"
             path="/sign-in"

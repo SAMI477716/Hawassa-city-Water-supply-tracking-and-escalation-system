@@ -3,7 +3,13 @@ import { WaterCase } from "@hawassa/demo-data";
 import { categoryNameFor, formatDate } from "@/utils/format";
 import { Status } from "./Status";
 
-export function CaseTable({ cases }: { cases: WaterCase[] }) {
+export function CaseTable({
+  cases,
+  basePath = "/csh/cases",
+}: {
+  cases: WaterCase[];
+  basePath?: string;
+}) {
   return (
     <div className="table-wrap">
       <table>
@@ -22,7 +28,7 @@ export function CaseTable({ cases }: { cases: WaterCase[] }) {
           {cases.map((item) => (
             <tr key={item.id}>
               <td>
-                <Link to={`/cases/${item.reference}`}>{item.reference}</Link>
+                <Link to={`${basePath}/${item.reference}`}>{item.reference}</Link>
                 {item.overdue && <em>Overdue</em>}
               </td>
               <td>{categoryNameFor(item.categoryCode)}</td>
@@ -33,7 +39,7 @@ export function CaseTable({ cases }: { cases: WaterCase[] }) {
               </td>
               <td>{item.assignedTo ?? "Unassigned"}</td>
               <td>
-                <Link to={`/cases/${item.reference}`}>Review</Link>
+                <Link to={`${basePath}/${item.reference}`}>Open</Link>
               </td>
             </tr>
           ))}

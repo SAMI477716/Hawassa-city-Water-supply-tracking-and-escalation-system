@@ -6,6 +6,7 @@ import { WaterCase } from "@/types";
 import { Status } from "@/components/common/Status";
 import { PanelTitle } from "@/components/common/PanelTitle";
 import { actionTarget, categoryNameFor, formatDate } from "@/utils/format";
+import { caseActionsFor, hasPermission, rolePrefix } from "@/auth/permissions";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function CaseDetailPage() {
@@ -100,7 +101,20 @@ export function CaseDetailPage() {
     }
   };
 
-  const available = Object.entries(actionTarget).filter(([, target]) => {
+  const prefix = rolePrefix(staffAccount?.roleCode);
+  const backTo =
+    hasPermission(staffAccount?.roleCode, "cases.view") ||
+    hasPermission(staffAccount?.roleCode, "cases.monitor")
+      ? `${prefix}/cases`
+      : hasPermission(staffAccount?.roleCode, "technical.queue")
+        ? `${prefix}/queue`
+        : hasPermission(staffAccount?.roleCode, "tasks.survey") ||
+            hasPermission(staffAccount?.roleCode, "tasks.plumbing")
+          ? `${prefix}/tasks`
+          : `${prefix}/dashboard`;
+  const allowed = caseActionsFor(staffAccount?.roleCode);
+  const available = Object.entries(actionTarget).filter(([action, target]) => {
+    if (!allowed.includes(action)) return false;
     try {
       transitionCase(
         item,
@@ -112,11 +126,14 @@ export function CaseDetailPage() {
       return false;
     }
   });
+  const canRequestInfo = hasPermission(staffAccount?.roleCode, "cases.review");
+  const canPublish = allowed.includes("publish_update");
+  const canAssign = hasPermission(staffAccount?.roleCode, "technical.assign");
 
   return (
     <>
-      <Link className="back" to="/cases">
-        ← Cases
+      <Link className="back" to={backTo}>
+        ← Back
       </Link>
       <div className="case-title">
         <div>
@@ -205,27 +222,40 @@ export function CaseDetailPage() {
               ))}
               {!["closed", "rejected"].includes(item.status) && (
                 <>
-                  {["under_review", "assigned", "in_progress"].includes(
-                    item.status,
-                  ) && (
+                  {canRequestInfo &&
+                    ["under_review", "assigned", "in_progress"].includes(
+                      item.status,
+                    ) && (
+                      <button
+                        className="button secondary"
+                        disabled={busy}
+                        onClick={() => void actExtra("request_information")}
+                      >
+                        request information
+                      </button>
+                    )}
+                  {canPublish && (
                     <button
                       className="button secondary"
                       disabled={busy}
-                      onClick={() => void actExtra("request_information")}
+                      onClick={() => void actExtra("publish_update")}
                     >
-                      request information
+                      publish update
                     </button>
                   )}
-                  <button
-                    className="button secondary"
-                    disabled={busy}
-                    onClick={() => void actExtra("publish_update")}
-                  >
-                    publish update
-                  </button>
+                  {canAssign && (
+                    <Link className="button" to={`${prefix}/assign`}>
+                      assign technical task
+                    </Link>
+                  )}
                 </>
               )}
-              {!available.length && <p>No further actions are available.</p>}
+              {!available.length &&
+                !canRequestInfo &&
+                !canPublish &&
+                !canAssign && (
+                  <p>No further actions are available.</p>
+                )}
             </div>
             <small>
               Every action records the actor, time, version, and rationale.

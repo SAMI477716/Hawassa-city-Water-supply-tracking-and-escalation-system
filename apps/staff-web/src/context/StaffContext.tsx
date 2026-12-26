@@ -35,6 +35,7 @@ import {
   reviewStaffEscalation,
 } from "@/services/staffApi";
 import { actionTarget } from "@/utils/format";
+import { hasPermission } from "@/auth/permissions";
 
 const clerkPublishableKey =
   import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.trim() ?? "";
@@ -279,11 +280,33 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
         setDataError("Authentication token is unavailable.");
         return;
       }
-      const properties = await listStaffProperties(token);
+      const role = staffAccount?.roleCode;
+      const canLoadProperties =
+        hasPermission(role, "cases.view") ||
+        hasPermission(role, "cases.monitor") ||
+        hasPermission(role, "cases.walkin") ||
+        hasPermission(role, "technical.queue");
+      const canLoadCases =
+        canLoadProperties ||
+        hasPermission(role, "tasks.survey") ||
+        hasPermission(role, "tasks.plumbing");
+      const canLoadEscalations =
+        hasPermission(role, "escalations.first") ||
+        hasPermission(role, "escalations.final");
+      const canLoadNotifications = hasPermission(role, "notifications");
+      const properties = canLoadProperties
+        ? await listStaffProperties(token)
+        : [];
       const [cases, escalations, notifications] = await Promise.all([
-        listStaffCases(token, properties),
-        listStaffEscalations(token),
-        listStaffNotifications(token),
+        canLoadCases
+          ? listStaffCases(token, properties)
+          : Promise.resolve([]),
+        canLoadEscalations
+          ? listStaffEscalations(token)
+          : Promise.resolve([]),
+        canLoadNotifications
+          ? listStaffNotifications(token)
+          : Promise.resolve([]),
       ]);
       setLiveState({ properties, cases, escalations, notifications });
     } catch (cause) {
@@ -293,7 +316,7 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
     } finally {
       setDataLoading(false);
     }
-  }, [isLiveApiMode, isStaffAuthorized, getToken]);
+  }, [isLiveApiMode, isStaffAuthorized, getToken, staffAccount?.roleCode]);
 
   useEffect(() => {
     if (isLiveApiMode && isStaffAuthorized) {
@@ -649,7 +672,16 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
       isLiveApiMode={false}
       isAuthLoaded={true}
       isStaffAuthorized={signedIn}
-      staffAccount={null}
+      staffAccount={{
+        id: "demo-staff",
+        displayName: "Bekele Tesfaye",
+        kind: "staff",
+        preferredLocale: "en",
+        branchId: "10000000-0000-0000-0000-000000000001",
+        roleCode: "customer_service_head",
+        branchName: "Dato Odahe",
+        branchCode: "DO",
+      }}
       authError=""
       dataLoading={false}
       dataError=""

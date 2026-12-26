@@ -5,19 +5,21 @@ public enum CaseKind { ServiceRequest, Complaint }
 public enum CaseStatus { Submitted, UnderReview, AwaitingInformation, Assigned, InProgress, Resolved, Closed, Rejected }
 public enum Visibility { Citizen, Staff }
 public enum EscalationStatus { PendingReview, UnderReview, Referred, Resolved }
+public enum TaskKind { Survey, Plumbing }
+public enum TechnicalTaskStatus { Assigned, Accepted, InProgress, Completed, Returned, Verified }
 
 public sealed class Branch
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public required string Code { get; init; }
-    public required string Name { get; init; }
+    public required string Name { get; set; }
     public bool IsActive { get; set; } = true;
 }
 
 public sealed class Account
 {
     public Guid Id { get; init; } = Guid.NewGuid();
-    public required string ClerkSubject { get; init; }
+    public required string ClerkSubject { get; set; }
     public required string DisplayName { get; set; }
     public AccountKind Kind { get; init; }
     public bool IsActive { get; set; } = true;
@@ -170,6 +172,37 @@ public sealed class AuditEvent
     public required string ResourceId { get; init; }
     public string MetadataJson { get; init; } = "{}";
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+}
+
+public sealed class TechnicalTask
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid CaseId { get; init; }
+    public required TaskKind Kind { get; init; }
+    public required Guid AssignedToAccountId { get; set; }
+    public required Guid AssignedByAccountId { get; init; }
+    public required string Instructions { get; set; }
+    public TechnicalTaskStatus Status { get; set; } = TechnicalTaskStatus.Assigned;
+    public string? Findings { get; set; }
+    public string? ReturnReason { get; set; }
+    public DateTimeOffset? DueAt { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? CompletedAt { get; set; }
+    public DateTimeOffset? VerifiedAt { get; set; }
+    public Guid? VerifiedById { get; set; }
+    public byte[] RowVersion { get; set; } = [];
+}
+
+public sealed class DelayRule
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid BranchId { get; init; }
+    public required int ThresholdDays { get; init; }
+    public required string EscalationRoute { get; init; }
+    public required int Version { get; init; }
+    public required Guid CreatedById { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public bool IsCurrent { get; set; } = true;
 }
 
 public sealed class DomainRuleException(string code, string message) : Exception(message)

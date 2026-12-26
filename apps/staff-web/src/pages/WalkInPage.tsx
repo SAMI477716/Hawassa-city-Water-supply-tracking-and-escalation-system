@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { categories } from "@hawassa/demo-data";
 import { useStaff } from "@/context/StaffContext";
+import { rolePrefix } from "@/auth/permissions";
 import { PageTitle } from "@/components/common/PageTitle";
 
 export function WalkInPage() {
@@ -37,7 +38,7 @@ export function WalkInPage() {
         propertyId,
         description,
       });
-      navigate(`/cases/${reference}`);
+      navigate(`${rolePrefix(staffAccount?.roleCode)}/cases/${reference}`);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Invalid form");
     } finally {
@@ -115,7 +116,7 @@ export function WalkInPage() {
           />
         </label>
         <div className="form-actions">
-          <Link className="button secondary" to="/cases">
+          <Link className="button secondary" to={`${rolePrefix(staffAccount?.roleCode)}/cases`}>
             Cancel
           </Link>
           <button className="button" type="submit" disabled={submitting}>

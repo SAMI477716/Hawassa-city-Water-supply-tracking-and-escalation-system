@@ -4,9 +4,12 @@ import { useStaff } from "@/context/StaffContext";
 import { PageTitle } from "@/components/common/PageTitle";
 import { CaseTable } from "@/components/common/CaseTable";
 import { categoryNameFor } from "@/utils/format";
+import { hasPermission, rolePrefix } from "@/auth/permissions";
 
 export function CasesPage() {
-  const { state } = useStaff();
+  const { state, staffAccount } = useStaff();
+  const prefix = rolePrefix(staffAccount?.roleCode);
+  const canWalkIn = hasPermission(staffAccount?.roleCode, "cases.walkin");
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const filtered = state.cases.filter(
@@ -23,9 +26,11 @@ export function CasesPage() {
         title="Service requests & complaints"
         body="Review, assign, and update cases within your authorized branch."
         action={
-          <Link className="button" to="/walk-ins/new">
-            + Record walk-in
-          </Link>
+          canWalkIn ? (
+            <Link className="button" to={`${prefix}/walk-ins/new`}>
+              + Record walk-in
+            </Link>
+          ) : undefined
         }
       />
       <section className="panel">
@@ -49,7 +54,7 @@ export function CasesPage() {
           </select>
           <span>{filtered.length} results</span>
         </div>
-        <CaseTable cases={filtered} />
+        <CaseTable cases={filtered} basePath={`${prefix}/cases`} />
       </section>
     </>
   );

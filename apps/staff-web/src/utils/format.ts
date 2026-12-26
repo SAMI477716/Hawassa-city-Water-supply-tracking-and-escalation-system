@@ -4,6 +4,7 @@ export const actionTarget = {
   accept: "under_review",
   assign: "assigned",
   start_work: "in_progress",
+  record_milestone: "in_progress",
   resolve: "resolved",
   close: "closed",
   reject: "rejected",

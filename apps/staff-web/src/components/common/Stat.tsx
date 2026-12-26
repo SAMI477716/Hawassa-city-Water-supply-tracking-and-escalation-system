@@ -2,16 +2,18 @@ export function Stat({
   label,
   value,
   tone,
+  hint = "Authorized scope",
 }: {
   label: string;
-  value: number;
+  value: number | string;
   tone: string;
+  hint?: string;
 }) {
   return (
     <div className={`stat ${tone}`}>
       <span>{label}</span>
       <strong>{value}</strong>
-      <small>Dato Odahe scope</small>
+      <small>{hint}</small>
     </div>
   );
 }
