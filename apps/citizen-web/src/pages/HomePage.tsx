@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Check } from "lucide-react";
 import { categories, initialState } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
 import { Layout } from "@/layouts/Layout";
@@ -39,8 +40,12 @@ export function HomePage() {
               </Link>
             </div>
             <div className="trust-row">
-              <span>✓ Easy to apply</span>
-              <span>✓ Track every step</span>
+              <span>
+                <Check size={16} strokeWidth={2.2} /> Easy to apply
+              </span>
+              <span>
+                <Check size={16} strokeWidth={2.2} /> Track every step
+              </span>
             </div>
           </div>
           <div className="case-preview">

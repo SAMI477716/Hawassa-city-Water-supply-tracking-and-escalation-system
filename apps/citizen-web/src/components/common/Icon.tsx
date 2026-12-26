@@ -1,16 +1,29 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Droplets,
+  Gauge,
+  Home,
+  MessageSquare,
+  Receipt,
+  RefreshCw,
+  Clock,
+} from "lucide-react";
+
+const ICONS: Record<string, LucideIcon> = {
+  home: Home,
+  gauge: Gauge,
+  refresh: RefreshCw,
+  drop: Droplets,
+  clock: Clock,
+  receipt: Receipt,
+  message: MessageSquare,
+};
+
 export function Icon({ name }: { name: string }) {
-  const glyph: Record<string, string> = {
-    home: "⌂",
-    gauge: "◴",
-    refresh: "↻",
-    drop: "◒",
-    clock: "◷",
-    receipt: "▤",
-    message: "□",
-  };
+  const Glyph = ICONS[name] ?? Droplets;
   return (
     <span className="service-icon" aria-hidden="true">
-      {glyph[name] ?? "•"}
+      <Glyph size={20} strokeWidth={1.75} />
     </span>
   );
 }

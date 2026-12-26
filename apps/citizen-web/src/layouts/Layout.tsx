@@ -1,5 +1,14 @@
 import { ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
+import {
+  Bell,
+  Building2,
+  ClipboardList,
+  Droplets,
+  Home,
+  LayoutDashboard,
+  Search,
+} from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { Brand } from "@/components/common/Brand";
 import { LocaleSelect } from "@/components/common/LocaleSelect";
@@ -18,9 +27,18 @@ function PublicHeader() {
         <div className="container nav-row">
           <Brand />
           <nav aria-label="Main navigation">
-            <NavLink to="/">{t.navHome}</NavLink>
-            <a href="/#services">{t.navServices}</a>
-            <NavLink to="/cases">{t.navTrack}</NavLink>
+            <NavLink to="/">
+              <Home size={16} strokeWidth={1.85} />
+              {t.navHome}
+            </NavLink>
+            <a href="/#services">
+              <Droplets size={16} strokeWidth={1.85} />
+              {t.navServices}
+            </a>
+            <NavLink to="/cases">
+              <Search size={16} strokeWidth={1.85} />
+              {t.navTrack}
+            </NavLink>
           </nav>
           <Link className="button small" to={signedIn ? "/home" : "/sign-in"}>
             {signedIn ? t.dashboard : t.signIn}
@@ -46,10 +64,22 @@ function PortalHeader() {
       <div className="container nav-row">
         <Brand />
         <nav aria-label="Citizen navigation">
-          <NavLink to="/home">{t.dashboard}</NavLink>
-          <NavLink to="/cases">{t.navCases}</NavLink>
-          <NavLink to="/properties">{t.property}</NavLink>
-          <NavLink to="/notifications">{t.navInbox}</NavLink>
+          <NavLink to="/home">
+            <LayoutDashboard size={16} strokeWidth={1.85} />
+            {t.dashboard}
+          </NavLink>
+          <NavLink to="/cases">
+            <ClipboardList size={16} strokeWidth={1.85} />
+            {t.navCases}
+          </NavLink>
+          <NavLink to="/properties">
+            <Building2 size={16} strokeWidth={1.85} />
+            {t.property}
+          </NavLink>
+          <NavLink to="/notifications">
+            <Bell size={16} strokeWidth={1.85} />
+            {t.navInbox}
+          </NavLink>
         </nav>
         <LocaleSelect />
         {signedIn && (

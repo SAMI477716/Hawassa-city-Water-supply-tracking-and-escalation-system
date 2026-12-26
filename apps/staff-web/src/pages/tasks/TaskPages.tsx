@@ -284,6 +284,13 @@ export function TaskDetailPage() {
     );
   }
 
+  const canAccept =
+    field && (task.status === "assigned" || task.status === "returned");
+  const canStart =
+    field && ["assigned", "accepted", "returned"].includes(task.status);
+  const canComplete =
+    field && ["in_progress", "accepted", "assigned"].includes(task.status);
+
   const run = async (action: string) => {
     setBusy(true);
     setError("");
@@ -333,7 +340,7 @@ export function TaskDetailPage() {
         <aside className="panel action-card">
           <PanelTitle title="Progress" />
           <p>
-            Status: <strong>{task.status.replace("_", " ")}</strong>
+            Status: <strong>{task.status.replaceAll("_", " ")}</strong>
           </p>
           <p>Assigned to {task.assignedToName ?? "field staff"}</p>
           {error && <div className="error">{error}</div>}
@@ -341,18 +348,30 @@ export function TaskDetailPage() {
             Notes / findings
             <textarea value={note} onChange={(e) => setNote(e.target.value)} />
           </label>
-          {field && (
+          {(canAccept || canStart || canComplete) && (
             <div className="action-list">
-              <button className="button secondary" disabled={busy} onClick={() => void run("accept")}>
-                Accept
-              </button>
-              <button className="button secondary" disabled={busy} onClick={() => void run("start")}>
-                Start work
-              </button>
-              <button className="button" disabled={busy} onClick={() => void run("complete")}>
-                Submit completion
-              </button>
+              {canAccept && (
+                <button className="button secondary" disabled={busy} onClick={() => void run("accept")}>
+                  Accept
+                </button>
+              )}
+              {canStart && (
+                <button className="button secondary" disabled={busy} onClick={() => void run("start")}>
+                  Start work
+                </button>
+              )}
+              {canComplete && (
+                <button className="button" disabled={busy} onClick={() => void run("complete")}>
+                  Submit completion
+                </button>
+              )}
             </div>
+          )}
+          {field && !canAccept && !canStart && !canComplete && (
+            <small>
+              This task is {task.status.replaceAll("_", " ")}. No further field
+              actions are available.
+            </small>
           )}
           {tsh && task.status === "completed" && (
             <div className="action-list">
