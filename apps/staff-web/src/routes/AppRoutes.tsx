@@ -20,6 +20,7 @@ import { ReportsPage } from "@/pages/ReportsPage";
 import { NotificationsPage } from "@/pages/NotificationsPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { ProfilePage } from "@/pages/ProfilePage";
+import { SettingsPage } from "@/pages/SettingsPage";
 import {
   AssignTaskPage,
   MyTasksPage,
@@ -64,6 +65,7 @@ export function AppRoutes() {
       <Route path="/csh/escalations/:id" element={wrapped(<EscalationDetailPage />, "escalations.first")} />
       <Route path="/csh/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
       <Route path="/csh/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/csh/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/tsh/dashboard" element={wrapped(<TshDashboard />, "dashboard")} />
       <Route path="/tsh/queue" element={wrapped(<TechnicalQueuePage />, "technical.queue")} />
@@ -74,6 +76,7 @@ export function AppRoutes() {
       <Route path="/tsh/tasks/:id" element={wrapped(<TaskDetailPage />, "technical.monitor")} />
       <Route path="/tsh/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
       <Route path="/tsh/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/tsh/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/surveyor/dashboard" element={wrapped(<FieldDashboard kind="survey" />, "dashboard")} />
       <Route path="/surveyor/tasks" element={wrapped(<MyTasksPage />, "tasks.survey")} />
@@ -82,6 +85,7 @@ export function AppRoutes() {
       <Route path="/surveyor/cases/:reference" element={wrapped(<CaseDetailPage />, "tasks.survey")} />
       <Route path="/surveyor/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
       <Route path="/surveyor/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/surveyor/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/plumber/dashboard" element={wrapped(<FieldDashboard kind="plumbing" />, "dashboard")} />
       <Route path="/plumber/tasks" element={wrapped(<MyTasksPage />, "tasks.plumbing")} />
@@ -90,6 +94,7 @@ export function AppRoutes() {
       <Route path="/plumber/cases/:reference" element={wrapped(<CaseDetailPage />, "tasks.plumbing")} />
       <Route path="/plumber/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
       <Route path="/plumber/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/plumber/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/branch-manager/dashboard" element={wrapped(<BranchManagerDashboard />, "dashboard")} />
       <Route path="/branch-manager/cases" element={wrapped(<CasesPage />, "cases.monitor")} />
@@ -99,6 +104,7 @@ export function AppRoutes() {
       <Route path="/branch-manager/reports" element={wrapped(<ReportsPage />, "reports")} />
       <Route path="/branch-manager/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
       <Route path="/branch-manager/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/branch-manager/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/system-admin/dashboard" element={wrapped(<SystemAdminDashboard />, "dashboard")} />
       <Route path="/system-admin/accounts" element={wrapped(<AdminAccountsPage />, "admin.accounts")} />
@@ -106,6 +112,7 @@ export function AppRoutes() {
       <Route path="/system-admin/delay-rules" element={wrapped(<DelayRulesPage />, "admin.delay_rules")} />
       <Route path="/system-admin/audit" element={wrapped(<AuditPage />, "admin.audit")} />
       <Route path="/system-admin/profile" element={wrapped(<ProfilePage />, "profile")} />
+      <Route path="/system-admin/settings" element={wrapped(<SettingsPage />, "profile")} />
 
       <Route path="/cases" element={<Navigate to="/csh/cases" replace />} />
       <Route path="/cases/:reference" element={<LegacyCaseRedirect />} />

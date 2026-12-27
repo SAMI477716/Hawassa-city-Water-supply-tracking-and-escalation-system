@@ -3,6 +3,15 @@
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <meta name="theme-color" content="#05394f" /><meta name="description" content="Hawassa Water staff case management workspace." />
         <title>Hawassa Water | Staff workspace</title>
+        <script>
+          try {
+            var theme = localStorage.getItem("hawassa-staff-theme");
+            if (theme === "dark" || theme === "light") {
+              document.documentElement.dataset.theme = theme;
+              document.documentElement.style.colorScheme = theme;
+            }
+          } catch (e) {}
+        </script>
     </head>
     <body>
         <div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

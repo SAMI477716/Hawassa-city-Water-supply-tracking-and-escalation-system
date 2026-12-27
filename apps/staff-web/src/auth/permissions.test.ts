@@ -24,5 +24,6 @@ describe("staff permissions", () => {
   it("uses lucide icon names instead of unicode glyphs", () => {
     expect(navItems("system_admin").every((item) => /^[a-z]+$/.test(item.icon))).toBe(true);
     expect(navItems("customer_service_head").map((item) => item.icon)).toContain("dashboard");
+    expect(navItems("surveyor").some((item) => item.label === "Settings")).toBe(true);
   });
 });

@@ -140,6 +140,7 @@ export function navItems(role?: string | null) {
     { to: `${prefix}/audit`, label: "Audit", icon: "audit", permission: "admin.audit" },
     { to: `${prefix}/notifications`, label: "Notifications", icon: "bell", permission: "notifications" },
     { to: `${prefix}/profile`, label: "Profile", icon: "profile", permission: "profile" },
+    { to: `${prefix}/settings`, label: "Settings", icon: "settings", permission: "profile" },
   ];
   return items.filter((item) => hasPermission(role, item.permission));
 }
