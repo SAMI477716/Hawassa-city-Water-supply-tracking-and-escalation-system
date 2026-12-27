@@ -8,7 +8,7 @@ export function Brand() {
         <Droplets size={18} strokeWidth={2} />
       </span>
       <span>
-        HAWASSA WATER<small>Service request tracking system</small>
+        HAWASSA WATER<small>Water supply & sewerage services</small>
       </span>
     </Link>
   );

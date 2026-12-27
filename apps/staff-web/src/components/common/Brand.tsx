@@ -7,7 +7,7 @@ export function Brand() {
         <NavIcon name="drop" size={18} />
       </span>
       <strong>
-        HAWASSA<small>WATER SERVICE</small>
+        HAWASSA WATER<small>Staff</small>
       </strong>
     </div>
   );

@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { SignIn } from "@clerk/react";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
+import { clerkAppearance } from "@/auth/clerkAppearance";
 
 export function LoginPage() {
   const { setSignedIn, isClerkEnabled } = useStaff();
@@ -23,8 +24,8 @@ export function LoginPage() {
         <p className="login-kicker">Hawassa Water · Staff portal</p>
         <h1>Every Request Matters. Every Update Counts.</h1>
         <p>
-          Track service requests, follow progress, and escalate unresolved cases
-          through a transparent service process.
+          Track service requests, monitor progress, and ensure unresolved cases
+          receive the attention they deserve.
         </p>
         <p className="login-alt">Submit. Track. Follow Up. Stay Informed.</p>
       </div>
@@ -39,6 +40,7 @@ export function LoginPage() {
             routing="path"
             path="/sign-in"
             fallbackRedirectUrl="/dashboard"
+            appearance={clerkAppearance}
           />
         </div>
       ) : (

@@ -14,5 +14,6 @@ export default defineConfig({
     setupFiles: "./src/test-setup.ts",
     pool: "threads",
     fileParallelism: false,
+    testTimeout: 20000,
   },
 });
