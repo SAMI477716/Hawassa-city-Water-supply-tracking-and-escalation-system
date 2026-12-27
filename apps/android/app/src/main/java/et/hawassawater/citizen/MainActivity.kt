@@ -57,24 +57,30 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(user?.id) { store.bootstrap() }
     when {
         store.loading && store.cases.isEmpty() && !store.needsOnboarding && store.error == null -> SplashScreen()
-        store.needsOnboarding -> OnboardingScreen(store.profile.name, store.error) { name ->
-            scope.launch { runCatching { store.completeOnboarding(name) } }
+        store.needsOnboarding -> CompositionLocalProvider(LocalCopy provides copyFor(store.locale)) {
+            OnboardingScreen(store.profile.name, store.error) { name ->
+                scope.launch { runCatching { store.completeOnboarding(name) } }
+            }
         }
-        store.error != null && store.cases.isEmpty() && store.notices.isEmpty() -> Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
-            PageHeading("Couldn't load your requests", store.error ?: "Check your connection and try again.")
-            Spacer(Modifier.height(24.dp))
-            PrimaryAction("Try Again", { scope.launch { store.bootstrap() } })
+        store.error != null && store.cases.isEmpty() && store.notices.isEmpty() -> {
+            val copy = copyFor(store.locale)
+            Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
+                PageHeading(copy.couldntLoad, store.error ?: copy.couldntLoad)
+                Spacer(Modifier.height(24.dp))
+                PrimaryAction(copy.tryAgain, { scope.launch { store.bootstrap() } })
+            }
         }
         else -> key(user?.id) { CitizenApp(store) }
     }
 }
 
 @Composable private fun OnboardingScreen(suggestedName: String, error: String?, onSubmit: (String) -> Unit) {
+    val copy = LocalCopy.current
     var name by rememberSaveable { mutableStateOf(suggestedName) }
     Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        PageHeading("Finish your citizen account", "Your Hawassa Water household will be linked to this sign-in.")
-        Field("Full Name *", name, { name = it }, "Enter your full name")
+        PageHeading(copy.onboardTitle, copy.onboardSub)
+        Field(copy.fullName, name, { name = it }, copy.namePlaceholder)
         if (error != null) InfoNote(error, error = true)
-        PrimaryAction("Continue", { if (name.trim().length >= 2) onSubmit(name) }, enabled = name.trim().length >= 2)
+        PrimaryAction(copy.continueBtn, { if (name.trim().length >= 2) onSubmit(name) }, enabled = name.trim().length >= 2)
     }
 }

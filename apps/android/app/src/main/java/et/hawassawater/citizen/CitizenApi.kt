@@ -1,5 +1,6 @@
 package et.hawassawater.citizen
 
+import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -47,6 +48,7 @@ internal object CitizenApi {
         description: String,
         linked: String,
         properties: List<LinkedProperty>,
+        attachmentIds: List<String> = emptyList(),
     ): WaterCase {
         val body = JSONObject()
             .put("kind", if (kind == CaseKind.Complaint) "complaint" else "service_request")
@@ -55,11 +57,63 @@ internal object CitizenApi {
             .put("description", description.trim())
             .put("details", JSONObject())
             .put("relatedRequestReference", linked.ifBlank { JSONObject.NULL })
+            .put("attachmentIds", JSONArray().apply { attachmentIds.forEach { put(it) } })
         val created = ApiClient.jsonObject(
             ApiClient.request("/cases", "POST", token, body, UUID.randomUUID().toString()),
         )
         return mapCase(created, properties.associate { it.id to it.label }, description.trim())
     }
+
+    suspend fun uploadAttachment(token: String, fileName: String, contentType: String, bytes: ByteArray): String {
+        val raw = ApiClient.upload("/attachments", token, fileName, contentType, bytes)
+        return ApiClient.jsonObject(raw).getString("id")
+    }
+
+    suspend fun updateLocale(token: String, locale: String) {
+        ApiClient.request("/me/preferences", "PATCH", token, JSONObject().put("locale", locale))
+    }
+
+    suspend fun branches(token: String): List<ServiceBranch> {
+        val array = ApiClient.jsonArray(ApiClient.request("/catalog/branches", token = token))
+        return (0 until array.length()).map { index ->
+            array.getJSONObject(index).let {
+                ServiceBranch(it.getString("id"), it.optString("code"), it.optString("name"))
+            }
+        }
+    }
+
+    suspend fun propertyClaims(token: String): List<PropertyClaim> {
+        val array = ApiClient.jsonArray(ApiClient.request("/property-claims", token = token))
+        return (0 until array.length()).map { index -> mapClaim(array.getJSONObject(index)) }
+    }
+
+    suspend fun submitPropertyClaim(
+        token: String,
+        label: String,
+        address: String,
+        branchId: String,
+        customer: String,
+        note: String,
+    ): PropertyClaim {
+        val body = JSONObject()
+            .put("label", label.trim())
+            .put("address", address.trim())
+            .put("branchId", branchId)
+            .put("waterCustomerNumber", customer.trim().ifBlank { JSONObject.NULL })
+            .put("note", note.trim().ifBlank { JSONObject.NULL })
+        return mapClaim(ApiClient.jsonObject(ApiClient.request("/property-claims", "POST", token, body)))
+    }
+
+    private fun mapClaim(dto: JSONObject) = PropertyClaim(
+        id = dto.getString("id"),
+        reference = dto.getString("reference"),
+        label = dto.optString("label"),
+        address = dto.optString("address"),
+        branchName = dto.optString("branchName"),
+        waterCustomerNumber = dto.optString("waterCustomerNumber"),
+        status = dto.optString("status", "pending"),
+        decisionNote = dto.optString("decisionNote"),
+    )
 
     suspend fun followUp(token: String, reference: String, reason: String, message: String) {
         ApiClient.request(

@@ -130,7 +130,8 @@ internal val WaterShape = RoundedCornerShape(14.dp)
     }
 }
 @Composable internal fun StatusBadge(status: CaseStatus) {
+    val copy = LocalCopy.current
     val fg = when (status) { CaseStatus.Review -> Color(0xFF9E6D20); CaseStatus.NeedsInformation -> WaterDanger; CaseStatus.Completed -> WaterTeal }
     val bg = when (status) { CaseStatus.Review -> Color(0xFFFFF1D9); CaseStatus.NeedsInformation -> Color(0xFFFFE9E8); CaseStatus.Completed -> WaterPale }
-    Text(status.label, Modifier.background(bg, RoundedCornerShape(5.dp)).padding(horizontal = 7.dp, vertical = 4.dp), color = fg, style = MaterialTheme.typography.labelSmall)
+    Text(copy.status(status), Modifier.background(bg, RoundedCornerShape(5.dp)).padding(horizontal = 7.dp, vertical = 4.dp), color = fg, style = MaterialTheme.typography.labelSmall)
 }

@@ -28,6 +28,18 @@ data class WaterCase(
 
 data class WaterNotice(val id: String, val title: String, val body: String, val reference: String, val date: String, val read: Boolean = false)
 data class ContactProfile(val name: String = "Citizen", val email: String = "", val phone: String = "", val location: String = "")
+data class ServiceBranch(val id: String, val code: String, val name: String)
+data class PropertyClaim(
+    val id: String,
+    val reference: String,
+    val label: String,
+    val address: String,
+    val branchName: String = "",
+    val waterCustomerNumber: String = "",
+    val status: String = "pending",
+    val decisionNote: String = "",
+)
+data class PickedAttachment(val name: String, val uri: String, val contentType: String)
 
 val serviceNames = listOf(
     "New Water Connection",
@@ -55,8 +67,16 @@ fun newReference(kind: CaseKind): String = "HW-${if (kind == CaseKind.Complaint)
 object CaseRules {
     fun validDescription(value: String) = value.trim().length >= 10
     fun validService(location: String, description: String) = location.isNotBlank() && validDescription(description)
-    fun filter(cases: List<WaterCase>, query: String, kind: CaseKind?): List<WaterCase> = cases.filter {
-        (kind == null || it.kind == kind) && (it.reference.contains(query.trim(), true) || it.category.contains(query.trim(), true))
+    fun validClaim(label: String, address: String, branchId: String) =
+        label.trim().length in 2..100 && address.trim().length in 8..500 && branchId.isNotBlank()
+    fun filter(cases: List<WaterCase>, query: String, kind: CaseKind?, localizedCategory: (String) -> String = { it }): List<WaterCase> = cases.filter {
+        val q = query.trim()
+        (kind == null || it.kind == kind) && (
+            q.isEmpty() ||
+                it.reference.contains(q, true) ||
+                it.category.contains(q, true) ||
+                localizedCategory(it.category).contains(q, true)
+            )
     }
     fun canFollowUp(case: WaterCase) = case.status != CaseStatus.Completed && (case.overdue || case.apiStatus.isNotBlank())
     fun canEscalate(case: WaterCase) = canFollowUp(case) && !case.escalated

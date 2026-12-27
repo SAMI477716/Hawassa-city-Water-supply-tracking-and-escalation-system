@@ -1,11 +1,15 @@
 package et.hawassawater.citizen
 
+import android.content.Context
 import android.content.SharedPreferences
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.clerk.api.Clerk
 import com.clerk.api.network.serialization.ClerkResult
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -22,6 +26,10 @@ class CitizenStore(
     var profile by mutableStateOf(readProfile() ?: initialProfile)
         private set
     var properties by mutableStateOf<List<LinkedProperty>>(emptyList())
+        private set
+    var branches by mutableStateOf<List<ServiceBranch>>(emptyList())
+        private set
+    var claims by mutableStateOf<List<PropertyClaim>>(emptyList())
         private set
     var loading by mutableStateOf(liveApi)
         private set
@@ -42,6 +50,7 @@ class CitizenStore(
                 val me = CitizenApi.me(token)
                 if (me.optString("kind") == "staff") throw ApiException(403, "citizen_required", "This Clerk account is a staff login. Use a citizen account in the Android app.")
                 profile = profile.copy(name = me.optString("displayName").ifBlank { profile.name })
+                me.optString("preferredLocale").takeIf { it in setOf("en", "am", "sid") }?.let { chooseLocale(it) }
                 needsOnboarding = false
                 refresh(token)
             } catch (cause: ApiException) {
@@ -58,9 +67,14 @@ class CitizenStore(
         }
     }
 
-    fun setLocale(value: String) {
+    fun chooseLocale(value: String) {
         locale = value
         preferences?.edit()?.putString("locale", value)?.apply()
+    }
+
+    suspend fun persistLocale() {
+        if (!liveApi || needsOnboarding) return
+        runCatching { CitizenApi.updateLocale(sessionToken(), locale) }
     }
 
     suspend fun completeOnboarding(displayName: String) {
@@ -87,6 +101,36 @@ class CitizenStore(
         val openEscalations = runCatching { CitizenApi.openEscalations(token) }.getOrDefault(emptySet())
         cases = loaded.map { it.copy(escalated = it.reference in openEscalations) }
         notices = CitizenApi.notifications(token, cases)
+        runCatching { loadClaims(token) }
+    }
+
+    suspend fun loadClaims(existingToken: String? = null) {
+        if (!liveApi) return
+        val token = existingToken ?: sessionToken()
+        branches = CitizenApi.branches(token)
+        claims = CitizenApi.propertyClaims(token)
+    }
+
+    suspend fun submitClaim(label: String, address: String, branchId: String, customer: String, note: String): PropertyClaim {
+        require(CaseRules.validClaim(label, address, branchId)) { "Check the property-claim fields." }
+        val row = CitizenApi.submitPropertyClaim(sessionToken(), label, address, branchId, customer, note)
+        loadClaims()
+        return claims.firstOrNull { it.id == row.id } ?: row
+    }
+
+    suspend fun uploadEvidence(context: Context, uri: Uri, fileName: String, contentType: String): String {
+        val bytes = withContext(Dispatchers.IO) {
+            context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: throw ApiException(400, "file_required", "Couldn't open this file. Please choose another.")
+        }
+        require(bytes.isNotEmpty()) { "The selected file is empty." }
+        require(bytes.size <= 5 * 1024 * 1024) { "File too large. Choose a file smaller than 5 MB." }
+        return CitizenApi.uploadAttachment(
+            sessionToken(),
+            fileName.ifBlank { "evidence" },
+            contentType.ifBlank { "application/octet-stream" },
+            bytes,
+        )
     }
 
     suspend fun loadDetail(reference: String) {
@@ -107,10 +151,17 @@ class CitizenStore(
         return row
     }
 
-    suspend fun submitLive(category: String, kind: CaseKind, propertyId: String, description: String, linked: String): WaterCase {
+    suspend fun submitLive(
+        category: String,
+        kind: CaseKind,
+        propertyId: String,
+        description: String,
+        linked: String,
+        attachmentIds: List<String> = emptyList(),
+    ): WaterCase {
         require(description.trim().length >= 12) { "Describe what you need in at least 12 characters." }
         require(propertyId.isNotBlank()) { "A linked household property is required before submitting." }
-        val row = CitizenApi.submitCase(sessionToken(), kind, category, propertyId, description, linked, properties)
+        val row = CitizenApi.submitCase(sessionToken(), kind, category, propertyId, description, linked, properties, attachmentIds)
         refresh()
         return cases.firstOrNull { it.reference == row.reference } ?: row
     }

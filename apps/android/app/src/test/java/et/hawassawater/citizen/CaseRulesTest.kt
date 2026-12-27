@@ -34,6 +34,18 @@ class CaseRulesTest {
     @Test(expected = IllegalArgumentException::class) fun informationCannotBeAddedToCompletedCase() {
         CaseRules.provideInformation(sampleCases().last(), "Extra information for this case")
     }
+    @Test fun propertyClaimRequiresLabelAddressAndBranch() {
+        assertFalse(CaseRules.validClaim("A", "Kebele 05 near school", "branch-1"))
+        assertFalse(CaseRules.validClaim("Home", "Short", "branch-1"))
+        assertFalse(CaseRules.validClaim("Home", "Kebele 05 near school", " "))
+        assertTrue(CaseRules.validClaim("Family shop", "Kebele 05, near Tabor school", "branch-1"))
+    }
+
+    @Test fun searchAlsoMatchesLocalizedCategoryNames() {
+        val rows = sampleCases()
+        assertEquals(1, CaseRules.filter(rows, "አዲስ የውሃ ግንኙነት", CaseKind.Service) { copyFor("am").category(it) }.size)
+    }
+
     @Test fun referencesAreUniqueAcrossRapidSubmissions() {
         val values = (1..1000).map { newReference(CaseKind.Complaint) }
         assertEquals(1000, values.toSet().size)
