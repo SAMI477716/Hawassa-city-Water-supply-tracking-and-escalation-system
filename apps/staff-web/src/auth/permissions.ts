@@ -27,8 +27,10 @@ export type StaffPermission =
   | "reports"
   | "admin.accounts"
   | "admin.branches"
+  | "admin.categories"
   | "admin.delay_rules"
   | "admin.audit"
+  | "claims.review"
   | "notifications"
   | "profile";
 
@@ -47,6 +49,7 @@ export const ROLE_PERMISSIONS: Record<string, StaffPermission[]> = {
     "cases.view",
     "cases.review",
     "cases.walkin",
+    "claims.review",
     "escalations.first",
     "notifications",
     "profile",
@@ -77,6 +80,7 @@ export const ROLE_PERMISSIONS: Record<string, StaffPermission[]> = {
   branch_manager: [
     "dashboard",
     "cases.monitor",
+    "claims.review",
     "escalations.final",
     "reports",
     "notifications",
@@ -86,6 +90,7 @@ export const ROLE_PERMISSIONS: Record<string, StaffPermission[]> = {
     "dashboard",
     "admin.accounts",
     "admin.branches",
+    "admin.categories",
     "admin.delay_rules",
     "admin.audit",
     "profile",
@@ -123,6 +128,7 @@ export function navItems(role?: string | null) {
     { to: `${prefix}/dashboard`, label: "Dashboard", icon: "dashboard", permission: "dashboard" },
     { to: `${prefix}/cases`, label: "Service requests", icon: "cases", permission: "cases.view" },
     { to: `${prefix}/walk-ins/new`, label: "Walk-in entry", icon: "walkin", permission: "cases.walkin" },
+    { to: `${prefix}/property-claims`, label: "Property claims", icon: "home", permission: "claims.review" },
     { to: `${prefix}/escalations`, label: "Escalations", icon: "flag", permission: "escalations.first" },
     { to: `${prefix}/queue`, label: "Technical queue", icon: "queue", permission: "technical.queue" },
     { to: `${prefix}/assign`, label: "Task assignment", icon: "assign", permission: "technical.assign" },
@@ -136,6 +142,7 @@ export function navItems(role?: string | null) {
     { to: `${prefix}/reports`, label: "Reports", icon: "audit", permission: "reports" },
     { to: `${prefix}/accounts`, label: "Staff accounts", icon: "users", permission: "admin.accounts" },
     { to: `${prefix}/branches`, label: "Branches", icon: "branches", permission: "admin.branches" },
+    { to: `${prefix}/categories`, label: "Service categories", icon: "drop", permission: "admin.categories" },
     { to: `${prefix}/delay-rules`, label: "Delay rules", icon: "rules", permission: "admin.delay_rules" },
     { to: `${prefix}/audit`, label: "Audit", icon: "audit", permission: "admin.audit" },
     { to: `${prefix}/notifications`, label: "Notifications", icon: "bell", permission: "notifications" },

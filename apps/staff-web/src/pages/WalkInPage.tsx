@@ -1,12 +1,13 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { categories } from "@hawassa/demo-data";
+import { categories as demoCategories } from "@hawassa/demo-data";
 import { useStaff } from "@/context/StaffContext";
 import { rolePrefix } from "@/auth/permissions";
 import { PageTitle } from "@/components/common/PageTitle";
+import { listCatalogCategories } from "@/services/staffApi";
 
 export function WalkInPage() {
-  const { state, createWalkIn, staffAccount } = useStaff();
+  const { state, createWalkIn, staffAccount, isLiveApiMode, getAuthToken } = useStaff();
   const navigate = useNavigate();
   const [kind, setKind] = useState<"service_request" | "complaint">(
     "service_request",
@@ -16,12 +17,44 @@ export function WalkInPage() {
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [catalog, setCatalog] = useState(demoCategories);
 
   useEffect(() => {
     if (!propertyId && state.properties[0]?.id) {
       setProperty(state.properties[0].id);
     }
   }, [propertyId, state.properties]);
+
+  useEffect(() => {
+    if (!isLiveApiMode) {
+      setCatalog(demoCategories);
+      return;
+    }
+    void (async () => {
+      try {
+        const token = await getAuthToken();
+        const rows = await listCatalogCategories(token);
+        setCatalog(
+          rows
+            .filter((row) => row.isActive)
+            .map((row) => ({
+              code: row.code,
+              kind: row.kind,
+              domain: row.domain === "sewerage" ? "sewerage" : "water",
+              icon: row.icon,
+              name: row.name,
+              description: row.description,
+              defaultTaskKind:
+                row.defaultTaskKind === "plumbing" || row.defaultTaskKind === "survey"
+                  ? row.defaultTaskKind
+                  : undefined,
+            })),
+        );
+      } catch {
+        setCatalog(demoCategories);
+      }
+    })();
+  }, [isLiveApiMode, getAuthToken]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -46,7 +79,14 @@ export function WalkInPage() {
     }
   };
 
-  const options = categories.filter((item) => item.kind === kind);
+  const options = catalog.filter((item) => item.kind === kind);
+
+  useEffect(() => {
+    const next = catalog.filter((item) => item.kind === kind);
+    if (next.length && !next.some((item) => item.code === categoryCode)) {
+      setCategory(next[0].code);
+    }
+  }, [catalog, kind, categoryCode]);
 
   return (
     <>
@@ -65,7 +105,9 @@ export function WalkInPage() {
               onChange={(e) => {
                 const value = e.target.value as typeof kind;
                 setKind(value);
-                setCategory(categories.find((x) => x.kind === value)!.code);
+                setCategory(
+                  catalog.find((x) => x.kind === value)?.code ?? "new_connection",
+                );
               }}
             >
               <option value="service_request">Service request</option>

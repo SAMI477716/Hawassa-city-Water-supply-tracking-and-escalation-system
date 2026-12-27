@@ -75,6 +75,8 @@ export type AppContextValue = {
       categoryCode: string;
       propertyId: string;
       description: string;
+      relatedRequestReference?: string;
+      attachmentIds?: string[];
     },
     idempotencyKey: string,
   ) => Promise<string>;

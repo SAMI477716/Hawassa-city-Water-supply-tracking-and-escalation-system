@@ -29,12 +29,23 @@ data class WaterCase(
 data class WaterNotice(val id: String, val title: String, val body: String, val reference: String, val date: String, val read: Boolean = false)
 data class ContactProfile(val name: String = "Citizen", val email: String = "", val phone: String = "", val location: String = "")
 
-val serviceNames = listOf("New Water Connection", "Water-Meter Inspection", "Water-Meter Replacement", "Water Reconnection")
+val serviceNames = listOf(
+    "New Water Connection",
+    "Water-Meter Inspection",
+    "Water-Meter Replacement",
+    "Water Reconnection",
+    "New Sewerage Connection",
+    "Sewerage Blockage / Overflow",
+    "Sewerage Line Inspection",
+)
 val serviceDescriptions = listOf(
     "Apply for a new water connection for your home or property.",
     "Request a check for an inaccurate or faulty water meter.",
     "Replace a damaged or nonworking water meter.",
     "Restore a previously disconnected water supply.",
+    "Connect a property to the sewerage network.",
+    "Report a blocked or overflowing sewerage line.",
+    "Request an inspection of a sewerage line.",
 )
 val complaintCategories = listOf("Service Delay", "Unusual Meter Reading", "Payment Discrepancy", "Other Service-Related Complaint")
 

@@ -5,6 +5,7 @@ import { PageTitle } from "@/components/common/PageTitle";
 import { PanelTitle } from "@/components/common/PanelTitle";
 import { Status } from "@/components/common/Status";
 import { CaseTable } from "@/components/common/CaseTable";
+import { categories } from "@hawassa/demo-data";
 import { categoryNameFor, formatDate } from "@/utils/format";
 import { rolePrefix } from "@/auth/permissions";
 import {
@@ -43,7 +44,10 @@ export function AssignTaskPage() {
   const prefix = rolePrefix(staffAccount?.roleCode);
   const navigate = useNavigate();
   const [reference, setReference] = useState(state.cases[0]?.reference ?? "");
-  const [kind, setKind] = useState<"survey" | "plumbing">("survey");
+  const [kind, setKind] = useState<"survey" | "plumbing">(() => {
+    const first = state.cases[0]?.categoryCode;
+    return categories.find((item) => item.code === first)?.defaultTaskKind ?? "survey";
+  });
   const [assigneeId, setAssigneeId] = useState("");
   const [instructions, setInstructions] = useState("");
   const [people, setPeople] = useState<StaffDirectoryPerson[]>([]);
@@ -104,7 +108,17 @@ export function AssignTaskPage() {
         {error && <div className="error">{error}</div>}
         <label>
           Case
-          <select value={reference} onChange={(e) => setReference(e.target.value)} required>
+          <select
+            value={reference}
+            onChange={(e) => {
+              const next = e.target.value;
+              setReference(next);
+              const code = eligible.find((item) => item.reference === next)?.categoryCode;
+              const hinted = categories.find((item) => item.code === code)?.defaultTaskKind;
+              if (hinted) setKind(hinted);
+            }}
+            required
+          >
             {eligible.map((item) => (
               <option key={item.id} value={item.reference}>
                 {item.reference} · {categoryNameFor(item.categoryCode)}

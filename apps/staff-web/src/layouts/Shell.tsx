@@ -9,9 +9,11 @@ import {
   navItems,
   rolePrefix,
 } from "@/auth/permissions";
+import { useStaffLocale } from "@/i18n/LocaleProvider";
 
 export function Shell({ children }: { children: ReactNode }) {
   const { state, staffAccount, isClerkEnabled, signOutUser } = useStaff();
+  const { label } = useStaffLocale();
   const unread = state.notifications.filter((item) => !item.read).length;
   const displayName = staffAccount?.displayName ?? "Bekele Tesfaye";
   const roleCode = staffAccount?.roleCode ?? "customer_service_head";
@@ -33,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
           {navItems(roleCode).map((item) => (
             <NavLink key={`${item.permission}-${item.to}`} to={item.to}>
               <NavIcon name={item.icon} />
-              <span>{item.label}</span>
+              <span>{label(item.label)}</span>
             </NavLink>
           ))}
         </nav>

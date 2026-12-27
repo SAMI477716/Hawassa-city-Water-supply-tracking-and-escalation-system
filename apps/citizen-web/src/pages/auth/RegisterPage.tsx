@@ -18,6 +18,9 @@ export function RegisterPage() {
             fallbackRedirectUrl="/home"
             appearance={clerkAppearance}
           />
+          <p className="form-foot">
+            Or <Link to="/register/phone">register with Telegram code</Link>
+          </p>
         </div>
       ) : (
         <form className="auth-form">

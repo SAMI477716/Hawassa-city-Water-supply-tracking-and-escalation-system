@@ -17,6 +17,11 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
     public DbSet<TechnicalTask> TechnicalTasks => Set<TechnicalTask>();
     public DbSet<DelayRule> DelayRules => Set<DelayRule>();
+    public DbSet<ServiceCategory> ServiceCategories => Set<ServiceCategory>();
+    public DbSet<PropertyClaim> PropertyClaims => Set<PropertyClaim>();
+    public DbSet<Attachment> Attachments => Set<Attachment>();
+    public DbSet<TelegramChallenge> TelegramChallenges => Set<TelegramChallenge>();
+    public DbSet<RetentionRun> RetentionRuns => Set<RetentionRun>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -30,6 +35,8 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
             entity.ToTable("Accounts"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever(); entity.HasIndex(x => x.ClerkSubject).IsUnique();
             entity.Property(x => x.ClerkSubject).HasMaxLength(200); entity.Property(x => x.DisplayName).HasMaxLength(160);
             entity.Property(x => x.PreferredLocale).HasMaxLength(8); entity.Property(x => x.RoleCode).HasMaxLength(60);
+            entity.Property(x => x.PhoneE164).HasMaxLength(20);
+            entity.HasIndex(x => x.PhoneE164).IsUnique().HasFilter("[PhoneE164] IS NOT NULL");
             entity.HasOne<Branch>().WithMany().HasForeignKey(x => x.BranchId).OnDelete(DeleteBehavior.Restrict);
         });
         model.Entity<Household>(entity =>
@@ -110,6 +117,49 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
             entity.HasOne<Branch>().WithMany().HasForeignKey(x => x.BranchId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne<Account>().WithMany().HasForeignKey(x => x.CreatedById).OnDelete(DeleteBehavior.Restrict);
         });
+        model.Entity<ServiceCategory>(entity =>
+        {
+            entity.ToTable("ServiceCategories"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => x.Code).IsUnique();
+            entity.Property(x => x.Code).HasMaxLength(80); entity.Property(x => x.Domain).HasMaxLength(20);
+            entity.Property(x => x.DefaultTaskKind).HasMaxLength(20); entity.Property(x => x.Icon).HasMaxLength(40);
+            entity.Property(x => x.NameEn).HasMaxLength(200); entity.Property(x => x.NameAm).HasMaxLength(200); entity.Property(x => x.NameSid).HasMaxLength(200);
+            entity.Property(x => x.DescriptionEn).HasMaxLength(500); entity.Property(x => x.DescriptionAm).HasMaxLength(500); entity.Property(x => x.DescriptionSid).HasMaxLength(500);
+        });
+        model.Entity<PropertyClaim>(entity =>
+        {
+            entity.ToTable("PropertyClaims"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => x.Reference).IsUnique();
+            entity.HasIndex(x => new { x.BranchId, x.Status });
+            entity.Property(x => x.Reference).HasMaxLength(32); entity.Property(x => x.Label).HasMaxLength(100);
+            entity.Property(x => x.Address).HasMaxLength(500); entity.Property(x => x.WaterCustomerNumber).HasMaxLength(80);
+            entity.Property(x => x.Note).HasMaxLength(2000); entity.Property(x => x.DecisionNote).HasMaxLength(2000);
+            entity.HasOne<Household>().WithMany().HasForeignKey(x => x.HouseholdId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.RequestedByAccountId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Branch>().WithMany().HasForeignKey(x => x.BranchId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.ReviewerId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<Property>().WithMany().HasForeignKey(x => x.ResultingPropertyId).OnDelete(DeleteBehavior.Restrict);
+        });
+        model.Entity<Attachment>(entity =>
+        {
+            entity.ToTable("Attachments"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => new { x.UploaderAccountId, x.ConsumedAt });
+            entity.Property(x => x.FileName).HasMaxLength(200); entity.Property(x => x.ContentType).HasMaxLength(100);
+            entity.Property(x => x.StorageKey).HasMaxLength(260);
+            entity.HasOne<Account>().WithMany().HasForeignKey(x => x.UploaderAccountId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne<ServiceCase>().WithMany().HasForeignKey(x => x.CaseId).OnDelete(DeleteBehavior.SetNull);
+        });
+        model.Entity<TelegramChallenge>(entity =>
+        {
+            entity.ToTable("TelegramChallenges"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.HasIndex(x => new { x.PhoneE164, x.CreatedAt });
+            entity.Property(x => x.PhoneE164).HasMaxLength(20); entity.Property(x => x.CodeHash).HasMaxLength(64);
+        });
+        model.Entity<RetentionRun>(entity =>
+        {
+            entity.ToTable("RetentionRuns"); entity.HasKey(x => x.Id); entity.Property(x => x.Id).ValueGeneratedNever();
+            entity.Property(x => x.Status).HasMaxLength(20);
+        });
 
         Seed(model);
     }
@@ -133,6 +183,7 @@ public sealed class HawassaDbContext(DbContextOptions<HawassaDbContext> options)
         model.Entity<Property>().HasData(
             new { Id = DemoIds.PrimaryHome, HouseholdId = DemoIds.Household, BranchId = DemoIds.DatoOdahe, Label = "Primary home", Address = "Dato Odahe, Tabor sub-city", WaterCustomerNumber = "DO-10482" },
             new { Id = DemoIds.FamilyShop, HouseholdId = DemoIds.Household, BranchId = DemoIds.DatoOdahe, Label = "Family shop", Address = "Piazza Road, Dato Odahe", WaterCustomerNumber = "DO-22109" });
+        model.Entity<ServiceCategory>().HasData(CategorySeed.Rows());
     }
 }
 

@@ -48,12 +48,12 @@ internal static class StaffAccess
 
     public static string[] PermissionsFor(string? role) => role switch
     {
-        StaffRoles.CustomerServiceHead => ["dashboard", "cases.view", "cases.review", "cases.walkin", "escalations.first", "notifications", "profile"],
+        StaffRoles.CustomerServiceHead => ["dashboard", "cases.view", "cases.review", "cases.walkin", "claims.review", "escalations.first", "notifications", "profile"],
         StaffRoles.TechnicalServiceHead => ["dashboard", "technical.queue", "technical.assign", "technical.monitor", "technical.verify", "notifications", "profile"],
         StaffRoles.Surveyor => ["dashboard", "tasks.survey", "tasks.history", "notifications", "profile"],
         StaffRoles.Plumber => ["dashboard", "tasks.plumbing", "tasks.history", "notifications", "profile"],
-        StaffRoles.BranchManager => ["dashboard", "cases.monitor", "escalations.final", "reports", "notifications", "profile"],
-        StaffRoles.SystemAdmin => ["dashboard", "admin.accounts", "admin.branches", "admin.delay_rules", "admin.audit", "profile"],
+        StaffRoles.BranchManager => ["dashboard", "cases.monitor", "claims.review", "escalations.final", "reports", "notifications", "profile"],
+        StaffRoles.SystemAdmin => ["dashboard", "admin.accounts", "admin.branches", "admin.categories", "admin.delay_rules", "admin.audit", "profile"],
         _ => ["profile"]
     };
 }

@@ -7,6 +7,9 @@ import {
   Receipt,
   RefreshCw,
   Clock,
+  Search,
+  TriangleAlert,
+  Waves,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -17,6 +20,9 @@ const ICONS: Record<string, LucideIcon> = {
   clock: Clock,
   receipt: Receipt,
   message: MessageSquare,
+  pipe: Waves,
+  alert: TriangleAlert,
+  search: Search,
 };
 
 export function Icon({ name }: { name: string }) {

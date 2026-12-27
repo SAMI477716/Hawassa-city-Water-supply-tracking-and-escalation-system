@@ -102,7 +102,11 @@ export async function getStaffCaseDetail(
     visibility: entry.visibility,
     type: entry.type,
   }));
-  return mapCase(detail.case, propMap, detail.description, timeline);
+  return {
+    ...mapCase(detail.case, propMap, detail.description, timeline),
+    relatedRequestReference: detail.relatedRequestReference ?? undefined,
+    attachments: detail.attachments,
+  };
 }
 
 export async function performStaffCaseAction(
@@ -371,6 +375,103 @@ export function createDelayRule(
 
 export function listAuditEvents(token: string) {
   return apiRequest<AuditRow[]>("/staff/admin/audit", { token });
+}
+
+export type StaffCategory = {
+  id: string;
+  code: string;
+  kind: "service_request" | "complaint";
+  domain: string;
+  defaultTaskKind?: string | null;
+  icon: string;
+  isActive: boolean;
+  sortOrder: number;
+  name: { en: string; am: string; sid: string };
+  description: { en: string; am: string; sid: string };
+};
+
+export function listCatalogCategories(token?: string | null) {
+  return apiRequest<StaffCategory[]>("/catalog/categories", { token });
+}
+
+export function listAdminCategories(token: string) {
+  return apiRequest<StaffCategory[]>("/staff/admin/categories", { token });
+}
+
+export function createAdminCategory(token: string, body: Record<string, unknown>) {
+  return apiRequest<StaffCategory>("/staff/admin/categories", {
+    method: "POST",
+    token,
+    body,
+  });
+}
+
+export function updateAdminCategory(
+  token: string,
+  id: string,
+  body: Record<string, unknown>,
+) {
+  return apiRequest<StaffCategory>(
+    `/staff/admin/categories/${encodeURIComponent(id)}`,
+    { method: "PATCH", token, body },
+  );
+}
+
+export type StaffPropertyClaim = {
+  id: string;
+  reference: string;
+  label: string;
+  address: string;
+  branchName?: string;
+  waterCustomerNumber?: string | null;
+  status: "pending" | "approved" | "rejected";
+  decisionNote?: string | null;
+  createdAt: string;
+};
+
+export function listStaffPropertyClaims(token: string) {
+  return apiRequest<StaffPropertyClaim[]>("/staff/property-claims", { token });
+}
+
+export function decideStaffPropertyClaim(
+  token: string,
+  id: string,
+  body: { action: "approve" | "reject"; note?: string },
+) {
+  return apiRequest<StaffPropertyClaim>(
+    `/staff/property-claims/${encodeURIComponent(id)}/decision`,
+    { method: "POST", token, body },
+  );
+}
+
+export function getRetentionStatus(token: string) {
+  return apiRequest<{
+    last: {
+      id: string;
+      startedAt: string;
+      finishedAt?: string | null;
+      casesPurged: number;
+      attachmentsPurged: number;
+      status: string;
+    } | null;
+  }>("/staff/admin/retention", { token });
+}
+
+export function runRetentionJob(token: string) {
+  return apiRequest<{
+    id: string;
+    casesPurged: number;
+    attachmentsPurged: number;
+    status: string;
+  }>("/staff/admin/retention/run", { method: "POST", token });
+}
+
+export function updateStaffLocale(token: string, locale: string) {
+  return apiRequest<{ preferredLocale: string }>("/me/preferences", {
+    method: "PATCH",
+    token,
+    body: { locale },
+  });
 }
 
 export async function downloadStaffCasesCsv(token: string): Promise<string> {

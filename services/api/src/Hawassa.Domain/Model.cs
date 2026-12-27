@@ -7,6 +7,7 @@ public enum Visibility { Citizen, Staff }
 public enum EscalationStatus { PendingReview, UnderReview, Referred, Resolved }
 public enum TaskKind { Survey, Plumbing }
 public enum TechnicalTaskStatus { Assigned, Accepted, InProgress, Completed, Returned, Verified }
+public enum PropertyClaimStatus { Pending, Approved, Rejected }
 
 public sealed class Branch
 {
@@ -26,6 +27,7 @@ public sealed class Account
     public string PreferredLocale { get; set; } = "en";
     public Guid? BranchId { get; set; }
     public string? RoleCode { get; set; }
+    public string? PhoneE164 { get; set; }
 }
 
 public sealed class Household
@@ -205,7 +207,90 @@ public sealed class DelayRule
     public bool IsCurrent { get; set; } = true;
 }
 
+public sealed class ServiceCategory
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string Code { get; set; }
+    public required CaseKind Kind { get; set; }
+    public required string Domain { get; set; }
+    public string? DefaultTaskKind { get; set; }
+    public required string Icon { get; set; }
+    public required string NameEn { get; set; }
+    public required string NameAm { get; set; }
+    public required string NameSid { get; set; }
+    public required string DescriptionEn { get; set; }
+    public required string DescriptionAm { get; set; }
+    public required string DescriptionSid { get; set; }
+    public bool IsActive { get; set; } = true;
+    public int SortOrder { get; set; }
+}
+
+public sealed class PropertyClaim
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string Reference { get; init; }
+    public required Guid HouseholdId { get; init; }
+    public required Guid RequestedByAccountId { get; init; }
+    public required Guid BranchId { get; init; }
+    public required string Label { get; set; }
+    public required string Address { get; set; }
+    public string? WaterCustomerNumber { get; set; }
+    public string Note { get; set; } = "";
+    public PropertyClaimStatus Status { get; set; } = PropertyClaimStatus.Pending;
+    public Guid? ReviewerId { get; set; }
+    public string? DecisionNote { get; set; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? DecidedAt { get; set; }
+    public Guid? ResultingPropertyId { get; set; }
+}
+
+public sealed class Attachment
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required Guid UploaderAccountId { get; init; }
+    public Guid? CaseId { get; set; }
+    public required string FileName { get; init; }
+    public required string ContentType { get; init; }
+    public required long SizeBytes { get; init; }
+    public required string StorageKey { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ConsumedAt { get; set; }
+}
+
+public sealed class TelegramChallenge
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public required string PhoneE164 { get; init; }
+    public required string CodeHash { get; init; }
+    public int Attempts { get; set; }
+    public DateTimeOffset ExpiresAt { get; init; }
+    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? ConsumedAt { get; set; }
+    public DateTimeOffset? LastSentAt { get; set; }
+}
+
+public sealed class RetentionRun
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public DateTimeOffset StartedAt { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset? FinishedAt { get; set; }
+    public int CasesPurged { get; set; }
+    public int AttachmentsPurged { get; set; }
+    public string Status { get; set; } = "running";
+    public string SummaryJson { get; set; } = "{}";
+}
+
 public sealed class DomainRuleException(string code, string message) : Exception(message)
 {
     public string Code { get; } = code;
+}
+
+public interface IClock
+{
+    DateTimeOffset UtcNow { get; }
+}
+
+public sealed class SystemClock : IClock
+{
+    public DateTimeOffset UtcNow => DateTimeOffset.UtcNow;
 }

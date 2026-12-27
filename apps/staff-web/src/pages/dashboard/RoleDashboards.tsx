@@ -205,6 +205,8 @@ export function SystemAdminDashboard() {
           {" · "}
           <Link to={`${prefix}/branches`}>Branch management</Link>
           {" · "}
+          <Link to={`${prefix}/categories`}>Service categories</Link>
+          {" · "}
           <Link to={`${prefix}/delay-rules`}>Delay rules</Link>
           {" · "}
           <Link to={`${prefix}/audit`}>Audit / system activity</Link>

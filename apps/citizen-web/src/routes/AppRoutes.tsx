@@ -25,8 +25,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/sign-in/*" element={<SignInPage />} />
-      <Route path="/register/*" element={<RegisterPage />} />
       <Route path="/register/phone" element={<PhoneRegisterPage />} />
+      <Route path="/register/*" element={<RegisterPage />} />
       <Route path="/onboarding" element={secure(<OnboardingPage />)} />
       <Route path="/home" element={secure(<DashboardHomePage />)} />
       <Route path="/properties" element={secure(<PropertiesPage />)} />

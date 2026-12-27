@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
-import { categories, initialState } from "@hawassa/demo-data";
+import { initialState } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
+import { useCatalog } from "@/hooks/useCatalog";
 import { Layout } from "@/layouts/Layout";
 import { Icon } from "@/components/common/Icon";
 import { Status } from "@/components/common/Status";
@@ -20,6 +21,7 @@ function Step({ n, title }: { n: string; title: string }) {
 
 export function HomePage() {
   const { locale, t, state } = useApp();
+  const categories = useCatalog();
   const active =
     state.cases.find((item) => item.status === "in_progress") ??
     initialState.cases.find((item) => item.status === "in_progress")!;
@@ -73,31 +75,38 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section id="services" className="section container">
-        <div className="section-heading">
-          <div>
-            <h2>{t.services}</h2>
-            <p>{t.servicesSub}</p>
+      {(["water", "sewerage"] as const).map((domain) => (
+        <section id={domain === "water" ? "services" : "sewerage"} className="section container" key={domain}>
+          <div className="section-heading">
+            <div>
+              <h2>{domain === "water" ? t.services : "Sewerage services"}</h2>
+              <p>{t.servicesSub}</p>
+            </div>
+            <span className="eyebrow">{domain === "water" ? "Water" : "Sewerage"}</span>
           </div>
-          <span className="eyebrow">Water services</span>
-        </div>
-        <div className="service-grid">
-          {categories
-            .filter((item) => item.kind === "service_request")
-            .map((item) => (
-              <Link
-                className="service-card"
-                to={`/requests/new?category=${item.code}`}
-                key={item.code}
-              >
-                <Icon name={item.icon} />
-                <h3>{item.name[locale]}</h3>
-                <p>{item.description[locale]}</p>
-                <span>Apply now</span>
-              </Link>
-            ))}
-        </div>
-      </section>
+          <div className="service-grid">
+            {categories
+              .filter(
+                (item) =>
+                  item.kind === "service_request" &&
+                  (item.domain ?? "water") === domain &&
+                  item.active !== false,
+              )
+              .map((item) => (
+                <Link
+                  className="service-card"
+                  to={`/requests/new?category=${item.code}`}
+                  key={item.code}
+                >
+                  <Icon name={item.icon} />
+                  <h3>{item.name[locale]}</h3>
+                  <p>{item.description[locale]}</p>
+                  <span>Apply now</span>
+                </Link>
+              ))}
+          </div>
+        </section>
+      ))}
       <section className="steps-section">
         <div className="container">
           <h2>{t.steps}</h2>

@@ -80,8 +80,8 @@ internal static class StaffEndpoints
             if (StaffAccess.Require(account, StaffRoles.CustomerServiceHead) is { } denied) return denied;
             var property = await db.Properties.SingleOrDefaultAsync(x => x.Id == request.PropertyId && x.BranchId == account!.BranchId, ct);
             if (property is null) return Problems.Forbidden("property_out_of_scope", "Property is not in this staff branch.");
-            var category = Catalog.All.SingleOrDefault(x => x.Code == request.CategoryCode);
-            if (category is null || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
+            var category = await Catalog.Find(db, request.CategoryCode, ct);
+            if (category is null || !category.IsActive || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
             if ((request.Description?.Trim().Length ?? 0) < 12) return Problems.Validation("description_too_short", "description", "Provide at least 12 characters.");
             var branch = await db.Branches.SingleAsync(x => x.Id == property.BranchId, ct);
             var detailsJson = request.Details.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ? "{}" : request.Details.GetRawText();
@@ -399,6 +399,134 @@ internal static class StaffEndpoints
             await db.SaveChangesAsync(ct);
             return Results.Created($"/api/v1/staff/admin/delay-rules/{rule.Id}", new { rule.Id, rule.BranchId, rule.ThresholdDays, rule.EscalationRoute, rule.Version, rule.CreatedById, rule.CreatedAt, rule.IsCurrent });
         });
+        staff.MapGet("/property-claims", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.CustomerServiceHead, StaffRoles.BranchManager) is { } denied) return denied;
+            var rows = await (from claim in db.PropertyClaims.AsNoTracking()
+                              join branch in db.Branches on claim.BranchId equals branch.Id
+                              where claim.BranchId == account!.BranchId
+                              orderby claim.CreatedAt descending
+                              select new { claim, branch.Code, branch.Name }).ToListAsync(ct);
+            return Results.Ok(rows.Select(x => RemainingEndpoints.ClaimDto(x.claim, x.Code, x.Name)));
+        });
+        staff.MapPost("/property-claims/{id:guid}/decision", async (Guid id, PropertyClaimDecisionRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.CustomerServiceHead, StaffRoles.BranchManager) is { } denied) return denied;
+            var claim = await db.PropertyClaims.SingleOrDefaultAsync(x => x.Id == id && x.BranchId == account!.BranchId, ct);
+            if (claim is null) return Results.NotFound();
+            if (claim.Status != PropertyClaimStatus.Pending) return Problems.Conflict("claim_decided", "This claim already has a decision.");
+            var action = request.Action?.Trim().ToLowerInvariant();
+            if (action is not ("approve" or "reject")) return Problems.Validation("invalid_action", "action", "Use approve or reject.");
+            var note = request.Note?.Trim() ?? "";
+            if (action == "reject" && note.Length < 8) return Problems.Validation("decision_note_required", "note", "Explain why the claim is rejected.");
+            if (action == "approve")
+            {
+                if (!string.IsNullOrWhiteSpace(claim.WaterCustomerNumber) &&
+                    await db.Properties.AnyAsync(x => x.BranchId == claim.BranchId && x.WaterCustomerNumber == claim.WaterCustomerNumber, ct))
+                    return Problems.Conflict("property_owned", "That customer number is already linked to a household.");
+                var property = new Property
+                {
+                    HouseholdId = claim.HouseholdId,
+                    BranchId = claim.BranchId,
+                    Label = claim.Label,
+                    Address = claim.Address,
+                    WaterCustomerNumber = claim.WaterCustomerNumber
+                };
+                db.Properties.Add(property);
+                claim.ResultingPropertyId = property.Id;
+                claim.Status = PropertyClaimStatus.Approved;
+            }
+            else claim.Status = PropertyClaimStatus.Rejected;
+            claim.ReviewerId = account!.Id;
+            claim.DecisionNote = note.Length > 0 ? note : null;
+            claim.DecidedAt = DateTimeOffset.UtcNow;
+            var household = await db.Households.SingleAsync(x => x.Id == claim.HouseholdId, ct);
+            if (household.CitizenAccountId is Guid citizenId)
+                db.Notifications.Add(new Notification { RecipientAccountId = citizenId, EventType = "property_claim_decided", Title = "Property claim updated", Body = $"{claim.Reference} was {claim.Status}." });
+            db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"property_claim_{action}", ResourceType = "property_claim", ResourceId = claim.Reference, MetadataJson = JsonSerializer.Serialize(new { claim.Status, claim.ResultingPropertyId }) });
+            await db.SaveChangesAsync(ct);
+            var branch = await db.Branches.AsNoTracking().SingleAsync(x => x.Id == claim.BranchId, ct);
+            return Results.Ok(RemainingEndpoints.ClaimDto(claim, branch.Code, branch.Name));
+        });
+
+        admin.MapGet("/categories", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.SystemAdmin) is { } denied) return denied;
+            var rows = await db.ServiceCategories.AsNoTracking().OrderBy(x => x.SortOrder).ThenBy(x => x.Code).ToListAsync(ct);
+            return Results.Ok(rows.Select(Catalog.ToDto));
+        });
+        admin.MapPost("/categories", async (CategoryCreateRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.SystemAdmin) is { } denied) return denied;
+            var code = request.Code?.Trim().ToLowerInvariant() ?? "";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(code, "^[a-z0-9_]{3,80}$")) return Problems.Validation("invalid_code", "code", "Use lowercase letters, numbers, and underscores.");
+            if (await db.ServiceCategories.AnyAsync(x => x.Code == code, ct)) return Problems.Conflict("category_exists", "That category code already exists.");
+            var nameEn = request.NameEn?.Trim() ?? "";
+            if (nameEn.Length is < 3 or > 200) return Problems.Validation("invalid_name", "nameEn", "Enter an English name.");
+            var category = new ServiceCategory
+            {
+                Code = code,
+                Kind = request.Kind,
+                Domain = string.IsNullOrWhiteSpace(request.Domain) ? "water" : request.Domain.Trim(),
+                DefaultTaskKind = string.IsNullOrWhiteSpace(request.DefaultTaskKind) ? null : request.DefaultTaskKind.Trim(),
+                Icon = string.IsNullOrWhiteSpace(request.Icon) ? "drop" : request.Icon.Trim(),
+                NameEn = nameEn,
+                NameAm = string.IsNullOrWhiteSpace(request.NameAm) ? nameEn : request.NameAm.Trim(),
+                NameSid = string.IsNullOrWhiteSpace(request.NameSid) ? nameEn : request.NameSid.Trim(),
+                DescriptionEn = request.DescriptionEn?.Trim() ?? "",
+                DescriptionAm = request.DescriptionAm?.Trim() ?? request.DescriptionEn?.Trim() ?? "",
+                DescriptionSid = request.DescriptionSid?.Trim() ?? request.DescriptionEn?.Trim() ?? "",
+                IsActive = request.IsActive,
+                SortOrder = request.SortOrder
+            };
+            db.ServiceCategories.Add(category);
+            db.AuditEvents.Add(new AuditEvent { ActorAccountId = account!.Id, EventType = "category_created", ResourceType = "category", ResourceId = category.Code });
+            await db.SaveChangesAsync(ct);
+            return Results.Created($"/api/v1/staff/admin/categories/{category.Id}", Catalog.ToDto(category));
+        });
+        admin.MapPatch("/categories/{id:guid}", async (Guid id, CategoryUpdateRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.SystemAdmin) is { } denied) return denied;
+            var category = await db.ServiceCategories.SingleOrDefaultAsync(x => x.Id == id, ct); if (category is null) return Results.NotFound();
+            if (request.NameEn is { Length: > 0 }) category.NameEn = request.NameEn.Trim();
+            if (request.NameAm is { Length: > 0 }) category.NameAm = request.NameAm.Trim();
+            if (request.NameSid is { Length: > 0 }) category.NameSid = request.NameSid.Trim();
+            if (request.DescriptionEn is not null) category.DescriptionEn = request.DescriptionEn.Trim();
+            if (request.DescriptionAm is not null) category.DescriptionAm = request.DescriptionAm.Trim();
+            if (request.DescriptionSid is not null) category.DescriptionSid = request.DescriptionSid.Trim();
+            if (request.Icon is { Length: > 0 }) category.Icon = request.Icon.Trim();
+            if (request.Domain is { Length: > 0 }) category.Domain = request.Domain.Trim();
+            if (request.DefaultTaskKind is not null) category.DefaultTaskKind = string.IsNullOrWhiteSpace(request.DefaultTaskKind) ? null : request.DefaultTaskKind.Trim();
+            if (request.IsActive is bool active) category.IsActive = active;
+            if (request.SortOrder is int sort) category.SortOrder = sort;
+            db.AuditEvents.Add(new AuditEvent { ActorAccountId = account!.Id, EventType = "category_updated", ResourceType = "category", ResourceId = category.Code, MetadataJson = JsonSerializer.Serialize(new { category.IsActive, category.SortOrder }) });
+            await db.SaveChangesAsync(ct);
+            return Results.Ok(Catalog.ToDto(category));
+        });
+        admin.MapGet("/retention", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.SystemAdmin) is { } denied) return denied;
+            var last = await db.RetentionRuns.AsNoTracking().OrderByDescending(x => x.StartedAt).FirstOrDefaultAsync(ct);
+            return Results.Ok(new { last });
+        });
+        admin.MapPost("/retention/run", async (ClaimsPrincipal principal, HawassaDbContext db, EvidenceStore store, IClock clock, IConfiguration config, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct);
+            if (StaffAccess.Require(account, StaffRoles.SystemAdmin) is { } denied) return denied;
+            var days = config.GetValue("Retention:CaseDays", 90);
+            var hours = config.GetValue("Retention:StagedUploadHours", 24);
+            var run = await RetentionPurge.Execute(db, store, clock, days, hours, ct);
+            db.AuditEvents.Add(new AuditEvent { ActorAccountId = account!.Id, EventType = "retention_run", ResourceType = "retention", ResourceId = run.Id.ToString(), MetadataJson = run.SummaryJson });
+            await db.SaveChangesAsync(ct);
+            return Results.Ok(run);
+        });
+
         admin.MapGet("/audit", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
         {
             var account = await principal.Staff(db, ct);

@@ -29,6 +29,8 @@ class CitizenStore(
         private set
     var needsOnboarding by mutableStateOf(false)
         private set
+    var locale by mutableStateOf(preferences?.getString("locale", "en") ?: "en")
+        private set
 
     suspend fun bootstrap() {
         if (!liveApi) return
@@ -56,11 +58,16 @@ class CitizenStore(
         }
     }
 
+    fun setLocale(value: String) {
+        locale = value
+        preferences?.edit()?.putString("locale", value)?.apply()
+    }
+
     suspend fun completeOnboarding(displayName: String) {
         loading = true
         error = null
         try {
-            CitizenApi.onboard(sessionToken(), displayName)
+            CitizenApi.onboard(sessionToken(), displayName, locale)
             needsOnboarding = false
             profile = profile.copy(name = displayName.trim())
             refresh()

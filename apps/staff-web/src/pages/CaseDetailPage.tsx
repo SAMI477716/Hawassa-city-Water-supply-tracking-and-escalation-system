@@ -169,10 +169,26 @@ export function CaseDetailPage() {
                 <dt>Property</dt>
                 <dd>{item.propertyLabel}</dd>
               </div>
+              {item.relatedRequestReference && (
+                <div>
+                  <dt>Related request</dt>
+                  <dd>{item.relatedRequestReference}</dd>
+                </div>
+              )}
               <div>
                 <dt>Description</dt>
                 <dd>{item.description}</dd>
               </div>
+              {!!item.attachments?.length && (
+                <div>
+                  <dt>Evidence</dt>
+                  <dd>
+                    {item.attachments.map((file) => (
+                      <div key={file.id}>{file.fileName}</div>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
           </section>
           <section className="panel">

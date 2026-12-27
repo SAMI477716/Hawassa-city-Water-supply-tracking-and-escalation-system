@@ -5,6 +5,7 @@ import type {
   ApiNotificationDto,
   ApiPropertyDto,
   CaseKind,
+  Category,
   CitizenAccount,
   Locale,
   Escalation,
@@ -13,7 +14,7 @@ import type {
   Property,
   WaterCase,
 } from "@/types";
-import { apiRequest } from "./apiClient";
+import { API_BASE_URL, ApiClientError, apiRequest } from "./apiClient";
 
 const BRANCH_ID_TO_CODE: Record<string, string> = {
   "10000000-0000-0000-0000-000000000001": "DO",
@@ -113,6 +114,16 @@ export async function listCases(
   page = 1,
   pageSize = 50,
 ): Promise<WaterCase[]> {
+  const result = await listCasePage(token, properties, page, pageSize);
+  return result.items;
+}
+
+export async function listCasePage(
+  token: string,
+  properties: Property[] = [],
+  page = 1,
+  pageSize = 10,
+): Promise<{ items: WaterCase[]; page: number; pageSize: number; total: number }> {
   const result = await apiRequest<{
     items: ApiCaseDto[];
     page: number;
@@ -120,7 +131,12 @@ export async function listCases(
     total: number;
   }>(`/cases?page=${page}&pageSize=${pageSize}`, { token });
   const propMap = new Map(properties.map((p) => [p.id, p]));
-  return result.items.map((item) => mapCase(item, propMap));
+  return {
+    items: result.items.map((item) => mapCase(item, propMap)),
+    page: result.page,
+    pageSize: result.pageSize,
+    total: result.total,
+  };
 }
 
 export async function getCaseDetail(
@@ -142,7 +158,11 @@ export async function getCaseDetail(
     visibility: entry.visibility,
     type: entry.type,
   }));
-  return mapCase(detail.case, propMap, detail.description, timeline);
+  return {
+    ...mapCase(detail.case, propMap, detail.description, timeline),
+    relatedRequestReference: detail.relatedRequestReference ?? undefined,
+    attachments: detail.attachments,
+  };
 }
 
 export async function submitCase(
@@ -153,6 +173,7 @@ export async function submitCase(
     propertyId: string;
     description: string;
     relatedRequestReference?: string;
+    attachmentIds?: string[];
   },
   idempotencyKey: string,
   properties: Property[] = [],
@@ -168,6 +189,7 @@ export async function submitCase(
       description: input.description.trim(),
       details: {},
       relatedRequestReference: input.relatedRequestReference ?? null,
+      attachmentIds: input.attachmentIds ?? [],
     },
   });
   const propMap = new Map(properties.map((p) => [p.id, p]));
@@ -242,5 +264,134 @@ export function markNotificationRead(token: string, id: string): Promise<void> {
   return apiRequest<void>(`/notifications/${encodeURIComponent(id)}`, {
     method: "PATCH",
     token,
+  });
+}
+
+type ApiCategoryDto = {
+  code: string;
+  kind: CaseKind;
+  domain?: string;
+  defaultTaskKind?: string | null;
+  icon: string;
+  isActive: boolean;
+  name: { en: string; am: string; sid: string };
+  description: { en: string; am: string; sid: string };
+};
+
+export function mapCategory(dto: ApiCategoryDto): Category {
+  return {
+    code: dto.code,
+    kind: dto.kind,
+    domain: dto.domain === "sewerage" ? "sewerage" : "water",
+    defaultTaskKind:
+      dto.defaultTaskKind === "plumbing" || dto.defaultTaskKind === "survey"
+        ? dto.defaultTaskKind
+        : undefined,
+    icon: dto.icon,
+    name: dto.name,
+    description: dto.description,
+    active: dto.isActive,
+  };
+}
+
+export function listCategories(token?: string | null): Promise<Category[]> {
+  return apiRequest<ApiCategoryDto[]>("/catalog/categories", { token }).then(
+    (rows) => rows.map(mapCategory),
+  );
+}
+
+export function listBranches(token: string) {
+  return apiRequest<Array<{ id: string; code: string; name: string }>>(
+    "/catalog/branches",
+    { token },
+  );
+}
+
+export async function uploadAttachment(
+  token: string,
+  file: File,
+): Promise<{ id: string; fileName: string }> {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/attachments`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    body,
+  });
+  if (!response.ok) {
+    let problem: { detail?: string; title?: string; code?: string } | undefined;
+    try {
+      problem = (await response.json()) as typeof problem;
+    } catch {
+      problem = undefined;
+    }
+    throw new ApiClientError(
+      problem?.detail ?? problem?.title ?? `Upload failed (${response.status})`,
+      response.status,
+      problem?.code,
+    );
+  }
+  return (await response.json()) as { id: string; fileName: string };
+}
+
+export type PropertyClaim = {
+  id: string;
+  reference: string;
+  label: string;
+  address: string;
+  branchName?: string;
+  waterCustomerNumber?: string | null;
+  status: "pending" | "approved" | "rejected";
+  decisionNote?: string | null;
+  createdAt: string;
+};
+
+export function listPropertyClaims(token: string) {
+  return apiRequest<PropertyClaim[]>("/property-claims", { token });
+}
+
+export function submitPropertyClaim(
+  token: string,
+  body: {
+    label: string;
+    address: string;
+    branchId: string;
+    waterCustomerNumber?: string;
+    note?: string;
+  },
+) {
+  return apiRequest<PropertyClaim>("/property-claims", {
+    method: "POST",
+    token,
+    body,
+  });
+}
+
+export function startTelegramChallenge(phoneNumber: string) {
+  return apiRequest<{
+    id: string;
+    expiresAt: string;
+    delivery: string;
+    devCode?: string | null;
+  }>("/auth/telegram/challenges", {
+    method: "POST",
+    body: { phoneNumber },
+  });
+}
+
+export function verifyTelegramChallenge(
+  id: string,
+  code: string,
+  token?: string | null,
+) {
+  return apiRequest<{
+    verified: boolean;
+    phoneNumber: string;
+    boundToAccount: boolean;
+    next: string;
+  }>(`/auth/telegram/challenges/${encodeURIComponent(id)}/verify`, {
+    method: "POST",
+    token,
+    body: { code },
   });
 }

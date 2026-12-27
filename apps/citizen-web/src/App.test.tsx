@@ -26,4 +26,10 @@ it("renders the citizen service landing page", async () => {
     }),
   ).toBeInTheDocument();
   expect(screen.getAllByText(/new water connection/i).length).toBeGreaterThan(0);
+  expect(
+    screen.getByRole("heading", { name: /sewerage services/i }),
+  ).toBeInTheDocument();
+  expect(screen.getAllByText(/new sewerage connection/i).length).toBeGreaterThan(
+    0,
+  );
 });

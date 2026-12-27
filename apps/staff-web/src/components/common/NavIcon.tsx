@@ -21,6 +21,7 @@ import {
   UserRound,
   Users,
   Wrench,
+  Home,
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -45,6 +46,7 @@ const ICONS: Record<string, LucideIcon> = {
   pin: MapPin,
   out: LogOut,
   drop: Droplets,
+  home: Home,
 };
 
 export function NavIcon({

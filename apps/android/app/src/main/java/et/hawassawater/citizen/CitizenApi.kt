@@ -10,8 +10,8 @@ data class LinkedProperty(val id: String, val label: String, val address: String
 internal object CitizenApi {
     suspend fun me(token: String): JSONObject = ApiClient.jsonObject(ApiClient.request("/me", token = token))
 
-    suspend fun onboard(token: String, displayName: String) {
-        ApiClient.request("/households", "POST", token, JSONObject().put("displayName", displayName.trim()).put("locale", "en"))
+    suspend fun onboard(token: String, displayName: String, locale: String = "en") {
+        ApiClient.request("/households", "POST", token, JSONObject().put("displayName", displayName.trim()).put("locale", locale))
     }
 
     suspend fun properties(token: String): List<LinkedProperty> {
@@ -146,6 +146,9 @@ internal fun categoryCode(name: String, kind: CaseKind): String = when (name) {
     "Unusual Meter Reading" -> "unusual_meter_reading"
     "Payment Discrepancy" -> "payment_discrepancy"
     "Other Service-Related Complaint" -> "other_complaint"
+    "New Sewerage Connection" -> "new_sewerage_connection"
+    "Sewerage Blockage / Overflow" -> "sewerage_blockage"
+    "Sewerage Line Inspection" -> "sewerage_line_inspection"
     else -> if (kind == CaseKind.Complaint) "other_complaint" else "new_connection"
 }
 
@@ -158,6 +161,9 @@ internal fun categoryName(code: String): String = when (code) {
     "unusual_meter_reading" -> "Unusual Meter Reading"
     "payment_discrepancy" -> "Payment Discrepancy"
     "other_complaint" -> "Other Service-Related Complaint"
+    "new_sewerage_connection" -> "New Sewerage Connection"
+    "sewerage_blockage" -> "Sewerage Blockage / Overflow"
+    "sewerage_line_inspection" -> "Sewerage Line Inspection"
     else -> code.replace('_', ' ')
 }
 

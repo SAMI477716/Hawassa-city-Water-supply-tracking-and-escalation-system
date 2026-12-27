@@ -68,6 +68,14 @@ export type ApiCaseDto = {
 export type ApiCaseDetailDto = {
   case: ApiCaseDto;
   description: string;
+  relatedRequestReference?: string | null;
+  attachments?: Array<{
+    id: string;
+    fileName: string;
+    contentType: string;
+    sizeBytes: number;
+    createdAt: string;
+  }>;
   timeline: Array<{
     id: string;
     type: string;

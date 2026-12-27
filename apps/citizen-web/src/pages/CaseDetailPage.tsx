@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { categories, informationRequestNote } from "@hawassa/demo-data";
+import { informationRequestNote } from "@hawassa/demo-data";
 import { useApp } from "@/context/AppContext";
+import { useCatalog } from "@/hooks/useCatalog";
 import { WaterCase } from "@/types";
 import { Layout } from "@/layouts/Layout";
 import { Page } from "@/components/common/Page";
@@ -12,6 +13,7 @@ import { formatDate } from "@/utils/format";
 export function CaseDetailPage() {
   const { reference } = useParams();
   const { state, locale, t, isLiveApiMode, fetchCaseByReference } = useApp();
+  const catalog = useCatalog();
   const cached = state.cases.find((entry) => entry.reference === reference);
   const [liveItem, setLiveItem] = useState<WaterCase | null>(null);
   const [loading, setLoading] = useState(isLiveApiMode);
@@ -73,9 +75,8 @@ export function CaseDetailPage() {
         </Page>
       </Layout>
     );
-  const category = categories.find(
-    (entry) => entry.code === item.categoryCode,
-  )!;
+  const category = catalog.find((entry) => entry.code === item.categoryCode);
+  const categoryName = category?.name[locale] ?? item.categoryCode;
   const requestedInformation = informationRequestNote(item.timeline);
   return (
     <Layout portal>
@@ -88,7 +89,7 @@ export function CaseDetailPage() {
             <span className="eyebrow">{item.kind.replace("_", " ")}</span>
             <h1>{item.reference}</h1>
             <p>
-              {category.name[locale]} · {item.propertyLabel}
+              {categoryName} · {item.propertyLabel}
             </p>
           </div>
           <Status status={item.status} />
@@ -138,12 +139,22 @@ export function CaseDetailPage() {
             <dl className="detail-list">
               <div>
                 <dt>Category</dt>
-                <dd>{category.name[locale]}</dd>
+                <dd>{categoryName}</dd>
               </div>
               <div>
                 <dt>{t.property}</dt>
                 <dd>{item.propertyLabel}</dd>
               </div>
+              {item.relatedRequestReference && (
+                <div>
+                  <dt>Related request</dt>
+                  <dd>
+                    <Link to={`/cases/${item.relatedRequestReference}`}>
+                      {item.relatedRequestReference}
+                    </Link>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>{t.submitted}</dt>
                 <dd>{formatDate(item.submittedAt)}</dd>
@@ -152,6 +163,16 @@ export function CaseDetailPage() {
                 <dt>Description</dt>
                 <dd>{item.description}</dd>
               </div>
+              {!!item.attachments?.length && (
+                <div>
+                  <dt>Evidence</dt>
+                  <dd>
+                    {item.attachments.map((file) => (
+                      <div key={file.id}>{file.fileName}</div>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
           </article>
           <aside className="panel side-actions">

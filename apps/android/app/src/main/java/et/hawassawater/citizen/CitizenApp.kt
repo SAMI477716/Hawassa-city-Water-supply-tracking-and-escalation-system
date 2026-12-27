@@ -35,7 +35,7 @@ import com.clerk.ui.userprofile.UserProfileView
 import kotlinx.coroutines.launch
 
 private enum class Screen { Home, ChooseService, ServiceForm, ComplaintForm, Submitted, Cases, Detail, Notifications, Profile, EditProfile, Account, FollowUp, Information, MessageSent }
-internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Speed, Icons.Outlined.SwapHoriz, Icons.Outlined.RestartAlt)
+internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Speed, Icons.Outlined.SwapHoriz, Icons.Outlined.RestartAlt, Icons.Outlined.Waves, Icons.Outlined.WarningAmber, Icons.Outlined.Search)
 
 @Composable fun CitizenApp(store: CitizenStore) {
     var screen by rememberSaveable { mutableStateOf(Screen.Home) }
@@ -93,7 +93,7 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
                         scope.launch { if (store.liveApi) store.markReadLive(notice.id) else store.markRead(notice.id) }
                         store.cases.firstOrNull { it.reference == notice.reference }?.let { openCase(it, Screen.Notifications) }
                     }
-                    Screen.Profile -> ProfileScreen(store.profile, onEdit = { screen = Screen.EditProfile }, onAccount = { screen = Screen.Account })
+                    Screen.Profile -> ProfileScreen(store, onEdit = { screen = Screen.EditProfile }, onAccount = { screen = Screen.Account })
                     Screen.EditProfile -> EditProfileScreen(store.profile, back) { store.updateProfile(it); screen = Screen.Profile; scope.launch { snackbar.showSnackbar("Demo contact details saved on this device.") } }
                     Screen.Account -> Column(Modifier.fillMaxSize()) {
                         BackBar("Account & security", back)
@@ -278,7 +278,8 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
     }
 }
 
-@Composable private fun ProfileScreen(profile: ContactProfile, onEdit: () -> Unit, onAccount: () -> Unit) {
+@Composable private fun ProfileScreen(store: CitizenStore, onEdit: () -> Unit, onAccount: () -> Unit) {
+    val profile = store.profile
     var confirmSignOut by remember { mutableStateOf(false) }
     var signingOut by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -294,6 +295,15 @@ internal val serviceIcons = listOf(Icons.Outlined.WaterDrop, Icons.Outlined.Spee
             ProfileField("Email", profile.email.ifBlank { "Manage in Account & security" })
             ProfileField("Phone number", profile.phone.ifBlank { "Add your phone number" })
             ProfileField("Service location", profile.location.ifBlank { "Add your service location" })
+        }
+        WhiteCard {
+            Text("Language", style = MaterialTheme.typography.bodySmall, color = WaterMuted)
+            listOf("en" to "English", "am" to "አማርኛ", "sid" to "Sidama").forEach { (code, name) ->
+                Row(Modifier.fillMaxWidth().clickable { store.setLocale(code) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = store.locale == code, onClick = { store.setLocale(code) })
+                    Text(name, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
         }
         ProfileAction("Edit profile", Icons.Outlined.Edit, onEdit)
         ProfileAction("Account & security", Icons.Outlined.Lock, onAccount)

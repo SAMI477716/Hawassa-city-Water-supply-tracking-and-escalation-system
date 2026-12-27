@@ -80,6 +80,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 builder.Services.AddAuthorization();
+builder.Services.AddHttpClient();
+builder.Services.AddSingleton<IClock, SystemClock>();
+builder.Services.AddSingleton<EvidenceStore>();
+builder.Services.AddHostedService<RetentionWorker>();
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
@@ -109,7 +113,7 @@ if (app.Environment.IsDevelopment()) app.MapOpenApi();
 app.MapGet("/healthz", () => Results.Ok(new { status = "healthy", time = DateTimeOffset.UtcNow })).AllowAnonymous();
 
 var api = app.MapGroup("/api/v1");
-api.MapGet("/catalog/categories", () => Results.Ok(Catalog.All)).AllowAnonymous();
+RemainingEndpoints.Map(api);
 
 api.MapGet("/me", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
 {
@@ -173,16 +177,18 @@ api.MapPost("/cases", async (CreateCaseRequest request, HttpRequest http, Claims
         var priorCase = await db.Cases.AsNoTracking().SingleAsync(x => x.Id == prior.CaseId, ct); return Results.Ok(CaseDto.From(priorCase));
     }
     var property = await db.Properties.SingleOrDefaultAsync(x => x.Id == request.PropertyId && x.HouseholdId == scope.HouseholdId, ct); if (property is null) return Problems.Forbidden("property_not_owned", "Property is not linked to this household.");
-    var category = Catalog.All.SingleOrDefault(x => x.Code == request.CategoryCode); if (category is null || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
+    var category = await Catalog.Find(db, request.CategoryCode, ct); if (category is null || !category.IsActive || category.Kind != request.Kind) return Problems.Validation("invalid_category", "categoryCode", "Category does not match case kind.");
     if (request.Description.Trim().Length < 12) return Problems.Validation("description_too_short", "description", "Provide at least 12 characters.");
     ServiceCase? related = null;
     if (!string.IsNullOrWhiteSpace(request.RelatedRequestReference))
     {
+        if (request.Kind != CaseKind.Complaint) return Problems.Validation("invalid_related_request", "relatedRequestReference", "Only a complaint can link to an existing request.");
         related = await db.Cases.SingleOrDefaultAsync(x => x.Reference == request.RelatedRequestReference && x.HouseholdId == scope.HouseholdId && x.PropertyId == property.Id && x.Kind == CaseKind.ServiceRequest, ct);
         if (related is null) return Problems.Validation("invalid_related_request", "relatedRequestReference", "Related request must belong to the same household and property.");
     }
     var item = new ServiceCase { Reference = References.New(request.Kind, property.BranchId == DemoIds.DatoOdahe ? "DO" : "BR"), Kind = request.Kind, CategoryCode = request.CategoryCode, HouseholdId = scope.HouseholdId.Value, PropertyId = property.Id, BranchId = property.BranchId, LocationSnapshot = property.Address, Description = request.Description.Trim(), DetailsJson = request.Details.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null ? "{}" : request.Details.GetRawText(), RelatedRequestId = related?.Id };
     item.Activities.Add(new CaseActivity { CaseId = item.Id, ActorAccountId = scope.Account.Id, Type = "status", Status = CaseStatus.Submitted, Note = "Application received.", Visibility = Visibility.Citizen });
+    var bindError = await RemainingEndpoints.BindAttachments(db, scope.Account, item, request.AttachmentIds, ct); if (bindError is not null) return bindError;
     db.Cases.Add(item); db.IdempotencyRecords.Add(new IdempotencyRecord { AccountId = scope.Account.Id, Key = key, RequestHash = hash, CaseId = item.Id });
     db.Notifications.Add(new Notification { RecipientAccountId = scope.Account.Id, CaseId = item.Id, EventType = "case_submitted", Title = "Submission received", Body = $"{item.Reference} was submitted successfully." });
     try { await db.SaveChangesAsync(ct); }
@@ -214,7 +220,11 @@ api.MapGet("/cases/{reference}", async (string reference, ClaimsPrincipal princi
     var item = await db.Cases.AsNoTracking().Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference, ct); if (item is null) return Results.NotFound();
     if (scope.Account.Kind == AccountKind.Citizen && item.HouseholdId != scope.HouseholdId) return Results.NotFound();
     if (scope.Account.Kind == AccountKind.Staff && !await StaffAccess.CanViewCase(scope.Account, item, db, ct)) return Results.NotFound();
-    return Results.Ok(CaseDetailDto.From(item, scope.Account.Kind == AccountKind.Staff));
+    var files = await db.Attachments.AsNoTracking().Where(x => x.CaseId == item.Id).OrderBy(x => x.CreatedAt).Select(x => new { x.Id, x.FileName, x.ContentType, x.SizeBytes, x.CreatedAt }).ToListAsync(ct);
+    string? relatedRef = null;
+    if (item.RelatedRequestId is Guid relatedId)
+        relatedRef = await db.Cases.AsNoTracking().Where(x => x.Id == relatedId).Select(x => x.Reference).SingleOrDefaultAsync(ct);
+    return Results.Ok(CaseDetailDto.From(item, scope.Account.Kind == AccountKind.Staff, files, relatedRef));
 }).RequireAuthorization();
 
 api.MapGet("/escalations", async (ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
@@ -295,14 +305,11 @@ api.MapPatch("/notifications/{id:guid}", async (Guid id, ClaimsPrincipal princip
 var staff = api.MapGroup("/staff").RequireAuthorization();
 StaffEndpoints.Map(staff);
 
-api.MapPost("/auth/telegram/challenges", () => Problems.Unavailable("telegram_not_configured", "Telegram Gateway proof requires server credentials and an approved returning sign-in design.")).AllowAnonymous();
-api.MapPost("/auth/telegram/challenges/{id:guid}/verify", (Guid id) => Problems.Unavailable("telegram_not_configured", "Telegram verification is unavailable until provider configuration is complete.")).AllowAnonymous();
-
 app.Run();
 
 record PreferencesRequest(string Locale);
 record HouseholdRequest(string DisplayName, string Locale = "en");
-record CreateCaseRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details, string? RelatedRequestReference);
+record CreateCaseRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details, string? RelatedRequestReference, Guid[]? AttachmentIds = null);
 record FollowUpRequest(string Reason, string Message);
 record EscalationRequest(string Reason);
 record InformationResponseRequest(string Response);
@@ -314,21 +321,9 @@ record CaseDto(Guid Id, string Reference, CaseKind Kind, string CategoryCode, Gu
     public static CaseDto From(ServiceCase item, string? assignedStaffName = null) =>
         new(item.Id, item.Reference, item.Kind, item.CategoryCode, item.PropertyId, item.BranchId, item.Status, item.SubmittedAt, item.AcceptedAt, item.ResolvedAt, item.Version, item.AssignedStaffId, assignedStaffName, item.LocationSnapshot);
 }
-record CaseDetailDto(CaseDto Case, string Description, IReadOnlyList<object> Timeline)
+record CaseDetailDto(CaseDto Case, string Description, IReadOnlyList<object> Timeline, IReadOnlyList<object>? Attachments = null, string? RelatedRequestReference = null)
 {
-    public static CaseDetailDto From(ServiceCase item, bool staff) => new(CaseDto.From(item), item.Description, item.Activities.Where(x => staff || x.Visibility == Visibility.Citizen).OrderBy(x => x.CreatedAt).Select(x => (object)new { x.Id, x.Type, x.Status, x.Note, x.Visibility, x.CreatedAt }).ToList());
-}
-record CategoryDto(string Code, CaseKind Kind, string NameKey, bool Active = true);
-
-static class Catalog
-{
-    public static readonly CategoryDto[] All =
-    [
-        new("new_connection", CaseKind.ServiceRequest, "category.new_connection"), new("meter_inspection", CaseKind.ServiceRequest, "category.meter_inspection"),
-        new("meter_replacement", CaseKind.ServiceRequest, "category.meter_replacement"), new("reconnection", CaseKind.ServiceRequest, "category.reconnection"),
-        new("service_delay", CaseKind.Complaint, "category.service_delay"), new("unusual_meter_reading", CaseKind.Complaint, "category.unusual_meter_reading"),
-        new("payment_discrepancy", CaseKind.Complaint, "category.payment_discrepancy"), new("other_complaint", CaseKind.Complaint, "category.other_complaint")
-    ];
+    public static CaseDetailDto From(ServiceCase item, bool staff, IReadOnlyList<object>? attachments = null, string? relatedRequestReference = null) => new(CaseDto.From(item), item.Description, item.Activities.Where(x => staff || x.Visibility == Visibility.Citizen).OrderBy(x => x.CreatedAt).Select(x => (object)new { x.Id, x.Type, x.Status, x.Note, x.Visibility, x.CreatedAt }).ToList(), attachments, relatedRequestReference);
 }
 static class References
 {

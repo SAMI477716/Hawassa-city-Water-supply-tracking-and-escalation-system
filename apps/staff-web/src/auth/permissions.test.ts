@@ -19,6 +19,9 @@ describe("staff permissions", () => {
     expect(hasPermission("branch_manager", "reports")).toBe(true);
     expect(navItems("surveyor").some((item) => item.label === "Walk-in entry")).toBe(false);
     expect(navItems("customer_service_head").some((item) => item.label === "Walk-in entry")).toBe(true);
+    expect(navItems("customer_service_head").some((item) => item.label === "Property claims")).toBe(true);
+    expect(navItems("branch_manager").some((item) => item.label === "Property claims")).toBe(true);
+    expect(navItems("system_admin").some((item) => item.label === "Service categories")).toBe(true);
   });
 
   it("uses lucide icon names instead of unicode glyphs", () => {

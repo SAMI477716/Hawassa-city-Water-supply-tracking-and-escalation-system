@@ -10,12 +10,17 @@ export type CaseStatus =
   | 'closed'
   | 'rejected';
 
+export type ServiceDomain = 'water' | 'sewerage';
+
 export type Category = {
   code: string;
   kind: CaseKind;
+  domain?: ServiceDomain;
+  defaultTaskKind?: 'survey' | 'plumbing';
   name: Record<Locale, string>;
   description: Record<Locale, string>;
   icon: string;
+  active?: boolean;
 };
 
 export type Property = {
@@ -68,6 +73,7 @@ export type WaterCase = {
   resolvedAt?: string;
   assignedTo?: string;
   relatedRequestReference?: string;
+  attachments?: { id: string; fileName: string; contentType?: string; sizeBytes?: number }[];
   overdue: boolean;
   version: number;
   timeline: TimelineItem[];
@@ -109,42 +115,57 @@ export const branches = [
 
 export const categories: Category[] = [
   {
-    code: 'new_connection', kind: 'service_request', icon: 'home',
+    code: 'new_connection', kind: 'service_request', domain: 'water', defaultTaskKind: 'survey', icon: 'home',
     name: { en: 'New water connection', am: 'አዲስ የውሃ ግንኙነት', sid: 'Haaro dancha xaado' },
     description: { en: 'Connect a new home or property.', am: 'አዲስ ቤት ወይም ንብረት ያገናኙ።', sid: 'Haaro mine woy uurrinsha xaadisi.' },
   },
   {
-    code: 'meter_inspection', kind: 'service_request', icon: 'gauge',
+    code: 'meter_inspection', kind: 'service_request', domain: 'water', defaultTaskKind: 'survey', icon: 'gauge',
     name: { en: 'Meter inspection', am: 'የቆጣሪ ምርመራ', sid: 'Meetire qorowo' },
     description: { en: 'Request a check for meter faults.', am: 'የቆጣሪ ችግኝ እንዲመረመር ይጠይቁ።', sid: 'Meetire xibbi qoratama gaafadhu.' },
   },
   {
-    code: 'meter_replacement', kind: 'service_request', icon: 'refresh',
+    code: 'meter_replacement', kind: 'service_request', domain: 'water', defaultTaskKind: 'plumbing', icon: 'refresh',
     name: { en: 'Meter replacement', am: 'የቆጣሪ መቀየር', sid: 'Meetire soorro' },
     description: { en: 'Replace a damaged or old meter.', am: 'የተበላሸ ወይም ያረጀ ቆጣሪ ይቀይሩ።', sid: 'Meetire hooggino soorri.' },
   },
   {
-    code: 'reconnection', kind: 'service_request', icon: 'drop',
+    code: 'reconnection', kind: 'service_request', domain: 'water', defaultTaskKind: 'plumbing', icon: 'drop',
     name: { en: 'Water reconnection', am: 'የውሃ ዳግም ግንኙነት', sid: 'Dancha galagalte xaado' },
     description: { en: 'Restore service to a connected property.', am: 'የተቋረጠ አገልግሎት መልሰው ያገናኙ።', sid: 'Tiniqantino owaante galagalte xaadisi.' },
   },
   {
-    code: 'service_delay', kind: 'complaint', icon: 'clock',
+    code: 'new_sewerage_connection', kind: 'service_request', domain: 'sewerage', defaultTaskKind: 'survey', icon: 'pipe',
+    name: { en: 'New sewerage connection', am: 'አዲስ የፍሳሽ ግንኙነት', sid: 'Haaro finca xaado' },
+    description: { en: 'Connect a property to the sewerage network.', am: 'ንብረትን ከፍሳሽ መስመር ጋር ያገናኙ።', sid: 'Uurrinsha finca sare xaadisi.' },
+  },
+  {
+    code: 'sewerage_blockage', kind: 'service_request', domain: 'sewerage', defaultTaskKind: 'plumbing', icon: 'alert',
+    name: { en: 'Sewerage blockage / overflow', am: 'የፍሳሽ መዘጋት ወይም መፍሰስ', sid: 'Finca cufama woy bu\'a' },
+    description: { en: 'Report a blocked or overflowing sewerage line.', am: 'የተዘጋ ወይም የሚፈስ የፍሳሽ መስመር ያሳውቁ።', sid: 'Cufamino woy bu\'antino finca riporte assi.' },
+  },
+  {
+    code: 'sewerage_line_inspection', kind: 'service_request', domain: 'sewerage', defaultTaskKind: 'survey', icon: 'search',
+    name: { en: 'Sewerage line inspection', am: 'የፍሳሽ መስመር ምርመራ', sid: 'Finca sare qorowo' },
+    description: { en: 'Request an inspection of a sewerage line.', am: 'የፍሳሽ መስመር እንዲመረመር ይጠይቁ።', sid: 'Finca sare qoratama gaafadhu.' },
+  },
+  {
+    code: 'service_delay', kind: 'complaint', domain: 'water', icon: 'clock',
     name: { en: 'Service delay', am: 'የአገልግሎት መዘግየት', sid: 'Owaante seerama' },
     description: { en: 'Report a request taking too long.', am: 'የዘገየ ጥያቄ ሪፖርት ያድርጉ።', sid: 'Seerantino owaante riporte assi.' },
   },
   {
-    code: 'unusual_meter_reading', kind: 'complaint', icon: 'gauge',
+    code: 'unusual_meter_reading', kind: 'complaint', domain: 'water', icon: 'gauge',
     name: { en: 'Unusual meter reading', am: 'ያልተለመደ የቆጣሪ ንባብ', sid: 'Mithe meetire nabbawa' },
     description: { en: 'Question a meter reading.', am: 'የቆጣሪ ንባብን ያስመርምሩ።', sid: 'Meetire nabbawa worooga gaafadhu.' },
   },
   {
-    code: 'payment_discrepancy', kind: 'complaint', icon: 'receipt',
+    code: 'payment_discrepancy', kind: 'complaint', domain: 'water', icon: 'receipt',
     name: { en: 'Payment discrepancy', am: 'የክፍያ ልዩነት', sid: 'Baasi badooshshe' },
     description: { en: 'Report a receipt or payment mismatch.', am: 'የደረሰኝ ወይም የክፍያ ልዩነት ያሳውቁ።', sid: 'Risiite woy baasi badooshshe riporte assi.' },
   },
   {
-    code: 'other_complaint', kind: 'complaint', icon: 'message',
+    code: 'other_complaint', kind: 'complaint', domain: 'water', icon: 'message',
     name: { en: 'Other complaint', am: 'ሌላ ቅሬታ', sid: 'Wole daafo' },
     description: { en: 'Tell us about another service issue.', am: 'ስለ ሌላ የአገልግሎት ችግኝ ይንገሩን።', sid: 'Wole owaante daafira ane noo yite.' },
   },
@@ -239,7 +260,7 @@ export function transitionCase(item: WaterCase, next: CaseStatus, note: string, 
   };
 }
 
-export function createCase(state: DemoState, input: Pick<WaterCase, 'kind' | 'categoryCode' | 'propertyId' | 'description'>): DemoState {
+export function createCase(state: DemoState, input: Pick<WaterCase, 'kind' | 'categoryCode' | 'propertyId' | 'description'> & { relatedRequestReference?: string }): DemoState {
   const property = state.properties.find((item) => item.id === input.propertyId);
   const category = categories.find((item) => item.code === input.categoryCode && item.kind === input.kind);
   if (!property || !category || input.description.trim().length < 12) throw new Error('Invalid case submission');
@@ -250,6 +271,7 @@ export function createCase(state: DemoState, input: Pick<WaterCase, 'kind' | 'ca
     id: crypto.randomUUID(), reference, kind: input.kind, categoryCode: input.categoryCode,
     propertyId: property.id, propertyLabel: property.label, branchCode: property.branchCode,
     description: input.description.trim(), status: 'submitted', submittedAt: now, overdue: false, version: 1,
+    relatedRequestReference: input.relatedRequestReference,
     timeline: [timeline('submitted', now, 'Application received.')],
   };
   return {

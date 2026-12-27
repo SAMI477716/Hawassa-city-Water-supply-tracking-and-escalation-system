@@ -34,6 +34,8 @@ import {
   AuditPage,
   DelayRulesPage,
 } from "@/pages/admin/AdminPages";
+import { AdminCategoriesPage } from "@/pages/admin/CategoriesPage";
+import { PropertyClaimsPage } from "@/pages/PropertyClaimsPage";
 import type { StaffPermission } from "@/auth/permissions";
 
 const wrapped = (child: ReactNode, permission: StaffPermission) => (
@@ -61,6 +63,7 @@ export function AppRoutes() {
       <Route path="/csh/cases" element={wrapped(<CasesPage />, "cases.view")} />
       <Route path="/csh/cases/:reference" element={wrapped(<CaseDetailPage />, "cases.view")} />
       <Route path="/csh/walk-ins/new" element={wrapped(<WalkInPage />, "cases.walkin")} />
+      <Route path="/csh/property-claims" element={wrapped(<PropertyClaimsPage />, "claims.review")} />
       <Route path="/csh/escalations" element={wrapped(<EscalationsPage />, "escalations.first")} />
       <Route path="/csh/escalations/:id" element={wrapped(<EscalationDetailPage />, "escalations.first")} />
       <Route path="/csh/notifications" element={wrapped(<NotificationsPage />, "notifications")} />
@@ -98,6 +101,7 @@ export function AppRoutes() {
 
       <Route path="/branch-manager/dashboard" element={wrapped(<BranchManagerDashboard />, "dashboard")} />
       <Route path="/branch-manager/cases" element={wrapped(<CasesPage />, "cases.monitor")} />
+      <Route path="/branch-manager/property-claims" element={wrapped(<PropertyClaimsPage />, "claims.review")} />
       <Route path="/branch-manager/cases/:reference" element={wrapped(<CaseDetailPage />, "cases.monitor")} />
       <Route path="/branch-manager/escalations" element={wrapped(<EscalationsPage />, "escalations.final")} />
       <Route path="/branch-manager/escalations/:id" element={wrapped(<EscalationDetailPage />, "escalations.final")} />
@@ -109,6 +113,7 @@ export function AppRoutes() {
       <Route path="/system-admin/dashboard" element={wrapped(<SystemAdminDashboard />, "dashboard")} />
       <Route path="/system-admin/accounts" element={wrapped(<AdminAccountsPage />, "admin.accounts")} />
       <Route path="/system-admin/branches" element={wrapped(<AdminBranchesPage />, "admin.branches")} />
+      <Route path="/system-admin/categories" element={wrapped(<AdminCategoriesPage />, "admin.categories")} />
       <Route path="/system-admin/delay-rules" element={wrapped(<DelayRulesPage />, "admin.delay_rules")} />
       <Route path="/system-admin/audit" element={wrapped(<AuditPage />, "admin.audit")} />
       <Route path="/system-admin/profile" element={wrapped(<ProfilePage />, "profile")} />
@@ -120,7 +125,7 @@ export function AppRoutes() {
       <Route path="/escalations" element={<Navigate to="/csh/escalations" replace />} />
       <Route path="/reports" element={<Navigate to="/branch-manager/reports" replace />} />
       <Route path="/configuration" element={<Navigate to="/system-admin/delay-rules" replace />} />
-      <Route path="/property-claims" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/property-claims" element={<Navigate to="/csh/property-claims" replace />} />
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route
         path="*"

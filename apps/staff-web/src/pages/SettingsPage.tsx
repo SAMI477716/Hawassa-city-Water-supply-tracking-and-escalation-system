@@ -1,11 +1,15 @@
+import type { Locale } from "@hawassa/demo-data";
 import { useStaff } from "@/context/StaffContext";
 import { useTheme } from "@/theme/ThemeProvider";
+import { useStaffLocale } from "@/i18n/LocaleProvider";
 import { PageTitle } from "@/components/common/PageTitle";
 import { ROLE_LABELS } from "@/auth/permissions";
+import { updateStaffLocale } from "@/services/staffApi";
 
 export function SettingsPage() {
-  const { staffAccount, signOutUser, isClerkEnabled } = useStaff();
+  const { staffAccount, signOutUser, isClerkEnabled, getAuthToken, isLiveApiMode } = useStaff();
   const { theme, setTheme } = useTheme();
+  const { locale, setLocale, t } = useStaffLocale();
 
   return (
     <>
@@ -15,7 +19,7 @@ export function SettingsPage() {
         body="For security, you are signed out after 30 minutes of inactivity."
       />
       <section className="panel config">
-        <h2>Appearance</h2>
+        <h2>{t.Appearance}</h2>
         <p>Choose a light or dark workspace. Text and controls stay readable in both modes.</p>
         <div className="theme-options" role="radiogroup" aria-label="Appearance">
           <button
@@ -24,7 +28,7 @@ export function SettingsPage() {
             aria-pressed={theme === "light"}
             onClick={() => setTheme("light")}
           >
-            Light
+            {t.Light}
           </button>
           <button
             type="button"
@@ -32,9 +36,29 @@ export function SettingsPage() {
             aria-pressed={theme === "dark"}
             onClick={() => setTheme("dark")}
           >
-            Dark
+            {t.Dark}
           </button>
         </div>
+        <h2>{t.Language}</h2>
+        <label>
+          {t.Language}
+          <select
+            value={locale}
+            onChange={(e) => {
+              const next = e.target.value as Locale;
+              setLocale(next);
+              if (isLiveApiMode) {
+                void getAuthToken().then((token) => {
+                  if (token) return updateStaffLocale(token, next);
+                });
+              }
+            }}
+          >
+            <option value="en">English</option>
+            <option value="am">አማርኛ</option>
+            <option value="sid">Sidama</option>
+          </select>
+        </label>
         <h2>Signed in as</h2>
         <dl>
           <div>
@@ -56,7 +80,7 @@ export function SettingsPage() {
         </dl>
         {isClerkEnabled && (
           <button className="button" type="button" onClick={() => void signOutUser()}>
-            Sign out
+            {t["Sign out"]}
           </button>
         )}
       </section>
