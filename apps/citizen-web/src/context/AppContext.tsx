@@ -60,6 +60,7 @@ export type AppContextValue = {
   isLiveApiMode: boolean;
   isAuthLoaded: boolean;
   account: CitizenAccount | null;
+  accountEmail: string;
   accountStatus: AccountStatus;
   accountError: string;
   dataLoading: boolean;
@@ -110,6 +111,7 @@ function BaseAppProvider({
   isLiveApiMode,
   isAuthLoaded,
   account,
+  accountEmail,
   accountStatus,
   accountError,
   dataLoading,
@@ -135,6 +137,7 @@ function BaseAppProvider({
   isLiveApiMode: boolean;
   isAuthLoaded: boolean;
   account: CitizenAccount | null;
+  accountEmail: string;
   accountStatus: AccountStatus;
   accountError: string;
   dataLoading: boolean;
@@ -192,6 +195,7 @@ function BaseAppProvider({
       isLiveApiMode,
       isAuthLoaded,
       account,
+      accountEmail,
       accountStatus,
       accountError,
       dataLoading,
@@ -218,6 +222,7 @@ function BaseAppProvider({
       isLiveApiMode,
       isAuthLoaded,
       account,
+      accountEmail,
       accountStatus,
       accountError,
       dataLoading,
@@ -591,6 +596,7 @@ function ClerkBackedProvider({ children }: { children: ReactNode }) {
       isLiveApiMode={isLiveApiMode}
       isAuthLoaded={isLoaded}
       account={account}
+      accountEmail={user?.primaryEmailAddress?.emailAddress ?? ""}
       accountStatus={accountStatus}
       accountError={accountError}
       dataLoading={dataLoading}
@@ -762,7 +768,13 @@ function DemoBackedProvider({ children }: { children: ReactNode }) {
       setSignedIn={setSignedIn}
       isLiveApiMode={false}
       isAuthLoaded={true}
-      account={null}
+      account={{
+        id: "demo-citizen",
+        displayName: "Hana Tesfaye",
+        kind: "citizen",
+        preferredLocale: "en",
+      }}
+      accountEmail="hana.demo@example.test"
       accountStatus="onboarded"
       accountError=""
       dataLoading={false}
@@ -787,7 +799,11 @@ function DemoBackedProvider({ children }: { children: ReactNode }) {
 export function AppProvider({ children }: { children: ReactNode }) {
   if (isClerkConfigured) {
     return (
-      <ClerkProvider publishableKey={clerkPublishableKey} afterSignOutUrl="/">
+      <ClerkProvider
+        publishableKey={clerkPublishableKey}
+        afterSignOutUrl="/sign-in"
+        touchSession={false}
+      >
         <ClerkBackedProvider>{children}</ClerkBackedProvider>
       </ClerkProvider>
     );

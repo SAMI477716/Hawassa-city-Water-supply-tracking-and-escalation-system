@@ -6,6 +6,14 @@ import { formatDate } from "@/utils/format";
 
 export function NotificationsPage() {
   const { state, t, markNotificationAsRead } = useApp();
+  const unread = state.notifications.filter((item) => !item.read);
+
+  const markAll = async () => {
+    for (const item of unread) {
+      await markNotificationAsRead(item.id);
+    }
+  };
+
   return (
     <Layout portal>
       <Page>
@@ -14,13 +22,18 @@ export function NotificationsPage() {
             <span className="eyebrow">Inbox</span>
             <h1>{t.navInbox}</h1>
           </div>
+          {unread.length > 0 && (
+            <button className="button" type="button" onClick={() => void markAll()}>
+              {t.markAsRead}
+            </button>
+          )}
         </div>
         <div className="panel notification-list">
           {state.notifications.length ? (
             state.notifications.map((item) => (
-              <button
+              <article
                 key={item.id}
-                onClick={() => void markNotificationAsRead(item.id)}
+                className={`notification-row${item.read ? "" : " unread"}`}
               >
                 <span className={!item.read ? "unread-dot" : ""} />
                 <div>
@@ -28,7 +41,16 @@ export function NotificationsPage() {
                   <p>{item.body}</p>
                   <small>{formatDate(item.createdAt)}</small>
                 </div>
-              </button>
+                {!item.read && (
+                  <button
+                    className="button small secondary"
+                    type="button"
+                    onClick={() => void markNotificationAsRead(item.id)}
+                  >
+                    {t.markAsRead}
+                  </button>
+                )}
+              </article>
             ))
           ) : (
             <Empty

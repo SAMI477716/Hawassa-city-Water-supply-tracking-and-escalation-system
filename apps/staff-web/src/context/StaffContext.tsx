@@ -706,6 +706,7 @@ export function StaffProvider({ children }: { children: ReactNode }) {
       <ClerkProvider
         publishableKey={clerkPublishableKey}
         afterSignOutUrl="/sign-in"
+        touchSession={false}
       >
         <ClerkBackedStaffProvider>{children}</ClerkBackedStaffProvider>
       </ClerkProvider>

@@ -50,7 +50,8 @@ function PublicHeader() {
 }
 
 function PortalHeader() {
-  const { t, signedIn, signOutUser, account } = useApp();
+  const { t, signedIn, account, state } = useApp();
+  const unread = state.notifications.filter((item) => !item.read).length;
   const initials = account?.displayName
     ? account.displayName
         .split(/\s+/)
@@ -76,20 +77,30 @@ function PortalHeader() {
             <Building2 size={16} strokeWidth={1.85} />
             {t.property}
           </NavLink>
-          <NavLink to="/notifications">
+          <NavLink
+            to="/notifications"
+            className="nav-inbox"
+            aria-label={
+              unread > 0
+                ? `${t.navInbox}, ${unread} unread`
+                : t.navInbox
+            }
+          >
             <Bell size={16} strokeWidth={1.85} />
             {t.navInbox}
+            {unread > 0 && <b className="nav-badge">{unread}</b>}
           </NavLink>
         </nav>
         <LocaleSelect />
         {signedIn && (
-          <button
+          <Link
             className="avatar"
-            onClick={() => void signOutUser()}
-            title="Sign out"
+            to="/settings"
+            title={t.manageProfile}
+            aria-label={t.manageProfile}
           >
             {initials}
-          </button>
+          </Link>
         )}
       </div>
     </header>

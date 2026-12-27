@@ -1,5 +1,5 @@
 import { FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { SignIn } from "@clerk/react";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
@@ -7,6 +7,8 @@ import { Brand } from "@/components/common/Brand";
 export function LoginPage() {
   const { setSignedIn, isClerkEnabled } = useStaff();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const expired = params.get("reason") === "expired";
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -28,6 +30,11 @@ export function LoginPage() {
       </div>
       {isClerkEnabled ? (
         <div className="login-panel">
+          {expired && (
+            <div className="error" role="status">
+              Your session expired. Please sign in again.
+            </div>
+          )}
           <SignIn
             routing="path"
             path="/sign-in"
@@ -36,6 +43,11 @@ export function LoginPage() {
         </div>
       ) : (
         <form onSubmit={handleSubmit}>
+          {expired && (
+            <div className="error" role="status">
+              Your session expired. Please sign in again.
+            </div>
+          )}
           <span className="eyebrow">Staff access</span>
           <h1>Welcome to the staff workspace</h1>
           <p>Provisioned accounts and explicit branch grants are required.</p>

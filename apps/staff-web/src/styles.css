@@ -384,9 +384,17 @@ td em { display: block; color: #c54750; font-size: 0.6rem; margin-top: 4px; }
 .activity {
   display: flex;
   gap: 11px;
+  align-items: center;
   border-bottom: 1px solid var(--line);
   padding: 13px 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
 }
+
+.activity > div { flex: 1; min-width: 0; }
+.activity .button { flex: 0 0 auto; }
+.activity.unread { background: #e7f6f3; margin-inline: -20px; padding-inline: 20px; }
 
 .activity i {
   width: 8px;
