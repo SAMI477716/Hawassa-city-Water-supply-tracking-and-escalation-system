@@ -73,7 +73,11 @@ export function WalkInPage() {
       });
       navigate(`${rolePrefix(staffAccount?.roleCode)}/cases/${reference}`);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Invalid form");
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "Could not register the walk-in. Check the category, customer details, and description, then try again.",
+      );
     } finally {
       setSubmitting(false);
     }

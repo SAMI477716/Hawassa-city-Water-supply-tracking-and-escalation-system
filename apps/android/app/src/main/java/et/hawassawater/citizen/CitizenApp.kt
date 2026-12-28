@@ -90,7 +90,7 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
                 NavigationBar(containerColor = p.surface, tonalElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {
                     val tabs = listOf(Triple(Screen.Home, copy.navHome, Icons.Outlined.Home), Triple(Screen.Cases, copy.navRequests, Icons.AutoMirrored.Outlined.ReceiptLong), Triple(Screen.Notifications, copy.navInbox, Icons.Outlined.NotificationsNone), Triple(Screen.Profile, copy.navProfile, Icons.Outlined.PersonOutline))
                     tabs.forEach { (target, label, icon) ->
-                        NavigationBarItem(selected = navScreen == target, onClick = { screen = target }, icon = { Icon(icon, label, Modifier.size(22.dp)) }, label = { Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = p.navy, selectedTextColor = p.navy, unselectedIconColor = p.muted, unselectedTextColor = p.muted, indicatorColor = p.pale))
+                        NavigationBarItem(selected = navScreen == target, onClick = { screen = target }, icon = { Icon(icon, label, Modifier.size(24.dp)) }, label = { Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = p.navy, selectedTextColor = p.navy, unselectedIconColor = p.muted, unselectedTextColor = p.muted, indicatorColor = p.pale))
                     }
                 }
             }
@@ -222,7 +222,7 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
                                     Box(Modifier.size(36.dp).background(p.pale, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
                                         Icon(categoryIcon(service), null, Modifier.size(20.dp), tint = p.teal)
                                     }
-                                    Text(copy.category(service), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = p.ink)
+                                    Text(copy.category(service), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = p.ink)
                                 }
                             }
                         }
@@ -348,7 +348,7 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
                     Box(Modifier.size(34.dp).background(p.pale, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) { Icon(if (notice.title.contains("information", true)) Icons.Outlined.Description else Icons.Outlined.CheckCircle, null, Modifier.size(20.dp), tint = p.teal) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text(notice.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold, color = p.ink)
-                        Text(notice.body, color = p.muted, style = MaterialTheme.typography.bodySmall)
+                        Text(notice.body, color = p.muted, style = MaterialTheme.typography.bodyMedium)
                         Text("${notice.reference} · ${notice.date}", color = p.teal, style = MaterialTheme.typography.labelSmall)
                         if (!notice.read) TextButton({ onMarkRead(notice) }, contentPadding = PaddingValues(0.dp), colors = ButtonDefaults.textButtonColors(contentColor = p.teal)) { Text(copy.markAsRead, style = MaterialTheme.typography.labelSmall) }
                     }
@@ -439,7 +439,7 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
     }) { Text(copy.logout) } }, dismissButton = { TextButton({ confirmSignOut = false }) { Text(copy.cancel) } })
 }
 
-@Composable private fun ProfileField(label: String, value: String) { Column(Modifier.padding(vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(label, color = P.muted, style = MaterialTheme.typography.bodySmall); Text(value, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = P.ink) } }
+@Composable private fun ProfileField(label: String, value: String) { Column(Modifier.padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(label, color = P.muted, style = MaterialTheme.typography.bodyMedium); Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = P.ink) } }
 @Composable private fun ProfileAction(label: String, icon: ImageVector, onClick: () -> Unit, danger: Boolean = false) {
     val p = P
     Surface(onClick, color = p.surface, shape = WaterShape, border = BorderStroke(1.dp, p.border.copy(alpha = .7f))) {

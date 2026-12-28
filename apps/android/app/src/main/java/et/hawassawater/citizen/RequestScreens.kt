@@ -42,7 +42,7 @@ import kotlinx.coroutines.withContext
             Surface(Modifier.fillMaxWidth().clip(WaterShape).selectable(selected == service, onClick = { onSelect(service) }, role = Role.RadioButton), color = if (selected == service) p.pale else p.surface, shape = WaterShape, border = BorderStroke(1.dp, if (selected == service) p.teal else p.border)) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
                     Box(Modifier.size(42.dp).background(p.pale, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(categoryIcon(service), null, Modifier.size(24.dp), tint = if (selected == service) p.navy else p.teal) }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) { Text(copy.category(service), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = p.ink); Text(copy.serviceHelp(service), color = p.muted, style = MaterialTheme.typography.bodySmall) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) { Text(copy.category(service), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = p.ink); Text(copy.serviceHelp(service), color = p.muted, style = MaterialTheme.typography.bodyMedium) }
                     RadioButton(selected == service, null, modifier = Modifier.size(22.dp), colors = RadioButtonDefaults.colors(selectedColor = p.teal, unselectedColor = p.muted))
                 }
             }
@@ -111,7 +111,7 @@ import kotlinx.coroutines.withContext
             complaintOptions.chunked(2).forEach { pair -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { pair.forEach { option ->
                 Surface(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).selectable(category == option, role = Role.RadioButton, onClick = { category = option }), color = if (category == option) P.pale else P.surface, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, if (category == option) P.teal else P.border)) {
                     Row(Modifier.heightIn(min = 74.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        RadioButton(category == option, null, Modifier.size(18.dp)); Text(copy.category(option), style = MaterialTheme.typography.bodySmall)
+                        RadioButton(category == option, null, Modifier.size(20.dp)); Text(copy.category(option), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             } } }

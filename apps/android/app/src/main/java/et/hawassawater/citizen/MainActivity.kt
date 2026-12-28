@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
             val dark = themeState.isDark(isSystemInDarkTheme())
             HawassaTheme(darkTheme = dark) {
                 CompositionLocalProvider(LocalThemeState provides themeState) {
-                    Surface(Modifier.fillMaxSize(), color = if (authState == AuthState.Loading) Color(0xFF0C3D42) else P.canvas) {
+                    Surface(Modifier.fillMaxSize(), color = if (authState == AuthState.Loading || authState == AuthState.SignedOut) Color(0xFF0E2438) else P.canvas) {
                         Box(Modifier.fillMaxSize().then(if (authState == AuthState.Loading) Modifier else Modifier.safeDrawingPadding())) {
                             when (authState) {
                                 AuthState.Loading -> SplashScreen()

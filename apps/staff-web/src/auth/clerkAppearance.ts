@@ -10,7 +10,7 @@ export const clerkAppearance = {
     colorInputText: "#24343c",
     borderRadius: "0.5rem",
     fontFamily: "Inter, 'Noto Sans Ethiopic', system-ui, sans-serif",
-    fontSize: "0.875rem",
+    fontSize: "1rem",
   },
   layout: {
     socialButtonsPlacement: "top" as const,

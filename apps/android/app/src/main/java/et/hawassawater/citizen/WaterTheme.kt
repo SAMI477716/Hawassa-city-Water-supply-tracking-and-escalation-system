@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
@@ -46,7 +48,11 @@ import androidx.compose.ui.unit.sp
 
 internal val WaterBlue = Color(0xFF0C3D42)
 internal val WaterInk = Color(0xFF24343C)
-internal val WaterTeal = Color(0xFF0E6B68)
+internal val WaterTeal = Color(0xFF2AABEE)
+internal val LoginInk = Color(0xFFE7F4F6)
+internal val LoginMuted = Color(0xFFCFE3EA)
+internal val LoginAccent = Color(0xFF8FD4F8)
+internal val TelegramBlue = Color(0xFF2AABEE)
 internal val WaterMuted = Color(0xFF5C6B73)
 internal val WaterCanvas = Color(0xFFE7F0F1)
 internal val WaterPale = Color(0xFFD7EEEE)
@@ -73,7 +79,7 @@ internal data class WaterPalette(
 internal val LightPalette = WaterPalette(
     isDark = false,
     navy = Color(0xFF0C3D42),
-    teal = Color(0xFF0E6B68),
+    teal = Color(0xFF2AABEE),
     ink = Color(0xFF24343C),
     muted = Color(0xFF5C6B73),
     canvas = Color(0xFFE7F0F1),
@@ -132,6 +138,58 @@ internal val LocalThemeState = staticCompositionLocalOf { ThemeState() }
 internal val P: WaterPalette
     @Composable get() = LocalPalette.current
 
+@Composable
+internal fun LoginBackdrop(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    Box(
+        modifier.background(
+            Brush.linearGradient(
+                colors = listOf(Color(0xF00A1C2E), Color(0xD80E2438), Color(0xB32AABEE)),
+                start = Offset.Zero,
+                end = Offset(900f, 1400f),
+            ),
+        ),
+        content = content,
+    )
+}
+
+@Composable
+internal fun LoginHeroCopy(
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+) {
+    Column(
+        modifier,
+        horizontalAlignment = horizontalAlignment,
+        verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
+    ) {
+        WaterBrand(lightOnNavy = true)
+        Text(
+            "HAWASSA WATER · CITIZEN PORTAL",
+            color = LoginAccent,
+            style = MaterialTheme.typography.labelMedium,
+        )
+        Text(
+            if (compact) "Every request matters.\nEvery update counts." else "Every Request Matters.\nEvery Update Counts.",
+            color = Color.White,
+            style = if (compact) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge,
+        )
+        Text(
+            "Apply, report, and follow your water-service request - one trusted connection for Hawassa.",
+            color = LoginMuted,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        if (!compact) {
+            Text(
+                "Submit. Track. Follow up. Stay informed.",
+                color = LoginInk,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+}
+
 @Composable fun HawassaTheme(darkTheme: Boolean = false, content: @Composable () -> Unit) {
     val palette = if (darkTheme) DarkPalette else LightPalette
     val view = LocalView.current
@@ -172,15 +230,16 @@ internal val P: WaterPalette
                 error = palette.danger,
             ),
             typography = Typography(
-                headlineLarge = TextStyle(fontSize = 29.sp, lineHeight = 37.sp, fontWeight = FontWeight.Bold),
-                headlineMedium = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold),
-                titleLarge = TextStyle(fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
-                titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
-                bodyLarge = TextStyle(fontSize = 15.sp, lineHeight = 23.sp),
-                bodyMedium = TextStyle(fontSize = 13.sp, lineHeight = 20.sp),
-                bodySmall = TextStyle(fontSize = 11.sp, lineHeight = 16.sp),
-                labelLarge = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
-                labelSmall = TextStyle(fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
+                headlineLarge = TextStyle(fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold),
+                headlineMedium = TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold),
+                titleLarge = TextStyle(fontSize = 23.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold),
+                titleMedium = TextStyle(fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold),
+                bodyLarge = TextStyle(fontSize = 17.sp, lineHeight = 26.sp),
+                bodyMedium = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
+                bodySmall = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
+                labelLarge = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+                labelMedium = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+                labelSmall = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
             ),
             shapes = Shapes(small = RoundedCornerShape(10.dp), medium = WaterShape, large = RoundedCornerShape(22.dp)),
             content = content,
@@ -229,26 +288,30 @@ internal val P: WaterPalette
 }
 
 @Composable internal fun PrimaryAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Button(onClick, modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = enabled, shape = WaterShape, colors = ButtonDefaults.buttonColors(containerColor = P.navy, contentColor = if (P.isDark) P.onNavy else Color.White)) { Text(label) }
+    Button(onClick, modifier.fillMaxWidth().heightIn(min = 56.dp), enabled = enabled, shape = WaterShape, colors = ButtonDefaults.buttonColors(containerColor = P.navy, contentColor = if (P.isDark) P.onNavy else Color.White)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 @Composable internal fun SecondaryAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val p = P
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 50.dp), shape = WaterShape, border = BorderStroke(1.dp, p.border), colors = ButtonDefaults.outlinedButtonColors(containerColor = p.surface, contentColor = p.navy)) { Text(label) }
+    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 54.dp), shape = WaterShape, border = BorderStroke(1.dp, p.border), colors = ButtonDefaults.outlinedButtonColors(containerColor = p.surface, contentColor = p.navy)) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 @Composable internal fun InfoNote(text: String, error: Boolean = false, icon: ImageVector = Icons.Outlined.Info) {
     val p = P
     Row(Modifier.fillMaxWidth().background(if (error) p.danger.copy(alpha = .14f) else p.pale, RoundedCornerShape(12.dp)).padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
         Icon(icon, null, Modifier.size(19.dp), tint = if (error) p.danger else p.teal)
-        Text(text, style = MaterialTheme.typography.bodySmall, color = if (error) p.danger else p.ink)
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = if (error) p.danger else p.ink)
     }
 }
 
 @Composable internal fun WhiteCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val p = P
     Surface(modifier.fillMaxWidth(), color = p.surface, shape = WaterShape, border = BorderStroke(1.dp, p.border.copy(alpha = .8f)), shadowElevation = if (p.isDark) 0.dp else 1.dp) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }
 
@@ -257,14 +320,14 @@ internal val P: WaterPalette
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text(label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = p.ink)
+        Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = p.ink)
         BasicTextField(
             value, onChange,
             Modifier.fillMaxWidth().testTag("field:$label")
                 .semantics { contentDescription = label; if (error != null) error(error) }
                 .background(p.surface, RoundedCornerShape(11.dp))
                 .border(if (focused) 1.5.dp else 1.dp, if (error != null) p.danger else if (focused) p.teal else p.border, RoundedCornerShape(11.dp))
-                .heightIn(min = if (lines == 1) 48.dp else 96.dp).padding(horizontal = 14.dp, vertical = 13.dp),
+                .heightIn(min = if (lines == 1) 52.dp else 104.dp).padding(horizontal = 16.dp, vertical = 14.dp),
             readOnly = readOnly, minLines = lines, singleLine = lines == 1,
             interactionSource = interaction, cursorBrush = SolidColor(p.teal),
             keyboardOptions = KeyboardOptions(keyboardType = if (label.contains("Phone", true)) KeyboardType.Phone else KeyboardType.Text),
@@ -288,5 +351,5 @@ internal val P: WaterPalette
         CaseStatus.NeedsInformation -> p.danger.copy(alpha = .16f)
         CaseStatus.Completed -> p.pale
     }
-    Text(copy.status(status), Modifier.background(bg, RoundedCornerShape(5.dp)).padding(horizontal = 7.dp, vertical = 4.dp), color = fg, style = MaterialTheme.typography.labelSmall)
+    Text(copy.status(status), Modifier.background(bg, RoundedCornerShape(5.dp)).padding(horizontal = 8.dp, vertical = 5.dp), color = fg, style = MaterialTheme.typography.labelMedium)
 }
