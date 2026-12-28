@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import { ClerkProvider, useAuth, useUser } from "@clerk/react";
+import { citizenClerkLocalization } from "@/auth/clerkAppearance";
 import {
   addEscalation,
   createCase,
@@ -805,6 +806,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         publishableKey={clerkPublishableKey}
         afterSignOutUrl="/sign-in"
         touchSession={false}
+        localization={citizenClerkLocalization}
       >
         <ClerkBackedProvider>{children}</ClerkBackedProvider>
       </ClerkProvider>

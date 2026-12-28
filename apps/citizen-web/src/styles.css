@@ -258,6 +258,17 @@ p { color: var(--muted); line-height: 1.5; }
 }
 .portal-shell .workspace > header strong { font-size: 0.85rem; font-weight: 600; color: var(--heading); }
 .portal-shell .workspace > main { flex: 1; }
+.portal-shell .page.container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 16px 20px 32px;
+}
+.portal-shell .settings-panel {
+  max-width: 720px;
+  margin: 0;
+}
+.portal-shell .settings-panel .form-actions { justify-content: flex-start; }
 .workspace-title {
   display: flex;
   align-items: center;
@@ -265,6 +276,39 @@ p { color: var(--muted); line-height: 1.5; }
   min-width: 0;
 }
 .header-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  color: var(--heading);
+  background: transparent;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.icon-btn:hover {
+  background: var(--table-head);
+  text-decoration: none;
+  color: var(--heading);
+  border-color: var(--line);
+}
+.icon-btn svg { display: block; }
+.icon-btn b {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #c54750;
+  color: white;
+  border-radius: 8px;
+  font-size: 0.56rem;
+  min-width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  padding: 0 3px;
+}
 .sidebar-toggle {
   width: 34px;
   height: 34px;
@@ -430,30 +474,38 @@ footer .brand { color: white; }
   position: relative;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  align-items: center;
-  padding: 36px;
+  place-items: center;
+  padding: 32px 24px;
   background: #0c3238 url("/login-water.jpg") center / cover no-repeat;
 }
 .login:before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, rgba(8, 42, 48, 0.92) 0 48%, rgba(11, 95, 92, 0.45) 100%);
+  background: linear-gradient(105deg, rgba(8, 42, 48, 0.9) 0 42%, rgba(11, 95, 92, 0.5) 100%);
+}
+.login-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 400px) minmax(340px, 400px);
+  gap: 28px 36px;
+  align-items: center;
+  width: min(880px, 100%);
 }
 .login-copy,
 .login-panel,
 .login .auth-form { position: relative; z-index: 1; }
-.login-copy { color: #e7f4f6; max-width: 640px; padding: 16px; }
-.login-copy .brand { color: white; margin: 0 0 28px; }
+.login-copy { color: #e7f4f6; max-width: none; padding: 8px 0; }
+.login-copy .brand { color: white; margin: 0 0 20px; }
 .login-copy .brand small { color: #b7d4d8; }
 .login-copy h1 {
   color: white;
-  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
   line-height: 1.2;
   margin: 0 0 12px;
 }
-.login-copy p { color: #cfe3ea; font-size: 0.95rem; max-width: 34rem; }
+.login-copy p { color: #cfe3ea; font-size: 0.95rem; max-width: none; }
 .login-kicker {
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -462,17 +514,33 @@ footer .brand { color: white; }
   color: #8cd9d4;
   margin-bottom: 10px;
 }
-.login-panel,
-.login .auth-form {
-  width: min(420px, 100%);
-  margin: 0 auto;
+.login-alt { font-weight: 600; color: #e8f6f4; }
+.login-panel {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.login .auth-form,
+.login-form {
+  width: 100%;
+  margin: 0;
   background: var(--surface);
   padding: 22px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 22px 50px rgba(4, 28, 36, 0.28);
 }
 .login .auth-form h2 { font-size: 1.15rem; margin: 4px 0 8px; }
 .login .auth-form .button { width: 100%; margin-top: 8px; }
+.login-extra {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #d7eef2;
+}
+.login-extra a { color: #8cd9d4; }
 .login-panel .cl-card,
 .login-panel .cl-cardBox,
 .auth-form .cl-card,
@@ -758,7 +826,8 @@ html[data-theme="dark"] .timeline li::before { border-left-color: var(--line); }
   .auth-wrap { gap: 16px; }
   .auth-wrap aside { padding: 20px; min-height: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .login { grid-template-columns: 1fr; padding: 20px; }
+  .login { padding: 20px; }
+  .login-stage { grid-template-columns: 1fr; width: min(400px, 100%); }
 }
 @media (max-width: 650px) {
   .portal-shell { display: block; }

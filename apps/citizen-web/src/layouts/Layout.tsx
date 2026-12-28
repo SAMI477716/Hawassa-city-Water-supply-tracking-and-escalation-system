@@ -142,6 +142,21 @@ function PortalShell({ children }: { children: ReactNode }) {
             <LocaleSelect />
             {signedIn && (
               <Link
+                className="icon-btn"
+                to="/notifications"
+                title={t.navInbox}
+                aria-label={
+                  unread
+                    ? `${t.navInbox}, ${unread} unread`
+                    : t.navInbox
+                }
+              >
+                <Bell size={18} strokeWidth={1.85} aria-hidden="true" />
+                {unread > 0 ? <b>{unread}</b> : null}
+              </Link>
+            )}
+            {signedIn && (
+              <Link
                 className="avatar"
                 to="/settings"
                 title={t.manageProfile}

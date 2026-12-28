@@ -20,7 +20,7 @@ export function SignInPage() {
   return (
     <AuthShell>
       {isClerkEnabled ? (
-        <div className="auth-form">
+        <>
           {expired && (
             <div className="notice warning" role="status">
               {t.sessionExpired}
@@ -33,7 +33,7 @@ export function SignInPage() {
             fallbackRedirectUrl="/home"
             appearance={clerkAppearance}
           />
-        </div>
+        </>
       ) : (
         <form className="auth-form" onSubmit={submit}>
           {expired && (

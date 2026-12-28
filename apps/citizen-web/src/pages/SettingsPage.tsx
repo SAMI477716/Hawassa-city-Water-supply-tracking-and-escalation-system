@@ -27,7 +27,7 @@ export function SettingsPage() {
             <p>{t.sessionHint}</p>
           </div>
         </div>
-        <div className="narrow-card">
+        <div className="panel settings-panel">
           <h2>{t.settings}</h2>
           <dl className="detail-list">
             <div>

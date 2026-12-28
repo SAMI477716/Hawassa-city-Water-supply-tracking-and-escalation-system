@@ -10,7 +10,7 @@ export function RegisterPage() {
   return (
     <AuthShell>
       {isClerkEnabled ? (
-        <div className="auth-form">
+        <>
           <SignUp
             routing="path"
             path="/register"
@@ -18,10 +18,10 @@ export function RegisterPage() {
             fallbackRedirectUrl="/home"
             appearance={clerkAppearance}
           />
-          <p className="form-foot">
+          <p className="form-foot login-extra">
             Or <Link to="/register/phone">register with Telegram code</Link>
           </p>
-        </div>
+        </>
       ) : (
         <form className="auth-form">
           <h2>Create your account</h2>

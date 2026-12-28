@@ -52,3 +52,49 @@ it("collapses the citizen portal sidebar to icons", async () => {
   expect(container.querySelector(".portal-shell")).toHaveClass("collapsed");
   expect(view.getByRole("button", { name: /expand sidebar/i })).toBeInTheDocument();
 });
+
+it("places citizen notifications in the top-right header", async () => {
+  globalThis.sessionStorage?.setItem("hawassa-signed-in", "true");
+  const { App } = await import("./App");
+  const { container } = render(
+    <MemoryRouter initialEntries={["/home"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const view = within(container);
+  const header = container.querySelector(".portal-shell .workspace > header");
+  expect(header).toBeTruthy();
+  expect(
+    within(header as HTMLElement).getByRole("link", { name: /notifications/i }),
+  ).toHaveAttribute("href", "/notifications");
+  expect(view.getAllByRole("link", { name: /notifications/i }).length).toBeGreaterThan(1);
+});
+
+it("keeps citizen login copy beside the sign-in panel", async () => {
+  const { App } = await import("./App");
+  const { container } = render(
+    <MemoryRouter initialEntries={["/sign-in"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const view = within(container);
+  expect(container.querySelector(".login-stage")).toBeTruthy();
+  expect(view.getByText(/hawassa water · citizen portal/i)).toBeInTheDocument();
+  expect(
+    view.getByRole("heading", { name: /every request matters/i }),
+  ).toBeInTheDocument();
+});
+
+it("attaches citizen settings to the left of the workspace", async () => {
+  globalThis.sessionStorage?.setItem("hawassa-signed-in", "true");
+  const { App } = await import("./App");
+  const { container } = render(
+    <MemoryRouter initialEntries={["/settings"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const view = within(container);
+  expect(await view.findByRole("heading", { name: /manage profile/i })).toBeInTheDocument();
+  expect(container.querySelector(".settings-panel")).toBeTruthy();
+  expect(container.querySelector(".narrow-card")).toBeNull();
+});

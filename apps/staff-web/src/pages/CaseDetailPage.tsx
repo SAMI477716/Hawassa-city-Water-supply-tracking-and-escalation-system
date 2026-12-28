@@ -12,10 +12,11 @@ import {
   actionLabel,
   noteForAction,
   successForAction,
+  technicianRoleForCase,
+  tshAssignMessage,
   validateActionNote,
 } from "@/utils/staffActions";
 import {
-  ROLE_LABELS,
   caseActionsFor,
   hasPermission,
   rolePrefix,
@@ -128,6 +129,8 @@ export function CaseDetailPage() {
     hasPermission(staffAccount?.roleCode, "cases.monitor") ||
     hasPermission(staffAccount?.roleCode, "technical.queue");
   const closed = ["closed", "rejected"].includes(item.status);
+  const technician = technicianRoleForCase(item, state.cases);
+  const nextAssign = tshAssignMessage(technician);
 
   const runAction = async (action: string) => {
     const prepared = noteForAction(action, note);
@@ -148,7 +151,7 @@ export function CaseDetailPage() {
       );
       if (isLiveApiMode) setLiveItem(updated);
       setNote("");
-      setFeedback(successForAction(action, prepared, updated.status));
+      setFeedback(successForAction(action, prepared, updated.status, technician));
     } catch (cause) {
       setFeedback(null);
       setError(cause instanceof Error ? cause.message : "Action failed");
@@ -340,7 +343,7 @@ export function CaseDetailPage() {
                 <textarea
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
-                  placeholder="Example: We accepted your meter replacement. A plumber will be assigned next."
+                  placeholder="Example: We accepted your request. The branch is reviewing the details."
                 />
               </label>
             )}
@@ -389,18 +392,24 @@ export function CaseDetailPage() {
                   from Task assignment.
                 </p>
               </>
-            ) : (
+            ) : item.status === "submitted" ? (
               <>
                 <p>
                   <strong>No field officer assigned yet</strong>
                 </p>
                 <p>
-                  This card is not the current login (
-                  {ROLE_LABELS[staffAccount?.roleCode ?? ""] ??
-                    staffAccount?.roleCode}
-                  ). It shows who will do the site visit. Assign from the
-                  technical workspace when the case is ready for survey or
-                  plumbing.
+                  After you accept this request, {nextAssign} Customer Service
+                  does not assign the {technician}.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  <strong>{nextAssign}</strong>
+                </p>
+                <p>
+                  Customer Service does not assign the {technician}. Technical
+                  Service Head picks the officer from Task assignment.
                 </p>
               </>
             )}

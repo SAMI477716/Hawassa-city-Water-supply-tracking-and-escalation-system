@@ -4,6 +4,8 @@ import {
   actionLabel,
   noteForAction,
   successForAction,
+  technicianRoleForCase,
+  tshAssignMessage,
   validateActionNote,
 } from "./staffActions";
 
@@ -25,5 +27,23 @@ describe("staffActions", () => {
     expect(successForAction("accept", "Your request was accepted.", "under_review").title).toBe(
       "You accepted this request",
     );
+    expect(
+      successForAction("accept", "Your request was accepted.", "under_review", "plumber").body,
+    ).toMatch(/TSH will assign a plumber/i);
+  });
+
+  it("names plumber or surveyor from the case category for CSH", () => {
+    expect(technicianRoleForCase({ categoryCode: "meter_replacement" })).toBe("plumber");
+    expect(technicianRoleForCase({ categoryCode: "new_connection" })).toBe("surveyor");
+    expect(technicianRoleForCase({ categoryCode: "new_sewerage_connection" })).toBe("surveyor");
+    expect(technicianRoleForCase({ categoryCode: "sewerage_blockage" })).toBe("plumber");
+    expect(technicianRoleForCase({ categoryCode: "service_delay" })).toBe("technician");
+    expect(
+      technicianRoleForCase(
+        { categoryCode: "service_delay", relatedRequestReference: "HWS-1" },
+        [{ reference: "HWS-1", categoryCode: "meter_inspection" }],
+      ),
+    ).toBe("surveyor");
+    expect(tshAssignMessage("surveyor")).toBe("TSH will assign a surveyor.");
   });
 });

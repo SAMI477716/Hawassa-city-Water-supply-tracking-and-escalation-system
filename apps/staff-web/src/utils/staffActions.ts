@@ -1,3 +1,5 @@
+import { categories } from "@hawassa/demo-data";
+
 export type StaffCaseAction =
   | "accept"
   | "reject"
@@ -8,6 +10,8 @@ export type StaffCaseAction =
   | "record_milestone"
   | "assign"
   | "start_work";
+
+export type TechnicianRole = "plumber" | "surveyor" | "technician";
 
 type ActionCopy = {
   label: string;
@@ -22,7 +26,7 @@ type ActionCopy = {
 export const ACTION_COPY: Record<string, ActionCopy> = {
   accept: {
     label: "Accept request",
-    hint: "Move the case into branch review.",
+    hint: "Move the case into branch review. TSH then assigns the plumber or surveyor.",
     successTitle: "You accepted this request",
     defaultNote: "Your request was accepted and is now under review at the branch.",
     tone: "primary",
@@ -122,12 +126,40 @@ export function validateActionNote(action: string, typed: string) {
   return "";
 }
 
-export function successForAction(action: string, note: string, status: string) {
+export function technicianRoleForCase(
+  item: { categoryCode: string; relatedRequestReference?: string | null },
+  related: { reference: string; categoryCode: string }[] = [],
+): TechnicianRole {
+  const fromCode = (code?: string): TechnicianRole | null => {
+    const kind = categories.find((row) => row.code === code)?.defaultTaskKind;
+    if (kind === "plumbing") return "plumber";
+    if (kind === "survey") return "surveyor";
+    return null;
+  };
+  return (
+    fromCode(item.categoryCode) ??
+    fromCode(related.find((row) => row.reference === item.relatedRequestReference)?.categoryCode) ??
+    "technician"
+  );
+}
+
+export function tshAssignMessage(role: TechnicianRole) {
+  return `TSH will assign a ${role}.`;
+}
+
+export function successForAction(
+  action: string,
+  note: string,
+  status: string,
+  technician?: TechnicianRole,
+) {
   const copy = ACTION_COPY[action];
   const statusLabel = status.replaceAll("_", " ");
+  const next =
+    action === "accept" ? ` ${tshAssignMessage(technician ?? "technician")}` : "";
   return {
     title: copy?.successTitle ?? `You recorded “${actionLabel(action)}”`,
-    body: `Current status: ${statusLabel}. The citizen can see the message below.`,
+    body: `Current status: ${statusLabel}.${next} The citizen can see the message below.`,
     quote: note,
   };
 }

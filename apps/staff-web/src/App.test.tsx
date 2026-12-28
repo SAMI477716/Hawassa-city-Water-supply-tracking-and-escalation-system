@@ -29,6 +29,19 @@ it("renders the branch dashboard", async () => {
   ).toBeInTheDocument();
 });
 
+it("keeps staff login copy beside the sign-in panel", async () => {
+  const { App } = await import("./App");
+  const { container } = render(
+    <MemoryRouter initialEntries={["/sign-in"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const view = within(container);
+  expect(container.querySelector(".login-stage")).toBeTruthy();
+  expect(view.getByText(/hawassa water · staff portal/i)).toBeInTheDocument();
+  expect(view.getByRole("heading", { name: /every request matters/i })).toBeInTheDocument();
+});
+
 it("collapses the staff sidebar to icons", async () => {
   const { App } = await import("./App");
   const { container } = render(
@@ -67,6 +80,18 @@ it("confirms a staff action and lets a timeline message be edited", async () => 
   fireEvent.click(view.getByRole("button", { name: /save correction/i }));
   expect(await view.findByText(/you corrected a posted message/i)).toBeInTheDocument();
   expect(view.getAllByText(/documents look complete/i).length).toBeGreaterThan(0);
+});
+
+it("tells CSH that TSH will assign the matching technician after accept", async () => {
+  const { App } = await import("./App");
+  const { container } = render(
+    <MemoryRouter initialEntries={["/csh/cases/HWS-2026-0097"]}>
+      <App />
+    </MemoryRouter>,
+  );
+  const view = within(container);
+  expect(await view.findByRole("heading", { name: "HWS-2026-0097" })).toBeInTheDocument();
+  expect(view.getByText(/TSH will assign a surveyor/i)).toBeInTheDocument();
 });
 
 it("does not show a 404 error on property claims in demo mode", async () => {
