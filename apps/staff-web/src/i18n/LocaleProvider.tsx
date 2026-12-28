@@ -6,15 +6,16 @@ import {
   useState,
 } from "react";
 import type { Locale } from "@hawassa/demo-data";
-import { staffCopy, staffLabel } from "./copy";
+import { staffCopyFor, staffLabel, staffRoleLabel } from "./copy";
 
 const STORAGE_KEY = "hawassa-staff-locale";
 
 type LocaleContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: (typeof staffCopy)["en"];
+  t: ReturnType<typeof staffCopyFor>;
   label: (value: string) => string;
+  roleLabel: (roleCode: string) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -33,8 +34,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       value={{
         locale,
         setLocale,
-        t: staffCopy[locale] as (typeof staffCopy)["en"],
+        t: staffCopyFor(locale),
         label: (value) => staffLabel(locale, value),
+        roleLabel: (code) => staffRoleLabel(locale, code),
       }}
     >
       {children}

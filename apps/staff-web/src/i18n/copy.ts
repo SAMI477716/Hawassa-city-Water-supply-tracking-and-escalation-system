@@ -30,6 +30,30 @@ export const staffCopy = {
     Dark: "Dark",
     Language: "Language",
     "Sign out": "Sign out",
+    loginKicker: "Hawassa Water · Staff portal",
+    loginTitle: "Every request matters. Every update counts.",
+    loginBody:
+      "Review citizen cases, assign field work, and keep Hawassa Water moving — one workspace for the branch.",
+    loginAlt: "Review. Assign. Resolve. Stay informed.",
+    staffAccess: "Staff access",
+    welcomeStaff: "Welcome to the staff workspace",
+    staffSignInBlurb: "Provisioned accounts and explicit branch grants are required.",
+    demoLoginNote: "Local review demo · synthetic records only",
+    signIn: "Sign in",
+    email: "Email",
+    password: "Password",
+    staffWorkspace: "Staff workspace",
+    operatingBranch: "Operating branch",
+    systemScope: "System scope",
+    expandSidebar: "Expand sidebar",
+    collapseSidebar: "Collapse sidebar",
+    sessionExpiredStaff: "Your session expired. Please sign in again.",
+    role_customer_service_head: "Customer Service Head",
+    role_technical_service_head: "Technical Service Head",
+    role_surveyor: "Surveyor",
+    role_plumber: "Plumber",
+    role_branch_manager: "Branch Manager",
+    role_system_admin: "System Administrator",
   },
   am: {
     Dashboard: "ዳሽቦርድ",
@@ -60,6 +84,30 @@ export const staffCopy = {
     Dark: "ጨለማ",
     Language: "ቋንቋ",
     "Sign out": "ውጣ",
+    loginKicker: "ሀዋሳ ውሃ · የሰራተኞች ፖርታል",
+    loginTitle: "እያንዳንዱ ጥያቄ ዋጋ አለው። እያንዳንዱ ዝማኔ ይቆጠራል።",
+    loginBody:
+      "የዜጎች ጉዳዮችን ይገምግሙ፣ የመስክ ስራ ይመድቡ እና ሀዋሳ ውሃን በቅርንጫፍ ቦታ አንድ ላይ ያስተዳድሩ።",
+    loginAlt: "ግምገማ። ምደባ። መፍትሄ። ዝመን።",
+    staffAccess: "የሰራተኛ መዳረሻ",
+    welcomeStaff: "ወደ የሰራተኞች ቦታ እንኳን ደህና መጡ",
+    staffSignInBlurb: "የተዘጋጁ መለያዎች እና የቅርንጫፍ ፍቃድ ያስፈልጋል።",
+    demoLoginNote: "የአካባቢ ሙከራ · የሙከራ ውሂብ ብቻ",
+    signIn: "ይግቡ",
+    email: "ኢሜይል",
+    password: "የይለፍ ቃል",
+    staffWorkspace: "የሰራተኞች ቦታ",
+    operatingBranch: "የሚሰራበት ቅርንጫፍ",
+    systemScope: "የስርዓት ስፋት",
+    expandSidebar: "ጎን አሞሌ ዘርጋ",
+    collapseSidebar: "ጎን አሞሌ አጥፋ",
+    sessionExpiredStaff: "ክፍለ ጊዜዎ አልቋል። እባክዎ እንደገና ይግቡ።",
+    role_customer_service_head: "የደንበኞች ሥራ አስፈጻሚ",
+    role_technical_service_head: "የቴክኒክ ሥራ አስፈጻሚ",
+    role_surveyor: "ዳሳሽ",
+    role_plumber: "ቧንቧ ባለሙያ",
+    role_branch_manager: "የቅርንጫፍ አስተዳዳሪ",
+    role_system_admin: "የስርዓት አስተዳዳሪ",
   },
   sid: {
     Dashboard: "Gashshote xaa",
@@ -90,12 +138,49 @@ export const staffCopy = {
     Dark: "Dimmite",
     Language: "Afii",
     "Sign out": "Ba'i",
+    loginKicker: "Hawaasa Dancha · Hojjetaa portal",
+    loginTitle: "Gaaffonni hundi barcuma. Haaro leellishshinni hundi lakki.",
+    loginBody:
+      "Dagate gaaffuwa qoradhu, dira hojjete ramadi, Hawaasa Dancha dame darga tokko keessi to'i.",
+    loginAlt: "Qoradhu. Ramadi. Furadhu. Leellisha.",
+    staffAccess: "Hojjetaa seenu",
+    welcomeStaff: "Hojjetaa iddoote baga nagaan dhuftan",
+    staffSignInBlurb: "Maareekko qopheessine haala dame kenno barbaachisa.",
+    demoLoginNote: "Leellishshu demo · leellishshu daata qofa",
+    signIn: "Eonni",
+    email: "Imeeli",
+    password: "Jeecha darbii",
+    staffWorkspace: "Hojjetaa iddo",
+    operatingBranch: "Dame hojjetu",
+    systemScope: "Sirna bal'ina",
+    expandSidebar: "Kiyyo falaqis",
+    collapseSidebar: "Kiyyo cufi",
+    sessionExpiredStaff: "Sessiyoni kiiro xumurino. Hayyite eonni.",
+    role_customer_service_head: "Maamila ogeessa guddaa",
+    role_technical_service_head: "Tekinike ogeessa guddaa",
+    role_surveyor: "Qorowaa",
+    role_plumber: "Tuuta hojjetaa",
+    role_branch_manager: "Dame bulchaa",
+    role_system_admin: "Sirna bulchaa",
   },
 } as const;
 
 export type StaffCopyKey = keyof typeof staffCopy.en;
 
+type StaffCopyTable = Record<string, string>;
+
+export function staffCopyFor(locale: Locale): StaffCopyTable {
+  return {
+    ...(staffCopy.en as StaffCopyTable),
+    ...(staffCopy[locale] as StaffCopyTable),
+  };
+}
+
 export function staffLabel(locale: Locale, label: string) {
-  const table = staffCopy[locale] as Record<string, string>;
-  return table[label] ?? label;
+  return staffCopyFor(locale)[label] ?? label;
+}
+
+export function staffRoleLabel(locale: Locale, roleCode: string) {
+  const key = `role_${roleCode}`;
+  return staffCopyFor(locale)[key] ?? roleCode;
 }

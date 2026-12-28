@@ -4,12 +4,15 @@ import { SignIn } from "@clerk/react";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
 import { clerkAppearance } from "@/auth/clerkAppearance";
+import { useStaffLocale } from "@/i18n/LocaleProvider";
+import { LocaleSelect } from "@/components/common/LocaleSelect";
 
 export function LoginPage() {
   const { setSignedIn, isClerkEnabled } = useStaff();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const expired = params.get("reason") === "expired";
+  const { t } = useStaffLocale();
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -19,22 +22,22 @@ export function LoginPage() {
 
   return (
     <div className="login">
+      <div className="login-lang">
+        <LocaleSelect />
+      </div>
       <div className="login-stage">
         <div className="login-copy">
           <Brand />
-          <p className="login-kicker">Hawassa Water · Staff portal</p>
-          <h1>Every request matters. Every update counts.</h1>
-          <p>
-            Review citizen cases, assign field work, and keep Hawassa Water
-            moving — one workspace for the branch.
-          </p>
-          <p className="login-alt">Review. Assign. Resolve. Stay informed.</p>
+          <p className="login-kicker">{t.loginKicker}</p>
+          <h1>{t.loginTitle}</h1>
+          <p>{t.loginBody}</p>
+          <p className="login-alt">{t.loginAlt}</p>
         </div>
         {isClerkEnabled ? (
           <div className="login-panel">
             {expired && (
               <div className="error" role="status">
-                Your session expired. Please sign in again.
+                {t.sessionExpiredStaff}
               </div>
             )}
             <SignIn
@@ -51,11 +54,11 @@ export function LoginPage() {
                 Your session expired. Please sign in again.
               </div>
             )}
-            <span className="eyebrow">Staff access</span>
-            <h1>Welcome to the staff workspace</h1>
-            <p>Provisioned accounts and explicit branch grants are required.</p>
+            <span className="eyebrow">{t.staffAccess}</span>
+            <h1>{t.welcomeStaff}</h1>
+            <p>{t.staffSignInBlurb}</p>
             <label>
-              Email
+              {t.email}
               <input
                 required
                 type="email"
@@ -63,7 +66,7 @@ export function LoginPage() {
               />
             </label>
             <label>
-              Password
+              {t.password}
               <input
                 required
                 type="password"
@@ -71,9 +74,9 @@ export function LoginPage() {
               />
             </label>
             <button className="button" type="submit">
-              Sign in
+              {t.signIn}
             </button>
-            <small>Local review demo · synthetic records only</small>
+            <small>{t.demoLoginNote}</small>
           </form>
         )}
       </div>

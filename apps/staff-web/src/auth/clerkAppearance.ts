@@ -1,13 +1,20 @@
 const BRAND_BLUE = "#007AC9";
+const INK = "#24343c";
+const MUTED = "#5c6b73";
+const BORDER = "#c9d2d8";
+const SURFACE = "#ffffff";
 
 export const clerkAppearance = {
   variables: {
     colorPrimary: BRAND_BLUE,
-    colorText: "#24343c",
-    colorTextSecondary: "#5c6b73",
-    colorBackground: "#ffffff",
-    colorInputBackground: "#ffffff",
-    colorInputText: "#24343c",
+    colorText: INK,
+    colorTextSecondary: MUTED,
+    colorBackground: SURFACE,
+    colorInputBackground: SURFACE,
+    colorInputText: INK,
+    colorNeutral: INK,
+    colorMuted: "#f4f5f7",
+    colorShimmer: "#eef1f4",
     borderRadius: "0.5rem",
     fontFamily: "Inter, 'Noto Sans Ethiopic', system-ui, sans-serif",
     fontSize: "1rem",
@@ -37,10 +44,40 @@ export const clerkAppearance = {
       borderRadius: "12px",
       backgroundColor: "#ffffff",
     },
-    headerTitle: { fontSize: "1.2rem", fontWeight: "600", letterSpacing: "-0.02em" },
-    headerSubtitle: { fontSize: "0.82rem" },
-    socialButtonsBlockButton: { borderRadius: "8px" },
-    formFieldInput: { borderRadius: "8px" },
+    headerTitle: {
+      fontSize: "1.2rem",
+      fontWeight: "600",
+      letterSpacing: "-0.02em",
+      color: INK,
+    },
+    headerSubtitle: { fontSize: "0.82rem", color: MUTED },
+    socialButtonsBlockButton: {
+      borderRadius: "8px",
+      backgroundColor: SURFACE,
+      color: INK,
+      border: `1px solid ${BORDER}`,
+      boxShadow: "none",
+    },
+    socialButtonsBlockButtonText: {
+      color: INK,
+      fontWeight: "600",
+    },
+    alternativeMethodsBlockButton: {
+      backgroundColor: SURFACE,
+      color: INK,
+      border: `1px solid ${BORDER}`,
+    },
+    alternativeMethodsBlockButtonText: { color: INK },
+    formFieldLabel: { color: INK },
+    formFieldInput: {
+      borderRadius: "8px",
+      backgroundColor: SURFACE,
+      color: INK,
+      border: `1px solid ${BORDER}`,
+    },
+    dividerText: { color: MUTED },
+    dividerLine: { backgroundColor: "#d8dee4" },
+    formFieldInputShowPasswordButton: { color: MUTED },
     formButtonPrimary: {
       backgroundColor: BRAND_BLUE,
       boxShadow: "none",

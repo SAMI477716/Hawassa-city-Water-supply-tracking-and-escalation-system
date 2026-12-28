@@ -34,7 +34,7 @@ import {
   submitInformationResponse,
   updateLocalePreference,
 } from "@/services/citizenApi";
-import { copy, CopyDictionary } from "@/utils/copy";
+import { copyFor, CopyDictionary } from "@/utils/copy";
 
 const clerkPublishableKey =
   import.meta.env.VITE_CLERK_PUBLISHABLE_KEY?.trim() ?? "";
@@ -189,7 +189,7 @@ function BaseAppProvider({
     () => ({
       locale,
       setLocale,
-      t: copy[locale] as CopyDictionary,
+      t: copyFor(locale),
       state,
       setState,
       signedIn,

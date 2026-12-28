@@ -20,27 +20,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.clerk.api.ui.ClerkColors
-import com.clerk.api.ui.ClerkTheme
 import com.clerk.ui.auth.AuthMode
 import com.clerk.ui.auth.AuthView
 import kotlinx.coroutines.delay
-
-@Composable
-internal fun waterClerkTheme(): ClerkTheme {
-    val p = P
-    return ClerkTheme(
-        colors = ClerkColors(
-            primary = TelegramBlue,
-            primaryForeground = Color.White,
-            background = Color.White,
-            input = Color.White,
-            foreground = p.ink,
-            mutedForeground = p.muted,
-            border = p.border,
-        ),
-    )
-}
 
 @Composable
 internal fun SplashScreen() {
@@ -116,7 +98,6 @@ internal fun InitializationError(onRetry: () -> Unit) {
 @Composable
 internal fun WelcomeFlow() {
     var screen by remember { mutableStateOf("welcome") }
-    val p = P
     BackHandler(screen != "welcome") { screen = "welcome" }
     LoginBackdrop(Modifier.fillMaxSize()) {
         Column(
@@ -202,26 +183,16 @@ internal fun WelcomeFlow() {
                             .fillMaxWidth()
                             .weight(1f, fill = false),
                     ) {
-                        Column(Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp, bottom = 12.dp)) {
-                            Text(
-                                if (screen == "signup") "Create your Hawassa Water account" else "Sign in to Hawassa Water",
-                                Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                                style = MaterialTheme.typography.titleLarge,
-                                color = p.ink,
-                            )
-                            Text(
-                                "Citizen portal · track requests in one place",
-                                Modifier.padding(horizontal = 16.dp).padding(bottom = 4.dp),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = p.muted,
-                            )
-                            AuthView(
-                                modifier = Modifier.fillMaxWidth(),
-                                clerkTheme = waterClerkTheme(),
-                                logo = {},
-                                mode = if (screen == "signup") AuthMode.SignUp else AuthMode.SignIn,
-                                onDismiss = { screen = "welcome" },
-                            )
+                        Column(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                            HawassaClerkAuth {
+                                AuthView(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    clerkTheme = waterClerkTheme(),
+                                    logo = {},
+                                    mode = if (screen == "signup") AuthMode.SignUp else AuthMode.SignIn,
+                                    onDismiss = { screen = "welcome" },
+                                )
+                            }
                         }
                     }
                 }

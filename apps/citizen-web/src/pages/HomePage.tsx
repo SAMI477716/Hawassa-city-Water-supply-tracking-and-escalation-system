@@ -7,13 +7,21 @@ import { Layout } from "@/layouts/Layout";
 import { Icon } from "@/components/common/Icon";
 import { Status } from "@/components/common/Status";
 
-function Step({ n, title }: { n: string; title: string }) {
+function Step({
+  n,
+  title,
+  hint,
+}: {
+  n: string;
+  title: string;
+  hint: string;
+}) {
   return (
     <div className="step">
       <span>{n}</span>
       <div>
         <strong>{title}</strong>
-        <p>Clear guidance and updates at every stage.</p>
+        <p>{hint}</p>
       </div>
     </div>
   );
@@ -43,15 +51,15 @@ export function HomePage() {
             </div>
             <div className="trust-row">
               <span>
-                <Check size={16} strokeWidth={2.2} /> Easy to apply
+                <Check size={16} strokeWidth={2.2} /> {t.easyApply}
               </span>
               <span>
-                <Check size={16} strokeWidth={2.2} /> Track every step
+                <Check size={16} strokeWidth={2.2} /> {t.trackEveryStep}
               </span>
             </div>
           </div>
           <div className="case-preview">
-            <span className="eyebrow">Your service, one step closer</span>
+            <span className="eyebrow">{t.previewEyebrow}</span>
             <div className="preview-title">
               <strong>
                 {
@@ -71,7 +79,7 @@ export function HomePage() {
                 </div>
               </div>
             ))}
-            <Link to={`/cases/${active.reference}`}>Open update</Link>
+            <Link to={`/cases/${active.reference}`}>{t.openUpdate}</Link>
           </div>
         </div>
       </section>
@@ -83,10 +91,14 @@ export function HomePage() {
         >
           <div className="section-heading">
             <div>
-              <h2>{domain === "water" ? t.services : "Sewerage services"}</h2>
+              <h2>
+                {domain === "water" ? t.services : t.sewerageServices}
+              </h2>
               <p>{t.servicesSub}</p>
             </div>
-            <span className="eyebrow">{domain === "water" ? "Water" : "Sewerage"}</span>
+            <span className="eyebrow">
+              {domain === "water" ? t.waterLabel : t.sewerageLabel}
+            </span>
           </div>
           <div className="service-grid">
             {categories
@@ -105,7 +117,7 @@ export function HomePage() {
                   <Icon name={item.icon} />
                   <h3>{item.name[locale]}</h3>
                   <p>{item.description[locale]}</p>
-                  <span>Apply now</span>
+                  <span>{t.applyNow}</span>
                 </Link>
               ))}
           </div>
@@ -115,18 +127,18 @@ export function HomePage() {
         <div className="container">
           <h2>{t.steps}</h2>
           <div className="steps">
-            <Step n="01" title={t.account} />
-            <Step n="02" title={t.describe} />
-            <Step n="03" title={t.progress} />
+            <Step n="01" title={t.account} hint={t.stepHint} />
+            <Step n="02" title={t.describe} hint={t.stepHint} />
+            <Step n="03" title={t.progress} hint={t.stepHint} />
           </div>
         </div>
       </section>
       <section className="container support-banner">
         <div>
-          <strong>Need a hand? We’re here to help.</strong>
-          <p>Get guidance on applications, complaints, or request tracking.</p>
+          <strong>{t.supportTitle}</strong>
+          <p>{t.supportBody}</p>
         </div>
-        <span>Dato Odahe · Monday–Friday</span>
+        <span>{t.supportHours}</span>
       </section>
     </Layout>
   );

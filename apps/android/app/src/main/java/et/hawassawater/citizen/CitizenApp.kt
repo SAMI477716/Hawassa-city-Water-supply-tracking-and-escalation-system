@@ -144,7 +144,9 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
                     Screen.EditProfile -> EditProfileScreen(store.profile, back) { store.updateProfile(it); screen = Screen.Profile; scope.launch { snackbar.showSnackbar(copy.demoSavedSnackbar) } }
                     Screen.Account -> Column(Modifier.fillMaxSize()) {
                         BackBar(copy.accountTitle, back)
-                        UserProfileView(clerkTheme = waterClerkTheme(), onDismiss = back)
+                        HawassaClerkAuth {
+                            UserProfileView(clerkTheme = waterClerkTheme(), onDismiss = back)
+                        }
                     }
                     Screen.FollowUp -> if (row != null) FollowUpScreen(row, back, live = store.liveApi) { reason, message, escalate ->
                         scope.launch {

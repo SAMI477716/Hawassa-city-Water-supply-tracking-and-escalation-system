@@ -24,14 +24,14 @@ function PublicHeader() {
     <>
       <div className="service-strip">
         <div className="container">
-          <span>Serving Hawassa with accountable water services.</span>
+          <span>{t.serviceStrip}</span>
           <LocaleSelect />
         </div>
       </div>
       <header className="public-header">
         <div className="container nav-row">
           <Brand />
-          <nav aria-label="Main navigation">
+          <nav aria-label={t.mainNav}>
             <NavLink to="/">
               <Home size={16} strokeWidth={1.85} />
               {t.navHome}
@@ -88,7 +88,7 @@ function PortalShell({ children }: { children: ReactNode }) {
     <div className={`app-shell portal-shell${collapsed ? " collapsed" : ""}`}>
       <aside className="sidebar" id="citizen-sidebar">
         <Brand />
-        <nav aria-label="Citizen navigation">
+        <nav aria-label={t.citizenNav}>
           {items.map((item) => {
             const Icon = item.icon;
             return (
@@ -126,8 +126,8 @@ function PortalShell({ children }: { children: ReactNode }) {
               className="sidebar-toggle"
               aria-controls="citizen-sidebar"
               aria-expanded={!collapsed}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={collapsed ? t.expandSidebar : t.collapseSidebar}
+              title={collapsed ? t.expandSidebar : t.collapseSidebar}
               onClick={toggleCollapsed}
             >
               {collapsed ? (
@@ -136,7 +136,7 @@ function PortalShell({ children }: { children: ReactNode }) {
                 <PanelLeftClose size={18} strokeWidth={1.85} aria-hidden="true" />
               )}
             </button>
-            <strong>Citizen portal</strong>
+            <strong>{t.citizenPortal}</strong>
           </div>
           <div className="header-actions">
             <LocaleSelect />
@@ -180,6 +180,7 @@ export function Layout({
   children: ReactNode;
   portal?: boolean;
 }) {
+  const { t } = useApp();
   if (portal) {
     return <PortalShell>{children}</PortalShell>;
   }
@@ -192,12 +193,12 @@ export function Layout({
         <div className="container footer-grid">
           <Brand />
           <div>
-            <strong>Dato Odahe branch</strong>
-            <span>Monday–Friday · 8:30–17:30</span>
+            <strong>{t.footerBranch}</strong>
+            <span>{t.footerHours}</span>
           </div>
           <div>
-            <strong>Demo release</strong>
-            <span>Synthetic records only</span>
+            <strong>{t.footerDemoTitle}</strong>
+            <span>{t.footerDemoNote}</span>
           </div>
         </div>
       </footer>

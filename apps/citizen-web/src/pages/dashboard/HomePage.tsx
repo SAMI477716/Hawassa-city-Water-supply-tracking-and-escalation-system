@@ -11,7 +11,7 @@ export function DashboardHomePage() {
   const { state, t, account, dataLoading, dataError, reloadPortalData } =
     useApp();
   const greeting = account?.displayName
-    ? `Welcome back, ${account.displayName}`
+    ? `${t.welcomeBackName}, ${account.displayName}`
     : t.welcome;
   const counts = {
     all: state.cases.length,
@@ -30,11 +30,11 @@ export function DashboardHomePage() {
       <Page>
         <div className="page-title">
           <div>
-            <span className="eyebrow">Citizen portal / {t.dashboard}</span>
+            <span className="eyebrow">
+              {t.citizenPortal} / {t.dashboard}
+            </span>
             <h1>{greeting}</h1>
-            <p>
-              Your water services, requests, and updates — all in one place.
-            </p>
+            <p>{t.dashboardSub}</p>
           </div>
           <div className="actions">
             <Link className="button" to="/requests/new">
@@ -53,37 +53,34 @@ export function DashboardHomePage() {
               type="button"
               onClick={() => void reloadPortalData()}
             >
-              Retry
+              {t.retry}
             </button>
           </div>
         )}
         <div className="stats">
-          <Stat label="Total requests" value={counts.all} tone="blue" />
-          <Stat label="Pending" value={counts.pending} tone="amber" />
-          <Stat label="In progress" value={counts.progress} tone="cyan" />
-          <Stat label="Completed" value={counts.complete} tone="green" />
+          <Stat label={t.statTotal} value={counts.all} tone="blue" />
+          <Stat label={t.statPending} value={counts.pending} tone="amber" />
+          <Stat label={t.statProgress} value={counts.progress} tone="cyan" />
+          <Stat label={t.statCompleted} value={counts.complete} tone="green" />
         </div>
         <div className="content-grid">
           <div className="panel">
             <div className="panel-title">
               <h2>{t.recent}</h2>
-              <Link to="/cases">View all requests</Link>
+              <Link to="/cases">{t.viewAllRequests}</Link>
             </div>
             {dataLoading && !state.cases.length ? (
-              <p>Loading requests...</p>
+              <p>{t.loadingRequests}</p>
             ) : state.cases.length ? (
               <CaseTable cases={state.cases} />
             ) : (
-              <Empty
-                title="No requests yet"
-                body="Submit a service request or complaint to track it here."
-              />
+              <Empty title={t.noRequestsTitle} body={t.noRequestsBody} />
             )}
           </div>
           <aside className="panel notifications">
             <div className="panel-title">
               <h2>{t.navInbox}</h2>
-              <Link to="/notifications">View all</Link>
+              <Link to="/notifications">{t.viewAll}</Link>
             </div>
             {state.notifications.length ? (
               state.notifications.slice(0, 3).map((note) => (
@@ -97,7 +94,7 @@ export function DashboardHomePage() {
                 </div>
               ))
             ) : (
-              <p>No notifications yet.</p>
+              <p>{t.noNotifications}</p>
             )}
           </aside>
         </div>

@@ -53,12 +53,9 @@ export function CasesPage() {
       <Page>
         <div className="page-title">
           <div>
-            <span className="eyebrow">Citizen portal</span>
+            <span className="eyebrow">{t.citizenPortal}</span>
             <h1>{t.allCases}</h1>
-            <p>
-              Track every service request and complaint linked to your
-              household.
-            </p>
+            <p>{t.casesSub}</p>
           </div>
           <Link className="button" to="/requests/new">
             + {t.newRequest}
@@ -67,23 +64,20 @@ export function CasesPage() {
         <div className="panel">
           {error && <div className="notice error">{error}</div>}
           <label className="search">
-            <span className="sr-only">Search by reference</span>
+            <span className="sr-only">{t.searchPlaceholder}</span>
             <input
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search by reference"
+              placeholder={t.searchPlaceholder}
             />
           </label>
           {rows.length ? (
             <CaseTable cases={rows} />
           ) : (
-            <Empty
-              title="No matching requests"
-              body="Try a different reference."
-            />
+            <Empty title={t.noMatchTitle} body={t.noMatchBody} />
           )}
           <div className="form-actions">
             <button
@@ -92,7 +86,7 @@ export function CasesPage() {
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
             >
-              Previous
+              {t.previous}
             </button>
             <span>
               Page {page} of {pages}
@@ -103,7 +97,7 @@ export function CasesPage() {
               disabled={page >= pages}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t.next}
             </button>
           </div>
         </div>

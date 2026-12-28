@@ -11,12 +11,12 @@ export function CaseTable({ cases }: { cases: WaterCase[] }) {
       <table>
         <thead>
           <tr>
-            <th>Reference</th>
-            <th>Service type</th>
+            <th>{t.colReference}</th>
+            <th>{t.colServiceType}</th>
             <th>{t.submitted}</th>
             <th>{t.status}</th>
             <th>
-              <span className="sr-only">Open</span>
+              <span className="sr-only">{t.colOpen}</span>
             </th>
           </tr>
         </thead>

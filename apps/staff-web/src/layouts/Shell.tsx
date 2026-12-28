@@ -4,26 +4,22 @@ import { PanelLeft, PanelLeftClose } from "lucide-react";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
 import { NavIcon } from "@/components/common/NavIcon";
-import {
-  ROLE_LABELS,
-  homePath,
-  navItems,
-  rolePrefix,
-} from "@/auth/permissions";
+import { homePath, navItems, rolePrefix } from "@/auth/permissions";
 import { useStaffLocale } from "@/i18n/LocaleProvider";
+import { LocaleSelect } from "@/components/common/LocaleSelect";
 
 const SIDEBAR_KEY = "hawassa-staff-sidebar-collapsed";
 
 export function Shell({ children }: { children: ReactNode }) {
   const { state, staffAccount, isClerkEnabled, signOutUser } = useStaff();
-  const { label } = useStaffLocale();
+  const { label, t, roleLabel } = useStaffLocale();
   const [collapsed, setCollapsed] = useState(
     () => globalThis.localStorage?.getItem(SIDEBAR_KEY) === "1",
   );
   const unread = state.notifications.filter((item) => !item.read).length;
   const displayName = staffAccount?.displayName ?? "Bekele Tesfaye";
   const roleCode = staffAccount?.roleCode ?? "customer_service_head";
-  const roleLabel = ROLE_LABELS[roleCode] ?? roleCode;
+  const roleName = roleLabel(roleCode);
   const branchName = staffAccount?.branchName ?? "Dato Odahe";
   const prefix = rolePrefix(roleCode);
   const initials = displayName
@@ -63,18 +59,18 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
         <div className="branch-card">
           <small>
-            {roleCode === "system_admin" ? "System scope" : "Operating branch"}
+            {roleCode === "system_admin" ? t.systemScope : t.operatingBranch}
           </small>
           <strong>
             {roleCode === "system_admin" ? "Hawassa Water" : branchName}
           </strong>
-          <span>{roleLabel}</span>
+          <span>{roleName}</span>
         </div>
         <div className="staff-person">
           <span>{initials}</span>
           <div>
             <strong>{displayName}</strong>
-            <small>{roleLabel}</small>
+            <small>{roleName}</small>
           </div>
         </div>
       </aside>
@@ -86,8 +82,8 @@ export function Shell({ children }: { children: ReactNode }) {
               className="sidebar-toggle"
               aria-controls="staff-sidebar"
               aria-expanded={!collapsed}
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-label={collapsed ? t.expandSidebar : t.collapseSidebar}
+              title={collapsed ? t.expandSidebar : t.collapseSidebar}
               onClick={toggleCollapsed}
             >
               {collapsed ? (
@@ -97,7 +93,7 @@ export function Shell({ children }: { children: ReactNode }) {
               )}
             </button>
             <span className="mobile-brand">HAWASSA</span>
-            <strong>Staff workspace</strong>
+            <strong>{t.staffWorkspace}</strong>
           </div>
           <div className="header-actions">
             {roleCode !== "system_admin" && (
@@ -117,7 +113,8 @@ export function Shell({ children }: { children: ReactNode }) {
                 {unread > 0 && <b>{unread}</b>}
               </Link>
             )}
-            <Link className="profile" to={`${prefix}/profile`} title="Profile">
+            <LocaleSelect />
+            <Link className="profile" to={`${prefix}/profile`} title={t.Profile}>
               {initials}
             </Link>
             {isClerkEnabled && (
@@ -125,10 +122,10 @@ export function Shell({ children }: { children: ReactNode }) {
                 className="button secondary"
                 type="button"
                 onClick={() => void signOutUser()}
-                title="Sign out"
+                title={t["Sign out"]}
               >
                 <NavIcon name="out" size={15} />
-                Sign out
+                {t["Sign out"]}
               </button>
             )}
           </div>

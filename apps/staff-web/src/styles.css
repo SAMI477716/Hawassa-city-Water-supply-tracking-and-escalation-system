@@ -653,6 +653,49 @@ label {
 .saved { color: #2f7d4f; font-size: 0.75rem; font-weight: 600; }
 .empty { text-align: center; padding: 56px 16px; }
 
+.login-lang {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 2;
+}
+.login-lang .locale {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f4fbfd;
+  font-weight: 600;
+}
+.login-lang .locale-label { color: #f4fbfd; font-size: 0.875rem; }
+.login-lang .locale select {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4fbfd;
+  border-radius: 4px;
+  padding: 6px 28px 6px 10px;
+  font-weight: 600;
+}
+.workspace .header-actions .locale {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+.workspace .header-actions .locale-label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.workspace .header-actions .locale select {
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 4px 24px 4px 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
 .login {
   position: relative;
   min-height: 100vh;
@@ -703,6 +746,7 @@ label {
   background: transparent;
   padding: 0;
   border: 0;
+  color-scheme: light;
 }
 .login-form {
   width: 100%;
@@ -737,6 +781,46 @@ label {
 .login-panel .cl-footer a,
 .login-panel .cl-footerActionLink {
   color: #007ac9 !important;
+}
+
+/* Clerk must stay light on the white card even when html[data-theme="dark"] */
+.login-panel .cl-headerTitle,
+.login-panel .cl-headerSubtitle,
+.login-panel .cl-formFieldLabel,
+.login-panel .cl-dividerText,
+.login-panel .cl-footerActionText {
+  color: #24343c !important;
+}
+.login-panel .cl-headerSubtitle,
+.login-panel .cl-dividerText,
+.login-panel .cl-footerActionText {
+  color: #5c6b73 !important;
+}
+.login-panel .cl-socialButtonsBlockButton {
+  background: #ffffff !important;
+  color: #24343c !important;
+  border: 1px solid #c9d2d8 !important;
+  box-shadow: none !important;
+}
+.login-panel .cl-socialButtonsBlockButtonText {
+  color: #24343c !important;
+  font-weight: 600 !important;
+}
+.login-panel .cl-formFieldInput,
+.login-panel .cl-formFieldInput input {
+  background: #ffffff !important;
+  color: #24343c !important;
+  border-color: #c9d2d8 !important;
+  -webkit-text-fill-color: #24343c !important;
+}
+.login-panel .cl-formFieldInput::placeholder,
+.login-panel .cl-formFieldInput input::placeholder {
+  color: #5c6b73 !important;
+  opacity: 1 !important;
+}
+.login-panel .cl-alternativeMethodsBlockButton,
+.login-panel .cl-alternativeMethodsBlockButtonText {
+  color: #24343c !important;
 }
 
 .theme-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 20px; }
