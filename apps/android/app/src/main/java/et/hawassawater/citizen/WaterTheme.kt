@@ -1,91 +1,227 @@
 package et.hawassawater.citizen
 
+import android.app.Activity
+import android.content.SharedPreferences
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-internal val WaterBlue = Color(0xFF005F80)
-internal val WaterInk = Color(0xFF123E4E)
-internal val WaterTeal = Color(0xFF08A5AC)
-internal val WaterMuted = Color(0xFF6E8998)
-internal val WaterCanvas = Color(0xFFF4F9FB)
-internal val WaterPale = Color(0xFFE0F3F5)
-internal val WaterBorder = Color(0xFFD9E7ED)
-internal val WaterDanger = Color(0xFFD94C4C)
-internal val WaterShape = RoundedCornerShape(14.dp)
+internal val WaterBlue = Color(0xFF0C3D42)
+internal val WaterInk = Color(0xFF24343C)
+internal val WaterTeal = Color(0xFF0E6B68)
+internal val WaterMuted = Color(0xFF5C6B73)
+internal val WaterCanvas = Color(0xFFE7F0F1)
+internal val WaterPale = Color(0xFFD7EEEE)
+internal val WaterBorder = Color(0xFFD0DDE0)
+internal val WaterDanger = Color(0xFFC0392B)
+internal val WaterShape = RoundedCornerShape(16.dp)
 
-@Composable fun HawassaTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = lightColorScheme(primary = WaterBlue, onPrimary = Color.White, secondary = WaterTeal, background = WaterCanvas, surface = Color.White, onSurface = WaterInk, onBackground = WaterInk, onSurfaceVariant = WaterMuted, outline = WaterBorder, error = WaterDanger),
-        typography = Typography(
-            headlineLarge = TextStyle(fontSize = 29.sp, lineHeight = 37.sp, fontWeight = FontWeight.Bold),
-            headlineMedium = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold),
-            titleLarge = TextStyle(fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
-            titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
-            bodyLarge = TextStyle(fontSize = 15.sp, lineHeight = 23.sp),
-            bodyMedium = TextStyle(fontSize = 13.sp, lineHeight = 20.sp),
-            bodySmall = TextStyle(fontSize = 11.sp, lineHeight = 16.sp),
-            labelLarge = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
-            labelSmall = TextStyle(fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
-        ),
-        shapes = Shapes(small = RoundedCornerShape(10.dp), medium = WaterShape, large = RoundedCornerShape(22.dp)),
-        content = content,
-    )
+internal data class WaterPalette(
+    val isDark: Boolean,
+    val navy: Color,
+    val teal: Color,
+    val ink: Color,
+    val muted: Color,
+    val canvas: Color,
+    val surface: Color,
+    val border: Color,
+    val pale: Color,
+    val danger: Color,
+    val onNavy: Color,
+    val headerMuted: Color,
+    val unread: Color,
+)
+
+internal val LightPalette = WaterPalette(
+    isDark = false,
+    navy = Color(0xFF0C3D42),
+    teal = Color(0xFF0E6B68),
+    ink = Color(0xFF24343C),
+    muted = Color(0xFF5C6B73),
+    canvas = Color(0xFFE7F0F1),
+    surface = Color(0xFFFFFFFF),
+    border = Color(0xFFD0DDE0),
+    pale = Color(0xFFD7EEEE),
+    danger = Color(0xFFC0392B),
+    onNavy = Color.White,
+    headerMuted = Color(0xFF8CD9E3),
+    unread = Color(0xFFD7EEEE),
+)
+
+internal val DarkPalette = WaterPalette(
+    isDark = true,
+    navy = Color(0xFF5ECAC6),
+    teal = Color(0xFF5ECAC6),
+    ink = Color(0xFFE7F3F7),
+    muted = Color(0xFFB7CDD5),
+    canvas = Color(0xFF07141C),
+    surface = Color(0xFF0E2430),
+    border = Color(0xFF2A4450),
+    pale = Color(0xFF12303A),
+    danger = Color(0xFFE36B74),
+    onNavy = Color(0xFF042C3C),
+    headerMuted = Color(0xFF8CD9E3),
+    unread = Color(0xFF143028),
+)
+
+enum class ThemeChoice { System, Light, Dark }
+
+class ThemeState(private val preferences: SharedPreferences? = null) {
+    var choice by mutableStateOf(parse(preferences?.getString("theme", "system")))
+        private set
+
+    fun applyChoice(value: ThemeChoice) {
+        choice = value
+        preferences?.edit()?.putString("theme", value.name.lowercase())?.apply()
+    }
+
+    fun isDark(systemDark: Boolean) = when (choice) {
+        ThemeChoice.System -> systemDark
+        ThemeChoice.Light -> false
+        ThemeChoice.Dark -> true
+    }
+
+    private fun parse(raw: String?) = when (raw) {
+        "light" -> ThemeChoice.Light
+        "dark" -> ThemeChoice.Dark
+        else -> ThemeChoice.System
+    }
 }
 
-@Composable internal fun WaterBrand(modifier: Modifier = Modifier) {
+internal val LocalPalette = staticCompositionLocalOf { LightPalette }
+internal val LocalThemeState = staticCompositionLocalOf { ThemeState() }
+
+internal val P: WaterPalette
+    @Composable get() = LocalPalette.current
+
+@Composable fun HawassaTheme(darkTheme: Boolean = false, content: @Composable () -> Unit) {
+    val palette = if (darkTheme) DarkPalette else LightPalette
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window ?: return@SideEffect
+            window.statusBarColor = Color(0xFF0C3D42).toArgb()
+            window.navigationBarColor = palette.canvas.toArgb()
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = false
+                isAppearanceLightNavigationBars = !darkTheme
+            }
+        }
+    }
+    CompositionLocalProvider(LocalPalette provides palette) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) darkColorScheme(
+                primary = palette.teal,
+                onPrimary = palette.onNavy,
+                secondary = palette.teal,
+                background = palette.canvas,
+                surface = palette.surface,
+                onSurface = palette.ink,
+                onBackground = palette.ink,
+                onSurfaceVariant = palette.muted,
+                outline = palette.border,
+                error = palette.danger,
+            ) else lightColorScheme(
+                primary = palette.navy,
+                onPrimary = Color.White,
+                secondary = palette.teal,
+                background = palette.canvas,
+                surface = palette.surface,
+                onSurface = palette.ink,
+                onBackground = palette.ink,
+                onSurfaceVariant = palette.muted,
+                outline = palette.border,
+                error = palette.danger,
+            ),
+            typography = Typography(
+                headlineLarge = TextStyle(fontSize = 29.sp, lineHeight = 37.sp, fontWeight = FontWeight.Bold),
+                headlineMedium = TextStyle(fontSize = 25.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold),
+                titleLarge = TextStyle(fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
+                titleMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+                bodyLarge = TextStyle(fontSize = 15.sp, lineHeight = 23.sp),
+                bodyMedium = TextStyle(fontSize = 13.sp, lineHeight = 20.sp),
+                bodySmall = TextStyle(fontSize = 11.sp, lineHeight = 16.sp),
+                labelLarge = TextStyle(fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
+                labelSmall = TextStyle(fontSize = 10.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium),
+            ),
+            shapes = Shapes(small = RoundedCornerShape(10.dp), medium = WaterShape, large = RoundedCornerShape(22.dp)),
+            content = content,
+        )
+    }
+}
+
+@Composable internal fun WaterBrand(modifier: Modifier = Modifier, lightOnNavy: Boolean = false) {
+    val p = P
+    val title = if (lightOnNavy) Color.White else p.navy
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.size(38.dp).background(WaterBlue, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(40.dp).background(if (lightOnNavy) Color.White.copy(alpha = .14f) else p.navy, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(painterResource(R.drawable.water_mark), null, Modifier.size(26.dp), tint = Color.Unspecified)
         }
-        Text("Hawassa Water", color = WaterBlue, style = MaterialTheme.typography.titleMedium)
+        Column {
+            Text("Hawassa Water", color = title, style = MaterialTheme.typography.titleMedium)
+            Text("Citizen", color = if (lightOnNavy) Color(0xFF8CD9E3) else p.muted, style = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 
 @Composable internal fun PageHeading(title: String, subtitle: String? = null) {
-    Text(title, style = MaterialTheme.typography.headlineMedium, color = WaterInk)
-    if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = WaterMuted)
+    val p = P
+    Text(title, style = MaterialTheme.typography.headlineMedium, color = p.ink)
+    if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = p.muted)
 }
 
 @Composable internal fun BackBar(title: String, onBack: () -> Unit) {
+    val p = P
     Row(Modifier.fillMaxWidth().heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = WaterInk) }
-        Text(title, style = MaterialTheme.typography.titleMedium)
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = p.ink) }
+        Text(title, style = MaterialTheme.typography.titleMedium, color = p.ink)
     }
 }
 
 @Composable internal fun PageLayout(title: String, onBack: () -> Unit, footer: @Composable ColumnScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().background(WaterCanvas).imePadding()) {
+    val p = P
+    Column(Modifier.fillMaxSize().background(p.canvas).imePadding()) {
         BackBar(title, onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(top = 14.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = content)
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = footer)
@@ -93,45 +229,64 @@ internal val WaterShape = RoundedCornerShape(14.dp)
 }
 
 @Composable internal fun PrimaryAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Button(onClick, modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = enabled, shape = WaterShape) { Text(label) }
+    Button(onClick, modifier.fillMaxWidth().heightIn(min = 52.dp), enabled = enabled, shape = WaterShape, colors = ButtonDefaults.buttonColors(containerColor = P.navy, contentColor = if (P.isDark) P.onNavy else Color.White)) { Text(label) }
 }
+
 @Composable internal fun SecondaryAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 50.dp), shape = WaterShape, border = BorderStroke(1.dp, WaterBorder), colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White)) { Text(label) }
+    val p = P
+    OutlinedButton(onClick, modifier.fillMaxWidth().heightIn(min = 50.dp), shape = WaterShape, border = BorderStroke(1.dp, p.border), colors = ButtonDefaults.outlinedButtonColors(containerColor = p.surface, contentColor = p.navy)) { Text(label) }
 }
+
 @Composable internal fun InfoNote(text: String, error: Boolean = false, icon: ImageVector = Icons.Outlined.Info) {
-    Row(Modifier.fillMaxWidth().background(if (error) Color(0xFFFFE9E8) else WaterPale, RoundedCornerShape(12.dp)).padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
-        Icon(icon, null, Modifier.size(19.dp), tint = if (error) WaterDanger else WaterTeal)
-        Text(text, style = MaterialTheme.typography.bodySmall, color = if (error) WaterDanger else WaterTeal)
+    val p = P
+    Row(Modifier.fillMaxWidth().background(if (error) p.danger.copy(alpha = .14f) else p.pale, RoundedCornerShape(12.dp)).padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+        Icon(icon, null, Modifier.size(19.dp), tint = if (error) p.danger else p.teal)
+        Text(text, style = MaterialTheme.typography.bodySmall, color = if (error) p.danger else p.ink)
     }
 }
+
 @Composable internal fun WhiteCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier.fillMaxWidth(), color = Color.White, shape = WaterShape, border = BorderStroke(1.dp, WaterBorder.copy(alpha = .65f))) {
+    val p = P
+    Surface(modifier.fillMaxWidth(), color = p.surface, shape = WaterShape, border = BorderStroke(1.dp, p.border.copy(alpha = .8f)), shadowElevation = if (p.isDark) 0.dp else 1.dp) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
 }
+
 @Composable internal fun Field(label: String, value: String, onChange: (String) -> Unit, placeholder: String = "", error: String? = null, lines: Int = 1, readOnly: Boolean = false) {
+    val p = P
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text(label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-        BasicTextField(value, onChange,
+        Text(label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = p.ink)
+        BasicTextField(
+            value, onChange,
             Modifier.fillMaxWidth().testTag("field:$label")
                 .semantics { contentDescription = label; if (error != null) error(error) }
-                .background(Color.White, RoundedCornerShape(11.dp))
-                .border(if (focused) 1.5.dp else 1.dp, if (error != null) WaterDanger else if (focused) WaterBlue else WaterBorder, RoundedCornerShape(11.dp))
+                .background(p.surface, RoundedCornerShape(11.dp))
+                .border(if (focused) 1.5.dp else 1.dp, if (error != null) p.danger else if (focused) p.teal else p.border, RoundedCornerShape(11.dp))
                 .heightIn(min = if (lines == 1) 48.dp else 96.dp).padding(horizontal = 14.dp, vertical = 13.dp),
             readOnly = readOnly, minLines = lines, singleLine = lines == 1,
-            interactionSource = interaction, cursorBrush = SolidColor(WaterBlue),
+            interactionSource = interaction, cursorBrush = SolidColor(p.teal),
             keyboardOptions = KeyboardOptions(keyboardType = if (label.contains("Phone", true)) KeyboardType.Phone else KeyboardType.Text),
-            textStyle = MaterialTheme.typography.bodyMedium.copy(color = WaterInk),
-            decorationBox = { innerField -> Box { if (value.isEmpty()) Text(placeholder, color = WaterMuted, style = MaterialTheme.typography.bodyMedium); innerField() } },
+            textStyle = MaterialTheme.typography.bodyMedium.copy(color = p.ink),
+            decorationBox = { innerField -> Box { if (value.isEmpty()) Text(placeholder, color = p.muted, style = MaterialTheme.typography.bodyMedium); innerField() } },
         )
-        if (error != null) Text(error, color = WaterDanger, style = MaterialTheme.typography.bodySmall)
+        if (error != null) Text(error, color = p.danger, style = MaterialTheme.typography.bodySmall)
     }
 }
+
 @Composable internal fun StatusBadge(status: CaseStatus) {
     val copy = LocalCopy.current
-    val fg = when (status) { CaseStatus.Review -> Color(0xFF9E6D20); CaseStatus.NeedsInformation -> WaterDanger; CaseStatus.Completed -> WaterTeal }
-    val bg = when (status) { CaseStatus.Review -> Color(0xFFFFF1D9); CaseStatus.NeedsInformation -> Color(0xFFFFE9E8); CaseStatus.Completed -> WaterPale }
+    val p = P
+    val fg = when (status) {
+        CaseStatus.Review -> if (p.isDark) Color(0xFFF6C177) else Color(0xFFB7791F)
+        CaseStatus.NeedsInformation -> p.danger
+        CaseStatus.Completed -> p.teal
+    }
+    val bg = when (status) {
+        CaseStatus.Review -> if (p.isDark) Color(0xFF3A2A12) else Color(0xFFFFF1D9)
+        CaseStatus.NeedsInformation -> p.danger.copy(alpha = .16f)
+        CaseStatus.Completed -> p.pale
+    }
     Text(copy.status(status), Modifier.background(bg, RoundedCornerShape(5.dp)).padding(horizontal = 7.dp, vertical = 4.dp), color = fg, style = MaterialTheme.typography.labelSmall)
 }

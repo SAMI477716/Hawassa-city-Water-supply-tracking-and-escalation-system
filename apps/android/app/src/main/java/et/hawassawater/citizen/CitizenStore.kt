@@ -39,6 +39,11 @@ class CitizenStore(
         private set
     var locale by mutableStateOf(preferences?.getString("locale", "en") ?: "en")
         private set
+    var catalog by mutableStateOf(fallbackCatalog())
+        private set
+
+    fun serviceKeys() = catalog.filter { it.kind == CaseKind.Service }.map { it.key }.ifEmpty { serviceNames }
+    fun complaintKeys() = catalog.filter { it.kind == CaseKind.Complaint }.map { it.key }.ifEmpty { complaintCategories }
 
     suspend fun bootstrap() {
         if (!liveApi) return
@@ -58,6 +63,7 @@ class CitizenStore(
                     needsOnboarding = true
                     cases = emptyList()
                     notices = emptyList()
+                    catalog = runCatching { CitizenApi.categories() }.getOrDefault(fallbackCatalog()).ifEmpty { fallbackCatalog() }
                 } else throw cause
             }
         } catch (cause: Exception) {
@@ -96,6 +102,7 @@ class CitizenStore(
     suspend fun refresh(existingToken: String? = null) {
         if (!liveApi) return
         val token = existingToken ?: sessionToken()
+        catalog = runCatching { CitizenApi.categories() }.getOrDefault(fallbackCatalog()).ifEmpty { fallbackCatalog() }
         properties = CitizenApi.properties(token)
         val loaded = CitizenApi.cases(token, properties)
         val openEscalations = runCatching { CitizenApi.openEscalations(token) }.getOrDefault(emptySet())
@@ -140,7 +147,7 @@ class CitizenStore(
     }
 
     fun submit(category: String, kind: CaseKind, location: String, description: String, attachment: String, linked: String, accountNumber: String = ""): WaterCase {
-        require(category in if (kind == CaseKind.Service) serviceNames else complaintCategories)
+        require(category in if (kind == CaseKind.Service) serviceKeys() else complaintKeys())
         require(CaseRules.validDescription(description))
         require(kind != CaseKind.Service || location.isNotBlank())
         require(linked.isBlank() || cases.any { it.reference == linked && it.kind == CaseKind.Service })
@@ -161,7 +168,7 @@ class CitizenStore(
     ): WaterCase {
         require(description.trim().length >= 12) { "Describe what you need in at least 12 characters." }
         require(propertyId.isNotBlank()) { "A linked household property is required before submitting." }
-        val row = CitizenApi.submitCase(sessionToken(), kind, category, propertyId, description, linked, properties, attachmentIds)
+        val row = CitizenApi.submitCase(sessionToken(), kind, category, propertyId, description, linked, properties, attachmentIds, catalog)
         refresh()
         return cases.firstOrNull { it.reference == row.reference } ?: row
     }
@@ -197,9 +204,17 @@ class CitizenStore(
 
     fun markRead(id: String) { notices = notices.map { if (it.id == id) it.copy(read = true) else it }; persist() }
 
+    fun markAllRead() { notices = notices.map { it.copy(read = true) }; persist() }
+
     suspend fun markReadLive(id: String) {
         CitizenApi.markRead(sessionToken(), id)
         notices = notices.map { if (it.id == id) it.copy(read = true) else it }
+    }
+
+    suspend fun markAllReadLive() {
+        val token = sessionToken()
+        notices.filter { !it.read }.forEach { runCatching { CitizenApi.markRead(token, it.id) } }
+        notices = notices.map { it.copy(read = true) }
     }
 
     fun updateProfile(value: ContactProfile) { require(value.name.isNotBlank()); profile = value; persist() }

@@ -1,10 +1,10 @@
 <resources>
     <style name="Theme.HawassaWater" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:colorAccent">#005F80</item>
-        <item name="android:windowBackground">#F4F9FB</item>
-        <item name="android:navigationBarColor">#F4F9FB</item>
-        <item name="android:statusBarColor">#F4F9FB</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#0E6B68</item>
+        <item name="android:windowBackground">#E7F0F1</item>
+        <item name="android:navigationBarColor">#E7F0F1</item>
+        <item name="android:statusBarColor">#0C3D42</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

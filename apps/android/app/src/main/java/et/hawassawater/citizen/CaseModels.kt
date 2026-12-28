@@ -40,6 +40,12 @@ data class PropertyClaim(
     val decisionNote: String = "",
 )
 data class PickedAttachment(val name: String, val uri: String, val contentType: String)
+data class CatalogCategory(
+    val code: String,
+    val kind: CaseKind,
+    val key: String,
+    val icon: String = "",
+)
 
 val serviceNames = listOf(
     "New Water Connection",
@@ -60,6 +66,25 @@ val serviceDescriptions = listOf(
     "Request an inspection of a sewerage line.",
 )
 val complaintCategories = listOf("Service Delay", "Unusual Meter Reading", "Payment Discrepancy", "Other Service-Related Complaint")
+
+fun fallbackCatalog(): List<CatalogCategory> {
+    val services = listOf(
+        "new_connection" to "New Water Connection",
+        "meter_inspection" to "Water-Meter Inspection",
+        "meter_replacement" to "Water-Meter Replacement",
+        "reconnection" to "Water Reconnection",
+        "new_sewerage_connection" to "New Sewerage Connection",
+        "sewerage_blockage" to "Sewerage Blockage / Overflow",
+        "sewerage_line_inspection" to "Sewerage Line Inspection",
+    ).map { CatalogCategory(it.first, CaseKind.Service, it.second) }
+    val complaints = listOf(
+        "service_delay" to "Service Delay",
+        "unusual_meter_reading" to "Unusual Meter Reading",
+        "payment_discrepancy" to "Payment Discrepancy",
+        "other_complaint" to "Other Service-Related Complaint",
+    ).map { CatalogCategory(it.first, CaseKind.Complaint, it.second) }
+    return services + complaints
+}
 
 fun today(): String = SimpleDateFormat("dd MMM yyyy", Locale.ENGLISH).format(Date())
 fun newReference(kind: CaseKind): String = "HW-${if (kind == CaseKind.Complaint) "C-" else ""}${SimpleDateFormat("yyyy", Locale.ENGLISH).format(Date())}-${UUID.randomUUID().toString().take(8).uppercase()}"

@@ -30,19 +30,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Composable internal fun ChooseServiceScreen(selected: String, onSelect: (String) -> Unit, onBack: () -> Unit, onContinue: () -> Unit) {
+@Composable internal fun ChooseServiceScreen(services: List<String>, selected: String, onSelect: (String) -> Unit, onBack: () -> Unit, onContinue: () -> Unit) {
     val copy = LocalCopy.current
+    val p = P
     PageLayout(copy.chooseTitle, onBack, footer = {
-        Button(onContinue, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = WaterShape) { Spacer(Modifier.width(20.dp)); Text(copy.continueBtn, Modifier.weight(1f), textAlign = TextAlign.Center); Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(20.dp)) }
-        Text(copy.selectedLine(copy.category(selected)), Modifier.fillMaxWidth(), color = WaterMuted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+        Button(onContinue, Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = WaterShape, colors = ButtonDefaults.buttonColors(containerColor = p.navy, contentColor = if (p.isDark) p.onNavy else Color.White)) { Spacer(Modifier.width(20.dp)); Text(copy.continueBtn, Modifier.weight(1f), textAlign = TextAlign.Center); Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(20.dp)) }
+        Text(copy.selectedLine(copy.category(selected)), Modifier.fillMaxWidth(), color = p.muted, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
     }) {
         PageHeading(copy.chooseHeading, copy.chooseSub)
-        serviceNames.forEachIndexed { index, service ->
-            Surface(Modifier.fillMaxWidth().clip(WaterShape).selectable(selected == service, onClick = { onSelect(service) }, role = Role.RadioButton), color = if (selected == service) Color(0xFFE8F4F8) else Color.White, shape = WaterShape, border = BorderStroke(1.dp, if (selected == service) WaterBlue else WaterBorder)) {
+        services.forEach { service ->
+            Surface(Modifier.fillMaxWidth().clip(WaterShape).selectable(selected == service, onClick = { onSelect(service) }, role = Role.RadioButton), color = if (selected == service) p.pale else p.surface, shape = WaterShape, border = BorderStroke(1.dp, if (selected == service) p.teal else p.border)) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
-                    Box(Modifier.size(42.dp).background(WaterPale, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(serviceIcons[index], null, Modifier.size(24.dp), tint = if (selected == service) WaterBlue else WaterTeal) }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) { Text(copy.category(service), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold); Text(copy.serviceHelp(service), color = WaterMuted, style = MaterialTheme.typography.bodySmall) }
-                    RadioButton(selected == service, null, modifier = Modifier.size(22.dp))
+                    Box(Modifier.size(42.dp).background(p.pale, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(categoryIcon(service), null, Modifier.size(24.dp), tint = if (selected == service) p.navy else p.teal) }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) { Text(copy.category(service), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = p.ink); Text(copy.serviceHelp(service), color = p.muted, style = MaterialTheme.typography.bodySmall) }
+                    RadioButton(selected == service, null, modifier = Modifier.size(22.dp), colors = RadioButtonDefaults.colors(selectedColor = p.teal, unselectedColor = p.muted))
                 }
             }
         }
@@ -54,7 +55,9 @@ import kotlinx.coroutines.withContext
     val copy = LocalCopy.current
     val context = LocalContext.current
     val complaint = kind == CaseKind.Complaint
-    var category by rememberSaveable { mutableStateOf(if (complaint) complaintCategories.first() else initialService) }
+    val serviceOptions = store.serviceKeys()
+    val complaintOptions = store.complaintKeys()
+    var category by rememberSaveable { mutableStateOf(if (complaint) complaintOptions.first() else initialService) }
     var account by rememberSaveable { mutableStateOf("") }
     var location by rememberSaveable { mutableStateOf(store.profile.location) }
     var propertyId by rememberSaveable { mutableStateOf(store.properties.firstOrNull()?.id.orEmpty()) }
@@ -94,7 +97,7 @@ import kotlinx.coroutines.withContext
                 }
             }
         }, enabled = !attachmentBusy && !submitting)
-        Text(if (complaint) copy.complaintRefNote else copy.serviceRefNote, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
+        Text(if (complaint) copy.complaintRefNote else copy.serviceRefNote, Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = P.muted, style = MaterialTheme.typography.bodySmall)
     }) {
         PageHeading(if (complaint) copy.complaintListen else copy.requestWater, if (complaint) copy.complaintListenSub else copy.requestWaterSub)
         if (submitError != null) InfoNote(submitError!!, error = true)
@@ -105,8 +108,8 @@ import kotlinx.coroutines.withContext
         if (attempted && (descriptionError != null || locationError != null || attachmentError != null || propertyError != null)) InfoNote(copy.checkFields, error = true)
         if (complaint) {
             Text(copy.complaintCategory, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            complaintCategories.chunked(2).forEach { pair -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { pair.forEach { option ->
-                Surface(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).selectable(category == option, role = Role.RadioButton, onClick = { category = option }), color = if (category == option) WaterPale else Color.White, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, if (category == option) WaterBlue else WaterBorder)) {
+            complaintOptions.chunked(2).forEach { pair -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { pair.forEach { option ->
+                Surface(Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).selectable(category == option, role = Role.RadioButton, onClick = { category = option }), color = if (category == option) P.pale else P.surface, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, if (category == option) P.teal else P.border)) {
                     Row(Modifier.heightIn(min = 74.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         RadioButton(category == option, null, Modifier.size(18.dp)); Text(copy.category(option), style = MaterialTheme.typography.bodySmall)
                     }
@@ -114,8 +117,8 @@ import kotlinx.coroutines.withContext
             } } }
             SelectField(copy.linkExisting, linked.ifBlank { copy.noneLinked }, listOf(copy.noneLinked) + store.cases.filter { it.kind == CaseKind.Service }.map { it.reference }) { linked = if (it == copy.noneLinked) "" else it }
         } else {
-            SelectField(copy.serviceType, copy.category(category), serviceNames.map { copy.category(it) }) { label ->
-                category = serviceNames.firstOrNull { copy.category(it) == label } ?: category
+            SelectField(copy.serviceType, copy.category(category), serviceOptions.map { copy.category(it) }) { label ->
+                category = serviceOptions.firstOrNull { copy.category(it) == label } ?: category
             }
             Field(copy.accountNumber, account, { account = it }, copy.accountHint)
             if (!store.liveApi) Field(copy.serviceLocationStar, location, { location = it }, copy.locationHint, error = locationError)
@@ -144,13 +147,13 @@ import kotlinx.coroutines.withContext
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
         Box {
-            Surface(onClick = { expanded = true }, color = Color.White, shape = RoundedCornerShape(11.dp), border = BorderStroke(1.dp, WaterBorder)) {
+            Surface(onClick = { expanded = true }, color = P.surface, shape = RoundedCornerShape(11.dp), border = BorderStroke(1.dp, P.border)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(selected, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    Icon(Icons.Outlined.ExpandMore, "Choose $label", Modifier.size(20.dp), tint = WaterMuted)
+                    Text(selected, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = P.ink)
+                    Icon(Icons.Outlined.ExpandMore, "Choose $label", Modifier.size(20.dp), tint = P.muted)
                 }
             }
-            DropdownMenu(expanded, { expanded = false }) { options.forEach { option -> DropdownMenuItem(text = { Text(option, style = MaterialTheme.typography.bodyMedium) }, onClick = { onSelect(option); expanded = false }) } }
+            DropdownMenu(expanded, { expanded = false }, containerColor = P.surface) { options.forEach { option -> DropdownMenuItem(text = { Text(option, style = MaterialTheme.typography.bodyMedium, color = P.ink) }, onClick = { onSelect(option); expanded = false }) } }
         }
     }
 }
@@ -179,17 +182,17 @@ import kotlinx.coroutines.withContext
     }
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text(copy.attachmentOptional, style = MaterialTheme.typography.bodyMedium)
-        Surface(onClick = { if (!busy) launcher.launch(arrayOf("image/jpeg", "image/png", "application/pdf")) }, color = Color.White, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, if (error == null) WaterBorder else WaterDanger)) {
+        Surface(onClick = { if (!busy) launcher.launch(arrayOf("image/jpeg", "image/png", "application/pdf")) }, color = P.surface, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, if (error == null) P.border else P.danger)) {
             Row(Modifier.fillMaxWidth().padding(15.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(if (name.isBlank()) Icons.Outlined.FileUpload else Icons.Outlined.Description, null, tint = WaterBlue)
+                Icon(if (name.isBlank()) Icons.Outlined.FileUpload else Icons.Outlined.Description, null, tint = P.navy)
                 Column(Modifier.weight(1f)) {
-                    Text(if (busy) copy.checkingFile else name.ifBlank { copy.addFile }, style = MaterialTheme.typography.bodyMedium, color = WaterBlue)
-                    Text(if (name.isBlank()) copy.fileHint else if (live) copy.selectedLive else copy.selectedDemo, style = MaterialTheme.typography.bodySmall, color = WaterMuted)
+                    Text(if (busy) copy.checkingFile else name.ifBlank { copy.addFile }, style = MaterialTheme.typography.bodyMedium, color = P.navy)
+                    Text(if (name.isBlank()) copy.fileHint else if (live) copy.selectedLive else copy.selectedDemo, style = MaterialTheme.typography.bodySmall, color = P.muted)
                 }
             }
         }
         if (name.isNotBlank()) TextButton({ onChange(null) }) { Text(copy.removeAttachment, style = MaterialTheme.typography.bodySmall) }
-        if (error != null) Text(error, color = WaterDanger, style = MaterialTheme.typography.bodySmall)
+        if (error != null) Text(error, color = P.danger, style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -230,11 +233,11 @@ private fun validateAttachment(context: Context, uri: Uri): PickedAttachment {
         if (CaseRules.canEscalate(row)) SecondaryAction(copy.requestEscalation, { send(true) })
     }) {
         PageHeading(copy.askUpdate)
-        Text("${copy.category(row.category)}\n${row.reference}", color = WaterBlue, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text("${copy.category(row.category)}\n${row.reference}", color = P.teal, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
         InfoNote(if (row.escalated) copy.escalationOpen else copy.followUpHint)
         Field(copy.reason, reason, { reason = it })
         Field(copy.messageStar, message, { message = it }, copy.followUpPlaceholder, error = if (attempted && !CaseRules.validDescription(message)) copy.messageMin else null, lines = 4)
-        WhiteCard { Text(copy.whenEscalate, style = MaterialTheme.typography.titleMedium); Text(copy.whenEscalateBody, style = MaterialTheme.typography.bodyMedium, color = WaterMuted) }
+        WhiteCard { Text(copy.whenEscalate, style = MaterialTheme.typography.titleMedium); Text(copy.whenEscalateBody, style = MaterialTheme.typography.bodyMedium, color = P.muted) }
         DemoLabel(live)
     }
 }
@@ -251,11 +254,11 @@ private fun validateAttachment(context: Context, uri: Uri): PickedAttachment {
         if (CaseRules.validDescription(message) && error == null) onSend(message, name)
     }, enabled = !busy) }) {
         PageHeading(copy.aLittleMore)
-        Text("${copy.category(row.category)}\n${row.reference}", color = WaterBlue, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        Text("${copy.category(row.category)}\n${row.reference}", color = P.teal, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
         InfoNote(if (row.apiStatus.isNotBlank()) copy.apiUpdate(row.apiStatus) else row.update)
         Field(copy.yourMessage, message, { message = it }, copy.infoPlaceholder, error = if (attempted && !CaseRules.validDescription(message)) copy.infoMessageMin else null, lines = 4)
         AttachmentPicker(name, error, busy, live = false, { name = it?.name.orEmpty(); error = null }, { error = it }, { busy = it })
-        Text(if (live) copy.infoLive else copy.infoDemo, color = WaterMuted, style = MaterialTheme.typography.bodyMedium)
+        Text(if (live) copy.infoLive else copy.infoDemo, color = P.muted, style = MaterialTheme.typography.bodyMedium)
         DemoLabel(live)
     }
 }
@@ -323,21 +326,21 @@ private fun validateAttachment(context: Context, uri: Uri): PickedAttachment {
         store.properties.forEach { property ->
             WhiteCard {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Outlined.Home, null, Modifier.size(22.dp), tint = WaterTeal)
+                    Icon(Icons.Outlined.Home, null, Modifier.size(22.dp), tint = P.teal)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(property.label.ifBlank { property.address }, style = MaterialTheme.typography.titleMedium)
-                        Text(property.address, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
-                        Text(copy.notAssignedNumber(), color = WaterMuted, style = MaterialTheme.typography.bodySmall)
+                        Text(property.address, color = P.muted, style = MaterialTheme.typography.bodySmall)
+                        Text(copy.notAssignedNumber(), color = P.muted, style = MaterialTheme.typography.bodySmall)
                     }
-                    Text(copy.verified, color = WaterTeal, style = MaterialTheme.typography.labelSmall)
+                    Text(copy.verified, color = P.teal, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
         if (open) {
             WhiteCard {
                 Text(copy.claimFormTitle, style = MaterialTheme.typography.titleMedium)
-                Text(copy.claimFormSub, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
+                Text(copy.claimFormSub, color = P.muted, style = MaterialTheme.typography.bodySmall)
             }
             Field(copy.claimLabel, label, { label = it }, copy.claimLabelHint, error = labelError)
             Field(copy.claimAddress, address, { address = it }, copy.claimAddressHint, error = addressError)
@@ -355,13 +358,13 @@ private fun validateAttachment(context: Context, uri: Uri): PickedAttachment {
             store.claims.forEach { claim ->
                 WhiteCard {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(claim.reference, Modifier.weight(1f), color = WaterBlue, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-                        Text(copy.claimStatus(claim.status), color = WaterTeal, style = MaterialTheme.typography.labelSmall)
+                        Text(claim.reference, Modifier.weight(1f), color = P.teal, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                        Text(copy.claimStatus(claim.status), color = P.teal, style = MaterialTheme.typography.labelSmall)
                     }
                     Text(claim.label, style = MaterialTheme.typography.titleMedium)
-                    Text(claim.address, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
-                    if (claim.branchName.isNotBlank()) Text(claim.branchName, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
-                    if (claim.decisionNote.isNotBlank()) Text(claim.decisionNote, color = WaterMuted, style = MaterialTheme.typography.bodySmall)
+                    Text(claim.address, color = P.muted, style = MaterialTheme.typography.bodySmall)
+                    if (claim.branchName.isNotBlank()) Text(claim.branchName, color = P.muted, style = MaterialTheme.typography.bodySmall)
+                    if (claim.decisionNote.isNotBlank()) Text(claim.decisionNote, color = P.muted, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

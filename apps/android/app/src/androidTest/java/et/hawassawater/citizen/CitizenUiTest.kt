@@ -3,9 +3,9 @@ package et.hawassawater.citizen
 import android.graphics.Bitmap
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
@@ -26,7 +26,16 @@ class CitizenUiTest {
         folder.mkdirs()
         File(folder, "$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
-    private fun showApp(store: CitizenStore) { compose.setContent { HawassaTheme { Surface(Modifier.fillMaxSize(), color = WaterCanvas) { CitizenApp(store) } } } }
+    private fun showApp(store: CitizenStore) {
+        val themeState = ThemeState()
+        compose.setContent {
+            HawassaTheme(darkTheme = themeState.isDark(false)) {
+                CompositionLocalProvider(LocalThemeState provides themeState) {
+                    Surface(Modifier.fillMaxSize(), color = P.canvas) { CitizenApp(store) }
+                }
+            }
+        }
+    }
     private fun fill(label: String, value: String) {
         compose.onNodeWithTag("field:$label").performScrollTo().performTextReplacement(value)
         compose.runOnIdle {
@@ -78,8 +87,17 @@ class CitizenUiTest {
         compose.onNodeWithText("New Water Connection").assertDoesNotExist()
         compose.onNodeWithText("Notifications").performClick()
         snapshot("08-notifications")
+        compose.onAllNodesWithText("Mark as read").assertCountEquals(store.notices.count { !it.read })
+        compose.onNodeWithText("Mark all as read").performClick()
+        compose.onAllNodesWithText("Mark as read").assertCountEquals(0)
+        assertTrue(store.notices.all { it.read })
         compose.onNodeWithText("Profile").performClick()
         snapshot("09-profile")
+        compose.onNodeWithText("Settings").performScrollTo().performClick()
+        compose.onNodeWithText("Appearance").assertIsDisplayed()
+        compose.onNodeWithText("Dark").performClick()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.onNodeWithText("Hana Tadesse").assertIsDisplayed()
         compose.onNodeWithText("Your properties").performScrollTo().performClick()
         compose.onNodeWithText("Live API required to store a property claim.").assertIsDisplayed()
         compose.onNodeWithText("Link another property").performClick()

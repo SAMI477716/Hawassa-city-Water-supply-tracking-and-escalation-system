@@ -51,4 +51,26 @@ class CaseRulesTest {
         assertEquals(1000, values.toSet().size)
         assertTrue(values.all { it.startsWith("HW-C-") })
     }
+
+    @Test fun markAsReadAndMarkAllClearUnreadNotices() {
+        val store = CitizenStore()
+        assertTrue(store.notices.any { !it.read })
+        store.markRead(store.notices.first { !it.read }.id)
+        assertTrue(store.notices.any { it.read })
+        store.markAllRead()
+        assertTrue(store.notices.all { it.read })
+        assertFalse(store.notices.any { !it.read })
+    }
+
+    @Test fun themeChoiceFollowsSystemUntilOverridden() {
+        val theme = ThemeState()
+        assertFalse(theme.isDark(false))
+        assertTrue(theme.isDark(true))
+        theme.applyChoice(ThemeChoice.Light)
+        assertFalse(theme.isDark(true))
+        theme.applyChoice(ThemeChoice.Dark)
+        assertTrue(theme.isDark(false))
+        theme.applyChoice(ThemeChoice.System)
+        assertTrue(theme.isDark(true))
+    }
 }

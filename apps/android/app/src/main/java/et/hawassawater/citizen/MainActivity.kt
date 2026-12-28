@@ -5,11 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,14 +25,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val authState by viewModel.authState.collectAsStateWithLifecycle()
-            HawassaTheme {
-                Surface(Modifier.fillMaxSize(), color = WaterCanvas) {
-                    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
-                        when (authState) {
-                            AuthState.Loading -> SplashScreen()
-                            is AuthState.Error -> InitializationError { Clerk.reinitialize() }
-                            AuthState.SignedOut -> WelcomeFlow()
-                            AuthState.SignedIn -> SignedInWorkspace()
+            val themeState = remember { ThemeState(getSharedPreferences("hawassa_ui", MODE_PRIVATE)) }
+            val dark = themeState.isDark(isSystemInDarkTheme())
+            HawassaTheme(darkTheme = dark) {
+                CompositionLocalProvider(LocalThemeState provides themeState) {
+                    Surface(Modifier.fillMaxSize(), color = if (authState == AuthState.Loading) Color(0xFF0C3D42) else P.canvas) {
+                        Box(Modifier.fillMaxSize().then(if (authState == AuthState.Loading) Modifier else Modifier.safeDrawingPadding())) {
+                            when (authState) {
+                                AuthState.Loading -> SplashScreen()
+                                is AuthState.Error -> InitializationError { Clerk.reinitialize() }
+                                AuthState.SignedOut -> WelcomeFlow()
+                                AuthState.SignedIn -> SignedInWorkspace()
+                            }
                         }
                     }
                 }

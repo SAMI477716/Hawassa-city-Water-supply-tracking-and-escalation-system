@@ -11,6 +11,11 @@ data class LinkedProperty(val id: String, val label: String, val address: String
 internal object CitizenApi {
     suspend fun me(token: String): JSONObject = ApiClient.jsonObject(ApiClient.request("/me", token = token))
 
+    suspend fun categories(token: String? = null): List<CatalogCategory> {
+        val array = ApiClient.jsonArray(ApiClient.request("/catalog/categories", token = token))
+        return parseCatalog(array)
+    }
+
     suspend fun onboard(token: String, displayName: String, locale: String = "en") {
         ApiClient.request("/households", "POST", token, JSONObject().put("displayName", displayName.trim()).put("locale", locale))
     }
@@ -49,10 +54,11 @@ internal object CitizenApi {
         linked: String,
         properties: List<LinkedProperty>,
         attachmentIds: List<String> = emptyList(),
+        catalog: List<CatalogCategory> = emptyList(),
     ): WaterCase {
         val body = JSONObject()
             .put("kind", if (kind == CaseKind.Complaint) "complaint" else "service_request")
-            .put("categoryCode", categoryCode(category, kind))
+            .put("categoryCode", categoryCode(category, kind, catalog))
             .put("propertyId", propertyId)
             .put("description", description.trim())
             .put("details", JSONObject())
@@ -191,7 +197,25 @@ internal object CitizenApi {
     }
 }
 
-internal fun categoryCode(name: String, kind: CaseKind): String = when (name) {
+internal fun parseCatalog(array: JSONArray): List<CatalogCategory> = (0 until array.length()).mapNotNull { index ->
+    val dto = array.getJSONObject(index)
+    val active = when {
+        dto.has("isActive") -> dto.optBoolean("isActive", true)
+        dto.has("active") -> dto.optBoolean("active", true)
+        else -> true
+    }
+    if (!active) return@mapNotNull null
+    val code = dto.getString("code")
+    val kind = if (dto.optString("kind") == "complaint") CaseKind.Complaint else CaseKind.Service
+    val mapped = categoryName(code)
+    val apiName = dto.optJSONObject("name")?.optString("en").orEmpty()
+    val key = if (mapped != code.replace('_', ' ')) mapped else apiName.ifBlank { mapped }
+    CatalogCategory(code, kind, key, dto.optString("icon"))
+}.ifEmpty { fallbackCatalog() }
+
+internal fun categoryCode(name: String, kind: CaseKind, catalog: List<CatalogCategory> = emptyList()): String {
+    catalog.firstOrNull { it.key == name }?.let { return it.code }
+    return when (name) {
     "New Water Connection" -> "new_connection"
     "Water-Meter Inspection" -> "meter_inspection"
     "Water-Meter Replacement" -> "meter_replacement"
@@ -204,6 +228,7 @@ internal fun categoryCode(name: String, kind: CaseKind): String = when (name) {
     "Sewerage Blockage / Overflow" -> "sewerage_blockage"
     "Sewerage Line Inspection" -> "sewerage_line_inspection"
     else -> if (kind == CaseKind.Complaint) "other_complaint" else "new_connection"
+    }
 }
 
 internal fun categoryName(code: String): String = when (code) {

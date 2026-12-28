@@ -62,6 +62,13 @@ class AppCopy(private val locale: String, private val table: Map<String, String>
     val addPhone get() = g("addPhone")
     val addLocation get() = g("addLocation")
     val language get() = g("language")
+    val settings get() = g("settings")
+    val appearance get() = g("appearance")
+    val themeLight get() = g("themeLight")
+    val themeDark get() = g("themeDark")
+    val themeSystem get() = g("themeSystem")
+    val markAsRead get() = g("markAsRead")
+    val markAllRead get() = g("markAllRead")
     val editProfile get() = g("editProfile")
     val accountSecurity get() = g("accountSecurity")
     val logout get() = g("logout")
@@ -302,6 +309,13 @@ private val EN = mapOf(
     "addPhone" to "Add your phone number",
     "addLocation" to "Add your service location",
     "language" to "Language",
+    "settings" to "Settings",
+    "appearance" to "Appearance",
+    "themeLight" to "Light",
+    "themeDark" to "Dark",
+    "themeSystem" to "System",
+    "markAsRead" to "Mark as read",
+    "markAllRead" to "Mark all as read",
     "editProfile" to "Edit profile",
     "accountSecurity" to "Account & security",
     "logout" to "Logout",
@@ -518,6 +532,13 @@ private val AM = mapOf(
     "addPhone" to "ስልክ ቁጥርዎን ያክሉ",
     "addLocation" to "የአገልግሎት ቦታዎን ያክሉ",
     "language" to "ቋንቋ",
+    "settings" to "ቅንብሮች",
+    "appearance" to "ገጽታ",
+    "themeLight" to "ብሩህ",
+    "themeDark" to "ጨለማ",
+    "themeSystem" to "የስርዓት",
+    "markAsRead" to "እንደተነበበ ምልክት አድርግ",
+    "markAllRead" to "ሁሉንም እንደተነበበ ምልክት አድርግ",
     "editProfile" to "መገለጫ ያርትዑ",
     "accountSecurity" to "መለያ እና ደህንነት",
     "logout" to "ውጣ",
@@ -731,6 +752,13 @@ private val SID = mapOf(
     "addPhone" to "Bilbila lakki kiiro dabali",
     "addLocation" to "Owaante darga kiiro dabali",
     "language" to "Afii",
+    "settings" to "Qindaa'ina",
+    "appearance" to "Mul'ata",
+    "themeLight" to "Ifa",
+    "themeDark" to "Dukkana",
+    "themeSystem" to "Sirna",
+    "markAsRead" to "Nabbabame jedhi",
+    "markAllRead" to "Hunda nabbabame jedhi",
     "editProfile" to "Maareekko giigi",
     "accountSecurity" to "Maareekko nna nageenya",
     "logout" to "Ba'i",
