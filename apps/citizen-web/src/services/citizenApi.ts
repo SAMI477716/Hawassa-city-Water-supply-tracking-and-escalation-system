@@ -1,3 +1,4 @@
+import { categories } from "@hawassa/demo-data";
 import type {
   ApiCaseDetailDto,
   ApiCaseDto,
@@ -272,25 +273,45 @@ type ApiCategoryDto = {
   kind: CaseKind;
   domain?: string;
   defaultTaskKind?: string | null;
-  icon: string;
-  isActive: boolean;
-  name: { en: string; am: string; sid: string };
-  description: { en: string; am: string; sid: string };
+  icon?: string;
+  isActive?: boolean;
+  active?: boolean;
+  name?: { en?: string; am?: string; sid?: string };
+  description?: { en?: string; am?: string; sid?: string };
+  nameKey?: string;
 };
 
 export function mapCategory(dto: ApiCategoryDto): Category {
+  const demo = categories.find((item) => item.code === dto.code);
+  const name = dto.name?.en
+    ? {
+        en: dto.name.en,
+        am: dto.name.am || dto.name.en,
+        sid: dto.name.sid || dto.name.en,
+      }
+    : demo?.name ?? { en: dto.code, am: dto.code, sid: dto.code };
+  const description = dto.description?.en
+    ? {
+        en: dto.description.en,
+        am: dto.description.am || dto.description.en,
+        sid: dto.description.sid || dto.description.en,
+      }
+    : demo?.description ?? { en: "", am: "", sid: "" };
   return {
     code: dto.code,
     kind: dto.kind,
-    domain: dto.domain === "sewerage" ? "sewerage" : "water",
+    domain:
+      dto.domain === "sewerage" || demo?.domain === "sewerage"
+        ? "sewerage"
+        : "water",
     defaultTaskKind:
       dto.defaultTaskKind === "plumbing" || dto.defaultTaskKind === "survey"
         ? dto.defaultTaskKind
-        : undefined,
-    icon: dto.icon,
-    name: dto.name,
-    description: dto.description,
-    active: dto.isActive,
+        : demo?.defaultTaskKind,
+    icon: dto.icon || demo?.icon || "drop",
+    name,
+    description,
+    active: dto.isActive ?? dto.active ?? true,
   };
 }
 

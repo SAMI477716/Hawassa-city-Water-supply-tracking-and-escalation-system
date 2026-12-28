@@ -252,6 +252,21 @@ describe("citizenApi", () => {
     );
   });
 
+  it("maps the older catalog DTO that only has nameKey", async () => {
+    vi.stubEnv("VITE_API_BASE_URL", "http://localhost:5080/api/v1");
+    vi.resetModules();
+    const { mapCategory } = await import("./citizenApi");
+    const mapped = mapCategory({
+      code: "new_connection",
+      kind: "service_request",
+      nameKey: "category.new_connection",
+      active: true,
+    });
+    expect(mapped.name.en).toBe("New water connection");
+    expect(mapped.description.en.length).toBeGreaterThan(0);
+    expect(mapped.icon).toBe("home");
+  });
+
   it("parses 403 account_not_onboarded into ApiClientError", async () => {
     vi.stubEnv("VITE_API_BASE_URL", "http://localhost:5080/api/v1");
     vi.resetModules();

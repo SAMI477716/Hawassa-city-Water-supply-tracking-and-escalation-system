@@ -1,5 +1,6 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, Navigate, NavLink } from "react-router-dom";
+import { PanelLeft, PanelLeftClose } from "lucide-react";
 import { useStaff } from "@/context/StaffContext";
 import { Brand } from "@/components/common/Brand";
 import { NavIcon } from "@/components/common/NavIcon";
@@ -11,9 +12,14 @@ import {
 } from "@/auth/permissions";
 import { useStaffLocale } from "@/i18n/LocaleProvider";
 
+const SIDEBAR_KEY = "hawassa-staff-sidebar-collapsed";
+
 export function Shell({ children }: { children: ReactNode }) {
   const { state, staffAccount, isClerkEnabled, signOutUser } = useStaff();
   const { label } = useStaffLocale();
+  const [collapsed, setCollapsed] = useState(
+    () => globalThis.localStorage?.getItem(SIDEBAR_KEY) === "1",
+  );
   const unread = state.notifications.filter((item) => !item.read).length;
   const displayName = staffAccount?.displayName ?? "Bekele Tesfaye";
   const roleCode = staffAccount?.roleCode ?? "customer_service_head";
@@ -27,17 +33,33 @@ export function Shell({ children }: { children: ReactNode }) {
     .slice(0, 2)
     .toUpperCase();
 
+  const toggleCollapsed = () => {
+    setCollapsed((current) => {
+      const next = !current;
+      globalThis.localStorage?.setItem(SIDEBAR_KEY, next ? "1" : "0");
+      return next;
+    });
+  };
+
   return (
-    <div className="staff-shell">
-      <aside className="sidebar">
+    <div className={`staff-shell${collapsed ? " collapsed" : ""}`}>
+      <aside className="sidebar" id="staff-sidebar">
         <Brand />
         <nav aria-label="Staff workspace">
-          {navItems(roleCode).map((item) => (
-            <NavLink key={`${item.permission}-${item.to}`} to={item.to}>
-              <NavIcon name={item.icon} />
-              <span>{label(item.label)}</span>
-            </NavLink>
-          ))}
+          {navItems(roleCode).map((item) => {
+            const text = label(item.label);
+            return (
+              <NavLink
+                key={`${item.permission}-${item.to}`}
+                to={item.to}
+                title={text}
+                aria-label={text}
+              >
+                <NavIcon name={item.icon} />
+                <span>{text}</span>
+              </NavLink>
+            );
+          })}
         </nav>
         <div className="branch-card">
           <small>
@@ -58,7 +80,22 @@ export function Shell({ children }: { children: ReactNode }) {
       </aside>
       <div className="workspace">
         <header>
-          <div>
+          <div className="workspace-title">
+            <button
+              type="button"
+              className="sidebar-toggle"
+              aria-controls="staff-sidebar"
+              aria-expanded={!collapsed}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              onClick={toggleCollapsed}
+            >
+              {collapsed ? (
+                <PanelLeft size={18} strokeWidth={1.85} aria-hidden="true" />
+              ) : (
+                <PanelLeftClose size={18} strokeWidth={1.85} aria-hidden="true" />
+              )}
+            </button>
             <span className="mobile-brand">HAWASSA</span>
             <strong>Staff workspace</strong>
           </div>
