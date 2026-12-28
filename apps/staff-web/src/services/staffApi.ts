@@ -92,6 +92,13 @@ export async function getStaffCaseDetail(
     `/cases/${encodeURIComponent(reference)}`,
     { token },
   );
+  return mapCaseDetail(detail, properties);
+}
+
+function mapCaseDetail(
+  detail: ApiCaseDetailDto,
+  properties: Property[] = [],
+): WaterCase {
   const propMap = new Map(properties.map((p) => [p.id, p]));
   const timeline: WaterCase["timeline"] = detail.timeline.map((entry) => ({
     id: entry.id,
@@ -133,17 +140,28 @@ export async function performStaffCaseAction(
       },
     },
   );
-  const propMap = new Map(properties.map((p) => [p.id, p]));
-  const timeline: WaterCase["timeline"] = detail.timeline.map((entry) => ({
-    id: entry.id,
-    status: entry.status ?? detail.case.status,
-    title: (entry.status ?? entry.type).replaceAll("_", " "),
-    note: entry.note,
-    at: entry.createdAt,
-    visibility: entry.visibility,
-    type: entry.type,
-  }));
-  return mapCase(detail.case, propMap, detail.description, timeline);
+  return mapCaseDetail(detail, properties);
+}
+
+export async function editStaffCaseActivity(
+  token: string,
+  reference: string,
+  activityId: string,
+  input: { note: string; expectedVersion: number },
+  properties: Property[] = [],
+): Promise<WaterCase> {
+  const detail = await apiRequest<ApiCaseDetailDto>(
+    `/staff/cases/${encodeURIComponent(reference)}/activities/${encodeURIComponent(activityId)}`,
+    {
+      method: "PATCH",
+      token,
+      body: {
+        note: input.note,
+        expectedVersion: input.expectedVersion,
+      },
+    },
+  );
+  return mapCaseDetail(detail, properties);
 }
 
 export async function listStaffEscalations(

@@ -104,6 +104,21 @@ public sealed class ServiceCase
         Activities.Add(new CaseActivity { CaseId = Id, ActorAccountId = actorId, Type = "progress", Status = Status, Note = note.Trim(), Visibility = visibility, CreatedAt = now });
     }
 
+    public void CorrectActivityNote(Guid activityId, string note)
+    {
+        var activity = Activities.SingleOrDefault(x => x.Id == activityId)
+            ?? throw new DomainRuleException("activity_not_found", "That timeline entry was not found.");
+        if (activity.Type is not ("status" or "progress"))
+            throw new DomainRuleException("activity_not_editable", "Only status and progress messages can be edited.");
+        if (activity.Type == "status" && activity.Status == CaseStatus.Submitted)
+            throw new DomainRuleException("activity_not_editable", "The original submission message cannot be edited.");
+        var trimmed = note.Trim();
+        if (trimmed.Length < 3)
+            throw new DomainRuleException("note_required", "Enter the corrected citizen-visible message.");
+        activity.Note = trimmed;
+        Version++;
+    }
+
     private static readonly IReadOnlyDictionary<CaseStatus, CaseStatus[]> AllowedTransitions = new Dictionary<CaseStatus, CaseStatus[]>
     {
         [CaseStatus.Submitted] = [CaseStatus.UnderReview, CaseStatus.Rejected],
@@ -124,7 +139,7 @@ public sealed class CaseActivity
     public required Guid ActorAccountId { get; init; }
     public required string Type { get; init; }
     public CaseStatus? Status { get; init; }
-    public required string Note { get; init; }
+    public required string Note { get; set; }
     public Visibility Visibility { get; init; }
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
 }

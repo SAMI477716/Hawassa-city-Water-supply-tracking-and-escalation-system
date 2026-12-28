@@ -172,7 +172,7 @@ export const categories: Category[] = [
 ];
 
 const timeline = (status: CaseStatus, at: string, note: string, id: string = crypto.randomUUID()): TimelineItem => ({
-  id, status, title: status.replaceAll('_', ' '), note, at, visibility: 'citizen',
+  id, status, title: status.replaceAll('_', ' '), note, at, visibility: 'citizen', type: 'status',
 });
 
 export const initialState: DemoState = {

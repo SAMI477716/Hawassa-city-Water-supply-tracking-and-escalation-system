@@ -55,6 +55,17 @@ internal static class StaffEndpoints
             var target = request.Action switch { "accept" => CaseStatus.UnderReview, "request_information" => CaseStatus.AwaitingInformation, "record_milestone" => CaseStatus.InProgress, "resolve" => CaseStatus.Resolved, "close" => CaseStatus.Closed, "reject" => CaseStatus.Rejected, "publish_update" => item.Status, _ => (CaseStatus?)null };
             if (target is null) return Problems.Validation("invalid_action", "action", "Unknown case action.");
             var note = request.Note?.Trim() ?? "";
+            if (note.Length == 0)
+            {
+                note = request.Action switch
+                {
+                    "accept" => "Your request was accepted and is now under review at the branch.",
+                    "resolve" => "The requested work has been completed.",
+                    "close" => "This request is now closed.",
+                    "record_milestone" => "Technical work is in progress.",
+                    _ => note
+                };
+            }
             if (request.Action == "request_information")
             {
                 if (note.Length < 12) return Problems.Validation("information_request_required", "note", "Explain what information is needed from the citizen.");
@@ -72,6 +83,19 @@ internal static class StaffEndpoints
             else item.Transition(target.Value, account.Id, note, request.Internal ? Visibility.Staff : Visibility.Citizen, DateTimeOffset.UtcNow);
             db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = $"case_{request.Action}", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { request.ExpectedVersion, NewVersion = item.Version }) });
             await db.SaveChangesAsync(ct); return Results.Ok(CaseDetailDto.From(item, true));
+        });
+
+        staff.MapPatch("/cases/{reference}/activities/{id:guid}", async (string reference, Guid id, ActivityNoteRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>
+        {
+            var account = await principal.Staff(db, ct); if (account is null) return Problems.Forbidden("staff_required", "Active staff grant required.");
+            if (StaffAccess.Require(account, StaffRoles.CustomerServiceHead, StaffRoles.TechnicalServiceHead, StaffRoles.BranchManager) is { } denied) return denied;
+            var item = await db.Cases.Include(x => x.Activities).SingleOrDefaultAsync(x => x.Reference == reference, ct);
+            if (item is null || !await StaffAccess.CanViewCase(account, item, db, ct)) return Results.NotFound();
+            if (item.Version != request.ExpectedVersion) return Problems.Conflict("version_conflict", "The case was changed by another staff member. Refresh and retry.");
+            item.CorrectActivityNote(id, request.Note ?? "");
+            db.AuditEvents.Add(new AuditEvent { ActorAccountId = account.Id, EventType = "case_note_corrected", ResourceType = "case", ResourceId = item.Reference, MetadataJson = JsonSerializer.Serialize(new { ActivityId = id }) });
+            await db.SaveChangesAsync(ct);
+            return Results.Ok(CaseDetailDto.From(item, true));
         });
 
         staff.MapPost("/walk-ins", async (WalkInRequest request, ClaimsPrincipal principal, HawassaDbContext db, CancellationToken ct) =>

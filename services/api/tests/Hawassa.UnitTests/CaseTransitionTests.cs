@@ -30,6 +30,34 @@ public sealed class CaseTransitionTests
         Assert.Equal("explanation_required", error.Code);
     }
 
+    [Fact]
+    public void Staff_can_correct_a_posted_status_note()
+    {
+        var item = NewCase();
+        item.Transition(CaseStatus.UnderReview, _actor, "Wrong note.", Visibility.Citizen, DateTimeOffset.UtcNow);
+        var activity = item.Activities.Single(x => x.Status == CaseStatus.UnderReview);
+        item.CorrectActivityNote(activity.Id, "Documents received. Review continues.");
+        Assert.Equal("Documents received. Review continues.", activity.Note);
+        Assert.Equal(3, item.Version);
+    }
+
+    [Fact]
+    public void Original_submission_note_cannot_be_edited()
+    {
+        var item = NewCase();
+        item.Activities.Add(new CaseActivity
+        {
+            CaseId = item.Id,
+            ActorAccountId = _actor,
+            Type = "status",
+            Status = CaseStatus.Submitted,
+            Note = "Application received.",
+            Visibility = Visibility.Citizen
+        });
+        var error = Assert.Throws<DomainRuleException>(() => item.CorrectActivityNote(item.Activities[0].Id, "Changed."));
+        Assert.Equal("activity_not_editable", error.Code);
+    }
+
     private static ServiceCase NewCase() => new()
     {
         Reference = "HWS-TEST-0001", Kind = CaseKind.ServiceRequest, CategoryCode = "new_connection",

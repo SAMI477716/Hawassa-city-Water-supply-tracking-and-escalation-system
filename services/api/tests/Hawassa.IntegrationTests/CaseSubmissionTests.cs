@@ -209,6 +209,39 @@ public sealed class CaseSubmissionTests : IAsyncLifetime
         Assert.Equal("awaiting_information", payload.GetProperty("case").GetProperty("status").GetString());
     }
 
+    [Fact]
+    public async Task Staff_can_correct_a_posted_timeline_note()
+    {
+        using var created = await PostCase(NewPayload("Need a meter inspection for the family home."), "idem-edit-note");
+        var body = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var reference = body.GetProperty("reference").GetString();
+
+        using var staffClient = _factory!.CreateClient();
+        staffClient.DefaultRequestHeaders.Add("X-Test-Subject", StaffSubject);
+        using var accepted = await staffClient.PostAsJsonAsync($"/api/v1/staff/cases/{reference}/actions", new
+        {
+            action = "accept",
+            expectedVersion = 1,
+            note = "Wrong message."
+        });
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        var acceptedBody = await accepted.Content.ReadFromJsonAsync<JsonElement>();
+        var activities = acceptedBody.GetProperty("timeline");
+        var last = activities[activities.GetArrayLength() - 1];
+        var activityId = last.GetProperty("id").GetGuid();
+
+        using var edited = await staffClient.PatchAsJsonAsync($"/api/v1/staff/cases/{reference}/activities/{activityId}", new
+        {
+            note = "Documents look complete. Review continues at the branch.",
+            expectedVersion = 2
+        });
+        Assert.Equal(HttpStatusCode.OK, edited.StatusCode);
+        var editedBody = await edited.Content.ReadFromJsonAsync<JsonElement>();
+        var notes = editedBody.GetProperty("timeline").EnumerateArray().Select(x => x.GetProperty("note").GetString()).ToList();
+        Assert.Contains("Documents look complete. Review continues at the branch.", notes);
+        Assert.DoesNotContain("Wrong message.", notes);
+    }
+
     private object NewPayload(string description) => new
     {
         kind = "service_request",

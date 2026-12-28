@@ -31,6 +31,7 @@ import {
   listStaffNotifications,
   listStaffProperties,
   markStaffNotificationRead,
+  editStaffCaseActivity,
   performStaffCaseAction,
   reviewStaffEscalation,
 } from "@/services/staffApi";
@@ -69,6 +70,11 @@ export type StaffContextValue = {
   actOnCase: (
     item: WaterCase,
     action: keyof typeof actionTarget | "request_information" | "publish_update",
+    note: string,
+  ) => Promise<WaterCase>;
+  editCaseActivity: (
+    item: WaterCase,
+    activityId: string,
     note: string,
   ) => Promise<WaterCase>;
   createWalkIn: (input: {
@@ -114,6 +120,7 @@ function BaseStaffProvider({
   reloadStaffData,
   fetchStaffCaseByReference,
   actOnCase,
+  editCaseActivity,
   createWalkIn,
   reviewEscalation,
   markNotificationAsRead,
@@ -136,6 +143,7 @@ function BaseStaffProvider({
   reloadStaffData: () => Promise<void>;
   fetchStaffCaseByReference: StaffContextValue["fetchStaffCaseByReference"];
   actOnCase: StaffContextValue["actOnCase"];
+  editCaseActivity: StaffContextValue["editCaseActivity"];
   createWalkIn: StaffContextValue["createWalkIn"];
   reviewEscalation: StaffContextValue["reviewEscalation"];
   markNotificationAsRead: StaffContextValue["markNotificationAsRead"];
@@ -160,6 +168,7 @@ function BaseStaffProvider({
       reloadStaffData,
       fetchStaffCaseByReference,
       actOnCase,
+      editCaseActivity,
       createWalkIn,
       reviewEscalation,
       markNotificationAsRead,
@@ -182,6 +191,7 @@ function BaseStaffProvider({
       reloadStaffData,
       fetchStaffCaseByReference,
       actOnCase,
+      editCaseActivity,
       createWalkIn,
       reviewEscalation,
       markNotificationAsRead,
@@ -364,6 +374,7 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
                     note,
                     at: new Date().toISOString(),
                     visibility: "citizen" as const,
+                    type: "progress",
                   },
                 ],
               }
@@ -410,6 +421,62 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
       );
       await reloadStaffData();
       return updated;
+    },
+    [
+      isLiveApiMode,
+      demoState,
+      setDemoState,
+      getToken,
+      liveState.properties,
+      reloadStaffData,
+    ],
+  );
+
+  const editCaseActivity = useCallback<StaffContextValue["editCaseActivity"]>(
+    async (item, activityId, note) => {
+      const trimmed = note.trim();
+      if (trimmed.length < 3) {
+        throw new Error("Enter the corrected citizen-visible message.");
+      }
+      if (!isLiveApiMode) {
+        const nextItem: WaterCase = {
+          ...item,
+          version: item.version + 1,
+          timeline: item.timeline.map((entry) =>
+            entry.id === activityId ? { ...entry, note: trimmed } : entry,
+          ),
+        };
+        setDemoState({
+          ...demoState,
+          cases: demoState.cases.map((entry) =>
+            entry.id === item.id ? nextItem : entry,
+          ),
+        });
+        return nextItem;
+      }
+      const token = await getToken();
+      if (!token) throw new Error("Authentication token is unavailable.");
+      try {
+        const updated = await editStaffCaseActivity(
+          token,
+          item.reference,
+          activityId,
+          { note: trimmed, expectedVersion: item.version },
+          liveState.properties,
+        );
+        await reloadStaffData();
+        return updated;
+      } catch (cause) {
+        if (
+          cause instanceof ApiClientError &&
+          (cause.status === 404 || cause.status === 405)
+        ) {
+          throw new Error(
+            "Editing posted messages needs the leftover API on this host. Until it is published, send a new citizen update instead.",
+          );
+        }
+        throw cause;
+      }
     },
     [
       isLiveApiMode,
@@ -529,6 +596,7 @@ function ClerkBackedStaffProvider({ children }: { children: ReactNode }) {
       reloadStaffData={reloadStaffData}
       fetchStaffCaseByReference={fetchStaffCaseByReference}
       actOnCase={actOnCase}
+      editCaseActivity={editCaseActivity}
       createWalkIn={createWalkIn}
       reviewEscalation={reviewEscalation}
       markNotificationAsRead={markNotificationAsRead}
@@ -575,6 +643,7 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
                   note,
                   at: new Date().toISOString(),
                   visibility: "citizen" as const,
+                  type: "progress",
                 },
               ],
             }
@@ -603,6 +672,30 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
         ],
       };
       setState(next);
+      return nextItem;
+    },
+    [state, setState],
+  );
+
+  const editCaseActivity = useCallback<StaffContextValue["editCaseActivity"]>(
+    async (item, activityId, note) => {
+      const trimmed = note.trim();
+      if (trimmed.length < 3) {
+        throw new Error("Enter the corrected citizen-visible message.");
+      }
+      const nextItem: WaterCase = {
+        ...item,
+        version: item.version + 1,
+        timeline: item.timeline.map((entry) =>
+          entry.id === activityId ? { ...entry, note: trimmed } : entry,
+        ),
+      };
+      setState({
+        ...state,
+        cases: state.cases.map((entry) =>
+          entry.id === item.id ? nextItem : entry,
+        ),
+      });
       return nextItem;
     },
     [state, setState],
@@ -688,6 +781,7 @@ function DemoBackedStaffProvider({ children }: { children: ReactNode }) {
       reloadStaffData={noopAsync}
       fetchStaffCaseByReference={fetchStaffCaseByReference}
       actOnCase={actOnCase}
+      editCaseActivity={editCaseActivity}
       createWalkIn={createWalkIn}
       reviewEscalation={reviewEscalation}
       markNotificationAsRead={markNotificationAsRead}

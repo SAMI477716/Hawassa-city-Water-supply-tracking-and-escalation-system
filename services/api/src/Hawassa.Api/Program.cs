@@ -314,6 +314,7 @@ record FollowUpRequest(string Reason, string Message);
 record EscalationRequest(string Reason);
 record InformationResponseRequest(string Response);
 record StaffActionRequest(string Action, int ExpectedVersion, string Note, bool Internal = false, Guid? AssignedStaffId = null);
+record ActivityNoteRequest(string Note, int ExpectedVersion);
 record WalkInRequest(CaseKind Kind, string CategoryCode, Guid PropertyId, string Description, JsonElement Details = default);
 record EscalationReviewRequest(string Action, string? Response);
 record CaseDto(Guid Id, string Reference, CaseKind Kind, string CategoryCode, Guid PropertyId, Guid BranchId, CaseStatus Status, DateTimeOffset SubmittedAt, DateTimeOffset? AcceptedAt, DateTimeOffset? ResolvedAt, int Version, Guid? AssignedStaffId = null, string? AssignedStaffName = null, string LocationSnapshot = "")
