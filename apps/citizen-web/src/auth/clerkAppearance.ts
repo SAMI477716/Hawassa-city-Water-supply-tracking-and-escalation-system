@@ -1,7 +1,10 @@
+const TELEGRAM_BLUE = "#2AABEE";
+
 export const clerkAppearance = {
   variables: {
-    colorPrimary: "#0e6b68",
+    colorPrimary: TELEGRAM_BLUE,
     colorText: "#24343c",
+    colorTextSecondary: "#5c6b73",
     colorBackground: "#ffffff",
     colorInputBackground: "#ffffff",
     colorInputText: "#24343c",
@@ -15,29 +18,43 @@ export const clerkAppearance = {
     unsafe_disableDevelopmentModeWarnings: true,
   },
   elements: {
-    rootBox: { width: "100%" },
+    rootBox: {
+      width: "100%",
+      backgroundColor: "#ffffff",
+      borderRadius: "12px",
+      boxShadow: "0 22px 50px rgba(14, 36, 56, 0.28)",
+      overflow: "hidden",
+    },
     cardBox: {
       width: "100%",
-      boxShadow: "0 22px 50px rgba(4, 28, 36, 0.28)",
+      boxShadow: "none",
+      backgroundColor: "#ffffff",
       borderRadius: "12px",
     },
     card: {
       boxShadow: "none",
       border: "0",
       borderRadius: "12px",
+      backgroundColor: "#ffffff",
     },
     headerTitle: { fontSize: "1.2rem", fontWeight: "600", letterSpacing: "-0.02em" },
     headerSubtitle: { fontSize: "0.82rem" },
     socialButtonsBlockButton: { borderRadius: "8px" },
     formFieldInput: { borderRadius: "8px" },
     formButtonPrimary: {
-      backgroundColor: "#0e6b68",
+      backgroundColor: TELEGRAM_BLUE,
       boxShadow: "none",
       fontSize: "0.86rem",
       fontWeight: "600",
       borderRadius: "8px",
     },
-    footer: { background: "transparent" },
+    footer: {
+      background: "#ffffff",
+      backgroundColor: "#ffffff",
+    },
+    footerAction: { background: "#ffffff" },
+    footerActionText: { color: "#5c6b73" },
+    footerActionLink: { color: TELEGRAM_BLUE },
   },
 };
 
