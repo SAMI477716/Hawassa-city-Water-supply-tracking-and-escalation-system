@@ -27,7 +27,7 @@ export function HomePage() {
     initialState.cases.find((item) => item.status === "in_progress")!;
   return (
     <Layout>
-      <section className="hero">
+      <section className="hero landing-hero">
         <div className="container hero-grid">
           <div>
             <span className="eyebrow">{t.heroEyebrow}</span>
@@ -76,7 +76,11 @@ export function HomePage() {
         </div>
       </section>
       {(["water", "sewerage"] as const).map((domain) => (
-        <section id={domain === "water" ? "services" : "sewerage"} className="section container" key={domain}>
+        <section
+          id={domain === "water" ? "services" : "sewerage"}
+          className={`section container${domain === "water" ? " landing-services" : ""}`}
+          key={domain}
+        >
           <div className="section-heading">
             <div>
               <h2>{domain === "water" ? t.services : "Sewerage services"}</h2>

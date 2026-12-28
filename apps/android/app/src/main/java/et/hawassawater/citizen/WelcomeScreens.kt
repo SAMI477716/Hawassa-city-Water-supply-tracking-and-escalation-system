@@ -119,7 +119,13 @@ internal fun WelcomeFlow() {
     val p = P
     BackHandler(screen != "welcome") { screen = "welcome" }
     LoginBackdrop(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().imePadding()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .imePadding()
+                .statusBarsPadding()
+                .navigationBarsPadding(),
+        ) {
             if (screen != "welcome") {
                 Row(
                     Modifier
@@ -133,16 +139,16 @@ internal fun WelcomeFlow() {
                     Text("Back to welcome", color = LoginInk, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            Column(
-                Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-            ) {
-                LoginHeroCopy(compact = screen != "welcome")
-                if (screen == "welcome") {
+            if (screen == "welcome") {
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp)
+                        .padding(top = 12.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(18.dp),
+                ) {
+                    LoginHeroCopy(compact = false)
                     Surface(
                         color = Color.White,
                         shape = WaterShape,
@@ -154,15 +160,21 @@ internal fun WelcomeFlow() {
                             Feature(Icons.AutoMirrored.Outlined.Chat, "Submit complaints", "Tell us about water-service issues.")
                             Feature(Icons.Outlined.Schedule, "Track progress", "Follow every update in one place.")
                             Button(
-                                { screen = "signup" },
-                                Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                                onClick = { screen = "signup" },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                                 shape = WaterShape,
                                 colors = ButtonDefaults.buttonColors(containerColor = TelegramBlue, contentColor = Color.White),
                             ) {
-                                Text("Get started", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                                Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(20.dp))
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text("Get started", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                                    Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(20.dp))
+                                }
                             }
-                            TextButton({ screen = "login" }, Modifier.fillMaxWidth()) {
+                            TextButton(onClick = { screen = "login" }, modifier = Modifier.fillMaxWidth()) {
                                 Text(
                                     "Already have an account? Sign in",
                                     style = MaterialTheme.typography.bodyLarge,
@@ -171,12 +183,24 @@ internal fun WelcomeFlow() {
                             }
                         }
                     }
-                } else {
+                }
+            } else {
+                // Clerk AuthView must not sit inside verticalScroll (nested scrolling crash on device).
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    LoginHeroCopy(compact = true)
                     Surface(
                         color = Color.White,
                         shape = WaterShape,
                         shadowElevation = 10.dp,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false),
                     ) {
                         Column(Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp, bottom = 12.dp)) {
                             Text(

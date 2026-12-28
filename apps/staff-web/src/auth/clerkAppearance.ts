@@ -1,8 +1,8 @@
-const TELEGRAM_BLUE = "#2AABEE";
+const BRAND_BLUE = "#007AC9";
 
 export const clerkAppearance = {
   variables: {
-    colorPrimary: TELEGRAM_BLUE,
+    colorPrimary: BRAND_BLUE,
     colorText: "#24343c",
     colorTextSecondary: "#5c6b73",
     colorBackground: "#ffffff",
@@ -42,7 +42,7 @@ export const clerkAppearance = {
     socialButtonsBlockButton: { borderRadius: "8px" },
     formFieldInput: { borderRadius: "8px" },
     formButtonPrimary: {
-      backgroundColor: TELEGRAM_BLUE,
+      backgroundColor: BRAND_BLUE,
       boxShadow: "none",
       fontSize: "0.86rem",
       fontWeight: "600",
@@ -54,7 +54,7 @@ export const clerkAppearance = {
     },
     footerAction: { background: "#ffffff" },
     footerActionText: { color: "#5c6b73" },
-    footerActionLink: { color: TELEGRAM_BLUE },
+    footerActionLink: { color: BRAND_BLUE },
   },
 };
 

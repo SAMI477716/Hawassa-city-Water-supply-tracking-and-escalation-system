@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package et.hawassawater.citizen
 
 import android.content.Context
@@ -43,7 +45,12 @@ import kotlinx.coroutines.withContext
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(13.dp)) {
                     Box(Modifier.size(42.dp).background(p.pale, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(categoryIcon(service), null, Modifier.size(24.dp), tint = if (selected == service) p.navy else p.teal) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) { Text(copy.category(service), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = p.ink); Text(copy.serviceHelp(service), color = p.muted, style = MaterialTheme.typography.bodyMedium) }
-                    RadioButton(selected == service, null, modifier = Modifier.size(22.dp), colors = RadioButtonDefaults.colors(selectedColor = p.teal, unselectedColor = p.muted))
+                    RadioButton(
+                        selected = selected == service,
+                        onClick = { onSelect(service) },
+                        modifier = Modifier.size(22.dp),
+                        colors = RadioButtonDefaults.colors(selectedColor = p.teal, unselectedColor = p.muted),
+                    )
                 }
             }
         }
@@ -58,6 +65,9 @@ import kotlinx.coroutines.withContext
     val serviceOptions = store.serviceKeys()
     val complaintOptions = store.complaintKeys()
     var category by rememberSaveable { mutableStateOf(if (complaint) complaintOptions.first() else initialService) }
+    LaunchedEffect(initialService) {
+        if (!complaint && initialService in serviceOptions) category = initialService
+    }
     var account by rememberSaveable { mutableStateOf("") }
     var location by rememberSaveable { mutableStateOf(store.profile.location) }
     var propertyId by rememberSaveable { mutableStateOf(store.properties.firstOrNull()?.id.orEmpty()) }
@@ -117,9 +127,7 @@ import kotlinx.coroutines.withContext
             } } }
             SelectField(copy.linkExisting, linked.ifBlank { copy.noneLinked }, listOf(copy.noneLinked) + store.cases.filter { it.kind == CaseKind.Service }.map { it.reference }) { linked = if (it == copy.noneLinked) "" else it }
         } else {
-            SelectField(copy.serviceType, copy.category(category), serviceOptions.map { copy.category(it) }) { label ->
-                category = serviceOptions.firstOrNull { copy.category(it) == label } ?: category
-            }
+            SelectField(copy.serviceType, category, serviceOptions, optionLabel = copy::category) { category = it }
             Field(copy.accountNumber, account, { account = it }, copy.accountHint)
             if (!store.liveApi) Field(copy.serviceLocationStar, location, { location = it }, copy.locationHint, error = locationError)
         }
@@ -142,18 +150,44 @@ import kotlinx.coroutines.withContext
     }
 }
 
-@Composable internal fun SelectField(label: String, selected: String, options: List<String>, onSelect: (String) -> Unit) {
+@Composable internal fun SelectField(
+    label: String,
+    selected: String,
+    options: List<String>,
+    optionLabel: (String) -> String = { it },
+    onSelect: (String) -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
+    val selectedLabel = optionLabel(selected)
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-        Box {
-            Surface(onClick = { expanded = true }, color = P.surface, shape = RoundedCornerShape(11.dp), border = BorderStroke(1.dp, P.border)) {
+        ExposedDropdownMenuBox(expanded, onExpandedChange = { expanded = it }) {
+            Surface(
+                onClick = { expanded = true },
+                modifier = Modifier.menuAnchor().fillMaxWidth(),
+                color = P.surface,
+                shape = RoundedCornerShape(11.dp),
+                border = BorderStroke(1.dp, P.border),
+            ) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(selected, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = P.ink)
-                    Icon(Icons.Outlined.ExpandMore, "Choose $label", Modifier.size(20.dp), tint = P.muted)
+                    Text(selectedLabel, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = P.ink)
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
                 }
             }
-            DropdownMenu(expanded, { expanded = false }, containerColor = P.surface) { options.forEach { option -> DropdownMenuItem(text = { Text(option, style = MaterialTheme.typography.bodyMedium, color = P.ink) }, onClick = { onSelect(option); expanded = false }) } }
+            ExposedDropdownMenu(
+                expanded,
+                { expanded = false },
+                modifier = Modifier.exposedDropdownSize(matchAnchorWidth = true),
+                containerColor = P.surface,
+            ) {
+                options.forEach { option ->
+                    DropdownMenuItem(
+                        text = { Text(optionLabel(option), style = MaterialTheme.typography.bodyMedium, color = P.ink) },
+                        onClick = { onSelect(option); expanded = false },
+                        contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+                    )
+                }
+            }
         }
     }
 }

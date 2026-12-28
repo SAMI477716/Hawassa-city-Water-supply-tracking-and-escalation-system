@@ -97,9 +97,15 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            stateHolder.SaveableStateProvider("${screen.name}-${if (screen == Screen.ServiceForm || screen == Screen.ComplaintForm) draftVersion else 0}") {
+            stateHolder.SaveableStateProvider(
+                "${screen.name}-${when (screen) {
+                    Screen.ServiceForm -> "$selectedService-$draftVersion"
+                    Screen.ComplaintForm -> "complaint-$draftVersion"
+                    else -> "0"
+                }}",
+            ) {
                 when (screen) {
-                    Screen.Home -> HomeScreen(store, onService = { selectedService = it; screen = Screen.ServiceForm }, onNew = { screen = Screen.ChooseService }, onComplaint = { screen = Screen.ComplaintForm }, onTrack = { screen = Screen.Cases }, onNotifications = { screen = Screen.Notifications }, onProperties = { openProperties(Screen.Home) }, onCase = { openCase(it, Screen.Home) })
+                    Screen.Home -> HomeScreen(store, onService = { selectedService = it; screen = Screen.ChooseService }, onNew = { screen = Screen.ChooseService }, onComplaint = { screen = Screen.ComplaintForm }, onTrack = { screen = Screen.Cases }, onNotifications = { screen = Screen.Notifications }, onProperties = { openProperties(Screen.Home) }, onCase = { openCase(it, Screen.Home) })
                     Screen.ChooseService -> ChooseServiceScreen(store.serviceKeys(), selectedService, { selectedService = it }, back) { screen = Screen.ServiceForm }
                     Screen.ServiceForm, Screen.ComplaintForm -> CaseFormScreen(store, if (screen == Screen.ComplaintForm) CaseKind.Complaint else CaseKind.Service, selectedService, back, onProperties = { openProperties(screen) }) {
                         selectedReference = it.reference; draftVersion++; screen = Screen.Submitted

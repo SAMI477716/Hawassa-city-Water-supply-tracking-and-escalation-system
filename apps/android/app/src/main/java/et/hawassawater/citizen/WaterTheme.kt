@@ -48,11 +48,13 @@ import androidx.compose.ui.unit.sp
 
 internal val WaterBlue = Color(0xFF0C3D42)
 internal val WaterInk = Color(0xFF24343C)
-internal val WaterTeal = Color(0xFF2AABEE)
+internal val WaterTeal = Color(0xFF007AC9)
 internal val LoginInk = Color(0xFFE7F4F6)
 internal val LoginMuted = Color(0xFFCFE3EA)
 internal val LoginAccent = Color(0xFF8FD4F8)
-internal val TelegramBlue = Color(0xFF2AABEE)
+/** Primary brand (aligned with citizen/staff web). */
+internal val BrandPrimary = Color(0xFF007AC9)
+internal val TelegramBlue = BrandPrimary
 internal val WaterMuted = Color(0xFF5C6B73)
 internal val WaterCanvas = Color(0xFFE7F0F1)
 internal val WaterPale = Color(0xFFD7EEEE)
@@ -78,8 +80,8 @@ internal data class WaterPalette(
 
 internal val LightPalette = WaterPalette(
     isDark = false,
-    navy = Color(0xFF0C3D42),
-    teal = Color(0xFF2AABEE),
+    navy = Color(0xFF0C1C35),
+    teal = Color(0xFF007AC9),
     ink = Color(0xFF24343C),
     muted = Color(0xFF5C6B73),
     canvas = Color(0xFFE7F0F1),
@@ -143,7 +145,7 @@ internal fun LoginBackdrop(modifier: Modifier = Modifier, content: @Composable B
     Box(
         modifier.background(
             Brush.linearGradient(
-                colors = listOf(Color(0xF00A1C2E), Color(0xD80E2438), Color(0xB32AABEE)),
+                colors = listOf(Color(0xF00A1628), Color(0xD80C1C35), Color(0xB3007AC9)),
                 start = Offset.Zero,
                 end = Offset(900f, 1400f),
             ),
